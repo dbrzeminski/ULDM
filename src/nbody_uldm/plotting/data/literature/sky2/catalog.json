@@ -1,0 +1,249 @@
+[
+  {
+    "id": "kasuya_planck_217",
+    "label": "Planck 217 GHz (annihilation)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "recast",
+    "default": true,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "arXiv:2605.00648v1 Fig. 6, author asset figure/ann_constraint_all.pdf. Published angular-power limit for nonrelativistic two-photon line annihilation. The spectrum assumes the dark matter density and the published halo clumping model, with a constant velocity-averaged cross section. The plotted rate is N_gamma<sigma v>/2. To equate the published emissivity to physical two-photon counting for a real scalar, a plot value y gives sigma v_phys=y/2. This follows from the explicit N_gamma/2 line multiplicity in Eq. (2.27) in addition to the initial pair factor in Eq. (2.23), and reproduces the published mean-intensity benchmark.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "confidence": "Comparison of predicted anisotropy with the observed angular-power spectrum.",
+    "dataset_ids": [
+      "planck_cib_217ghz"
+    ],
+    "dataset_sources": [
+      "https://doi.org/10.1051/0004-6361/201116461"
+    ],
+    "observable_id": "photon_angular_power",
+    "analysis_id": "kasuya_nakayama_2026_annihilation",
+    "bandwidth_ratio": 3.03,
+    "mappings": {
+      "photon": "annihilation_photon"
+    },
+    "coupling_direction": "Magnitude of d_e^(2), displayed on the positive photon branch.",
+    "operator": "Canonical real scalar: L_int = kappa^2 d_e^(2) phi^2 F^2/8",
+    "file": "kasuya_planck_217.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 3, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.0008999926044273594,
+      0.04365970256724364
+    ],
+    "color": "#0000ff",
+    "excluded_side": "above"
+  },
+  {
+    "id": "kasuya_planck_857",
+    "label": "Planck 857 GHz (annihilation)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "recast",
+    "default": true,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "arXiv:2605.00648v1 Fig. 6, author asset figure/ann_constraint_all.pdf. Published angular-power limit for nonrelativistic two-photon line annihilation. The spectrum assumes the dark matter density and the published halo clumping model, with a constant velocity-averaged cross section. The plotted rate is N_gamma<sigma v>/2. To equate the published emissivity to physical two-photon counting for a real scalar, a plot value y gives sigma v_phys=y/2. This follows from the explicit N_gamma/2 line multiplicity in Eq. (2.27) in addition to the initial pair factor in Eq. (2.23), and reproduces the published mean-intensity benchmark.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "confidence": "Comparison of predicted anisotropy with the observed angular-power spectrum.",
+    "dataset_ids": [
+      "planck_cib_857ghz"
+    ],
+    "dataset_sources": [
+      "https://doi.org/10.1051/0004-6361/201116461"
+    ],
+    "observable_id": "photon_angular_power",
+    "analysis_id": "kasuya_nakayama_2026_annihilation",
+    "bandwidth_ratio": 3.33,
+    "mappings": {
+      "photon": "annihilation_photon"
+    },
+    "coupling_direction": "Magnitude of d_e^(2), displayed on the positive photon branch.",
+    "operator": "Canonical real scalar: L_int = kappa^2 d_e^(2) phi^2 F^2/8",
+    "file": "kasuya_planck_857.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 5, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.0035496553898897334,
+      0.1488035274005053
+    ],
+    "color": "#ee7600",
+    "excluded_side": "above"
+  },
+  {
+    "id": "kasuya_spitzer_45",
+    "label": "Spitzer 4.5 $\\mu$m (annihilation)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "recast",
+    "default": true,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "arXiv:2605.00648v1 Fig. 6, author asset figure/ann_constraint_all.pdf. Published angular-power limit for nonrelativistic two-photon line annihilation. The spectrum assumes the dark matter density and the published halo clumping model, with a constant velocity-averaged cross section. The plotted rate is N_gamma<sigma v>/2. To equate the published emissivity to physical two-photon counting for a real scalar, a plot value y gives sigma v_phys=y/2. This follows from the explicit N_gamma/2 line multiplicity in Eq. (2.27) in addition to the initial pair factor in Eq. (2.23), and reproduces the published mean-intensity benchmark.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "confidence": "Comparison of predicted anisotropy with the observed angular-power spectrum.",
+    "dataset_ids": [
+      "spitzer_irac_cib_45um"
+    ],
+    "dataset_sources": [
+      "https://doi.org/10.1088/0004-637X/753/1/63"
+    ],
+    "observable_id": "photon_angular_power",
+    "analysis_id": "kasuya_nakayama_2026_annihilation",
+    "bandwidth_ratio": 4.35,
+    "mappings": {
+      "photon": "annihilation_photon"
+    },
+    "coupling_direction": "Magnitude of d_e^(2), displayed on the positive photon branch.",
+    "operator": "Canonical real scalar: L_int = kappa^2 d_e^(2) phi^2 F^2/8",
+    "file": "kasuya_spitzer_45.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 7, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.2759863712680662,
+      4.870788144020772
+    ],
+    "color": "#008000",
+    "excluded_side": "above"
+  },
+  {
+    "id": "kasuya_spitzer_36",
+    "label": "Spitzer 3.6 $\\mu$m (annihilation)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "recast",
+    "default": true,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "arXiv:2605.00648v1 Fig. 6, author asset figure/ann_constraint_all.pdf. Published angular-power limit for nonrelativistic two-photon line annihilation. The spectrum assumes the dark matter density and the published halo clumping model, with a constant velocity-averaged cross section. The plotted rate is N_gamma<sigma v>/2. To equate the published emissivity to physical two-photon counting for a real scalar, a plot value y gives sigma v_phys=y/2. This follows from the explicit N_gamma/2 line multiplicity in Eq. (2.27) in addition to the initial pair factor in Eq. (2.23), and reproduces the published mean-intensity benchmark.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "confidence": "Comparison of predicted anisotropy with the observed angular-power spectrum.",
+    "dataset_ids": [
+      "spitzer_irac_cib_36um"
+    ],
+    "dataset_sources": [
+      "https://doi.org/10.1088/0004-637X/753/1/63"
+    ],
+    "observable_id": "photon_angular_power",
+    "analysis_id": "kasuya_nakayama_2026_annihilation",
+    "bandwidth_ratio": 4.76,
+    "mappings": {
+      "photon": "annihilation_photon"
+    },
+    "coupling_direction": "Magnitude of d_e^(2), displayed on the positive photon branch.",
+    "operator": "Canonical real scalar: L_int = kappa^2 d_e^(2) phi^2 F^2/8",
+    "file": "kasuya_spitzer_36.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 9, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.34499394214412843,
+      5.391865646605964
+    ],
+    "color": "#800080",
+    "excluded_side": "above"
+  },
+  {
+    "id": "kasuya_hst_085",
+    "label": "HST 0.85 $\\mu$m (annihilation)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "recast",
+    "default": true,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "arXiv:2605.00648v1 Fig. 6, author asset figure/ann_constraint_all.pdf. Published angular-power limit for nonrelativistic two-photon line annihilation. The spectrum assumes the dark matter density and the published halo clumping model, with a constant velocity-averaged cross section. The plotted rate is N_gamma<sigma v>/2. To equate the published emissivity to physical two-photon counting for a real scalar, a plot value y gives sigma v_phys=y/2. This follows from the explicit N_gamma/2 line multiplicity in Eq. (2.27) in addition to the initial pair factor in Eq. (2.23), and reproduces the published mean-intensity benchmark.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "confidence": "Comparison of predicted anisotropy with the observed angular-power spectrum.",
+    "dataset_ids": [
+      "hst_optical_cib_085um"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/1802.07774"
+    ],
+    "observable_id": "photon_angular_power",
+    "analysis_id": "kasuya_nakayama_2026_annihilation",
+    "bandwidth_ratio": 7.13,
+    "mappings": {
+      "photon": "annihilation_photon"
+    },
+    "coupling_direction": "Magnitude of d_e^(2), displayed on the positive photon branch.",
+    "operator": "Canonical real scalar: L_int = kappa^2 d_e^(2) phi^2 F^2/8",
+    "file": "kasuya_hst_085.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 11, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      1.4649308220983333,
+      14.55738102643074
+    ],
+    "color": "#ffd700",
+    "excluded_side": "above"
+  },
+  {
+    "id": "kasuya_hst_0606",
+    "label": "HST 0.606 $\\mu$m (annihilation)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "recast",
+    "default": true,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "arXiv:2605.00648v1 Fig. 6, author asset figure/ann_constraint_all.pdf. Published angular-power limit for nonrelativistic two-photon line annihilation. The spectrum assumes the dark matter density and the published halo clumping model, with a constant velocity-averaged cross section. The plotted rate is N_gamma<sigma v>/2. To equate the published emissivity to physical two-photon counting for a real scalar, a plot value y gives sigma v_phys=y/2. This follows from the explicit N_gamma/2 line multiplicity in Eq. (2.27) in addition to the initial pair factor in Eq. (2.23), and reproduces the published mean-intensity benchmark.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "confidence": "Comparison of predicted anisotropy with the observed angular-power spectrum.",
+    "dataset_ids": [
+      "hst_optical_cib_0606um"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/1802.07774"
+    ],
+    "observable_id": "photon_angular_power",
+    "analysis_id": "kasuya_nakayama_2026_annihilation",
+    "bandwidth_ratio": 3.74,
+    "mappings": {
+      "photon": "annihilation_photon"
+    },
+    "coupling_direction": "Magnitude of d_e^(2), displayed on the positive photon branch.",
+    "operator": "Canonical real scalar: L_int = kappa^2 d_e^(2) phi^2 F^2/8",
+    "file": "kasuya_hst_0606.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 13, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      2.0549678066023245,
+      19.782585611355376
+    ],
+    "color": "#ff0000",
+    "excluded_side": "above"
+  },
+  {
+    "id": "kasuya_dark_matter_depletion",
+    "label": "Dark matter depletion (model consistency)",
+    "ordinate": "photon_annihilation_cm3_s",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "source": "https://arxiv.org/pdf/2605.00648v1#page=13",
+    "source_detail": "Fig. 6 gray diagonal. The authors estimate where substantial pair annihilation would deplete the dark matter density by redshift roughly 10^6.",
+    "source_version": "arXiv:2605.00648v1",
+    "source_figure": "Fig. 6",
+    "dataset_ids": [],
+    "observable_id": "cosmological_density_depletion",
+    "analysis_id": "kasuya_nakayama_2026_depletion",
+    "mappings": {},
+    "file": "kasuya_dark_matter_depletion.csv",
+    "source_asset": "figure/ann_constraint_all.pdf",
+    "asset_sha256": "cd96ebf179fe069d7cbeaf9cd663f408aa848e3ae0f0772f2a25ec131cfae5e4",
+    "extraction": "Author vector stroke 1, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.0005000053036158028,
+      29.999337288730686
+    ],
+    "color": "#bfbfbf"
+  }
+]

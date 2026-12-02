@@ -1,0 +1,489 @@
+[
+  {
+    "id": "sibiryakov20_helium",
+    "file": "sibiryakov20_helium.csv",
+    "label": "Sibiryakov BBN $^4$He",
+    "ordinate": "inverse_universal_scale_gev_inv",
+    "role": "bound",
+    "default": true,
+    "fill": "none",
+    "linestyle": "-",
+    "color": "#ad5034",
+    "dataset_ids": [
+      "primordial_helium_pdg_2018"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_helium_abundance"
+    ],
+    "dataset": "primordial_helium_pdg_2018",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "sibiryakov_2020_alterbbn",
+    "coupling_sign": "positive",
+    "mappings": {
+      "universal": "universal_inverse_scale"
+    },
+    "confidence": "95% compatibility with measured abundances",
+    "operator": "positive, universal conformal matter scale",
+    "source": "https://arxiv.org/abs/2006.04820v2",
+    "source_version": "2006.04820v2",
+    "source_figure": "Fig. 4",
+    "source_asset": "figs/He4_Dconstraints_paper_v2.pdf",
+    "source_detail": "Numerical positive universal helium contour. Includes the underproduction and overproduction boundaries and the oscillatory folds in Fig. 4. No fill because the observed excluded side changes with component and the continuation is validity-limited. The zoom supplies the continuation below the overview mass window.",
+    "extraction_method": "author_pdf_vectors",
+    "dark_matter_fraction": 1.0,
+    "crosscheck_figures": [
+      {
+        "figure": "Fig. 4 right",
+        "asset": "figs/He4_Dconstraints_zoom_paper_v2.pdf"
+      },
+      {
+        "figure": "Fig. 5",
+        "asset": "figs/final_constraints_superradiance.pdf"
+      }
+    ],
+    "source_mass_min_eV": 1.0001471831862033e-25,
+    "source_mass_max_eV": 0.042583850786132645,
+    "figure_asset_sha256": "a5438cf1b427f62970cfcec5e7f2be07d457816adacc92e07e8ca71298364782"
+  },
+  {
+    "id": "sibiryakov20_deuterium",
+    "file": "sibiryakov20_deuterium.csv",
+    "label": "Sibiryakov BBN D/H",
+    "ordinate": "inverse_universal_scale_gev_inv",
+    "role": "bound",
+    "default": true,
+    "fill": "none",
+    "linestyle": "--",
+    "color": "#974c77",
+    "dataset_ids": [
+      "primordial_deuterium_pdg_2018"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_deuterium_abundance"
+    ],
+    "dataset": "primordial_deuterium_pdg_2018",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "sibiryakov_2020_alterbbn",
+    "coupling_sign": "positive",
+    "mappings": {
+      "universal": "universal_inverse_scale"
+    },
+    "confidence": "Published numerical D/H abundance boundary",
+    "operator": "positive, universal conformal matter scale",
+    "source": "https://arxiv.org/abs/2006.04820v2",
+    "source_version": "2006.04820v2",
+    "source_figure": "Fig. 4",
+    "source_asset": "figs/He4_Dconstraints_paper_v2.pdf",
+    "source_detail": "Numerical positive universal deuterium contour. D is typically overproduced. The low-mass folds are sensitive to higher orders in the conformal expansion. The zoom supplies the continuation below the overview mass window.",
+    "extraction_method": "author_pdf_vectors",
+    "dark_matter_fraction": 1.0,
+    "crosscheck_figures": [
+      {
+        "figure": "Fig. 4 right",
+        "asset": "figs/He4_Dconstraints_zoom_paper_v2.pdf"
+      },
+      {
+        "figure": "Fig. 5",
+        "asset": "figs/final_constraints_superradiance.pdf"
+      }
+    ],
+    "source_mass_min_eV": 1.0001471831862033e-25,
+    "source_mass_max_eV": 0.01570254425132077,
+    "figure_asset_sha256": "a5438cf1b427f62970cfcec5e7f2be07d457816adacc92e07e8ca71298364782"
+  },
+  {
+    "id": "sibiryakov20_perturbativity",
+    "file": "sibiryakov20_perturbativity.csv",
+    "label": "Sibiryakov BBN applicability",
+    "ordinate": "inverse_universal_scale_gev_inv",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "linestyle": ":",
+    "color": "#7b6260",
+    "dataset_ids": [],
+    "parent_dataset_ids": [],
+    "dataset": "theoretical_applicability",
+    "observable_id": "bbn_perturbativity",
+    "analysis_id": "sibiryakov_2020_alterbbn",
+    "coupling_sign": "positive",
+    "mappings": {
+      "universal": "universal_inverse_scale"
+    },
+    "confidence": "applicability only",
+    "operator": "positive, universal conformal matter scale",
+    "source": "https://arxiv.org/abs/2006.04820v2",
+    "source_version": "2006.04820v2",
+    "source_figure": "Fig. 4",
+    "source_asset": "figs/He4_Dconstraints_paper_v2.pdf",
+    "source_detail": "Dotted alpha(a_W)=1 boundary at weak freeze-out, with a_W=10^-9.6. The conformal expansion fails on the strong-coupling side. This is a theoretical condition. The zoom supplies the continuation below the overview mass window.",
+    "extraction_method": "author_pdf_vectors",
+    "dark_matter_fraction": 1.0,
+    "crosscheck_figures": [
+      {
+        "figure": "Fig. 4 right",
+        "asset": "figs/He4_Dconstraints_zoom_paper_v2.pdf"
+      },
+      {
+        "figure": "Fig. 5",
+        "asset": "figs/final_constraints_superradiance.pdf"
+      }
+    ],
+    "source_mass_min_eV": 1.0001471831862033e-25,
+    "source_mass_max_eV": 0.0049890143598887325,
+    "figure_asset_sha256": "a5438cf1b427f62970cfcec5e7f2be07d457816adacc92e07e8ca71298364782"
+  },
+  {
+    "id": "bouley22_bbn_electron_mass",
+    "file": "bouley22_bbn_electron_mass.csv",
+    "label": "Bouley BBN (electron mass)",
+    "ordinate": "d_electron_mass",
+    "role": "bound",
+    "default": true,
+    "fill": "none",
+    "linestyle": "-",
+    "color": "#db3f3a",
+    "dataset_ids": [
+      "primordial_helium_pdg_2022"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_helium_abundance"
+    ],
+    "dataset": "primordial_helium_pdg_2022",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "confidence": "95% compatibility with measured abundances",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Positive 95% helium-abundance boundary from the solid curve. The dashed perturbativity marker is stored separately. A line-only display retains published folds and the validity qualification.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "source_mass_min_eV": 1.1110961275905771e-24,
+    "source_mass_max_eV": 8.140955508436652e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_electron_mass_perturbativity",
+    "file": "bouley22_bbn_electron_mass_perturbativity.csv",
+    "label": "Bouley BBN (electron mass) applicability",
+    "ordinate": "d_electron_mass",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "linestyle": ":",
+    "color": "#b75031",
+    "dataset_ids": [],
+    "parent_dataset_ids": [],
+    "dataset": "theoretical_applicability",
+    "observable_id": "bbn_perturbativity",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "confidence": "applicability only",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Dashed kappa(a_W)=1 marker for applicability of the BBN expansion at weak freeze-out. Individual author dashes supply points on this boundary and obscured regions are gaps.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "variant_of": "bouley22_bbn_electron_mass",
+    "source_mass_min_eV": 1.929314596847831e-24,
+    "source_mass_max_eV": 3.4698045396904217e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_photon_thermal",
+    "file": "bouley22_bbn_photon_thermal.csv",
+    "label": "Bouley BBN (photon, thermal mass)",
+    "ordinate": "d_photon",
+    "role": "bound",
+    "default": true,
+    "fill": "none",
+    "linestyle": "-",
+    "color": "#db3f3a",
+    "dataset_ids": [
+      "primordial_helium_pdg_2022"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_helium_abundance"
+    ],
+    "dataset": "primordial_helium_pdg_2022",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "photon": "identity"
+    },
+    "confidence": "95% compatibility with measured abundances",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Positive 95% helium-abundance boundary from the solid curve. Conservative high-temperature thermal-mass calculation. The authors use this and the zero-temperature alternative to bracket the thermal treatment. The dashed perturbativity marker is stored separately. A line-only display retains published folds and the validity qualification.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "source_mass_min_eV": 1.3045730710440035e-22,
+    "source_mass_max_eV": 9.000121368152995e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_photon_thermal_perturbativity",
+    "file": "bouley22_bbn_photon_thermal_perturbativity.csv",
+    "label": "Bouley BBN (photon, thermal mass) applicability",
+    "ordinate": "d_photon",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "linestyle": ":",
+    "color": "#b75031",
+    "dataset_ids": [],
+    "parent_dataset_ids": [],
+    "dataset": "theoretical_applicability",
+    "observable_id": "bbn_perturbativity",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "photon": "identity"
+    },
+    "confidence": "applicability only",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Dashed kappa(a_W)=1 marker for applicability of the BBN expansion at weak freeze-out. Individual author dashes supply points on this boundary and obscured regions are gaps.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "variant_of": "bouley22_bbn_photon_thermal",
+    "source_mass_min_eV": 4.348547582735048e-22,
+    "source_mass_max_eV": 6.495852659573442e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_photon_no_backreaction",
+    "file": "bouley22_bbn_photon_no_backreaction.csv",
+    "label": "Bouley BBN (photon, no backreaction)",
+    "ordinate": "d_photon",
+    "role": "alternative",
+    "default": false,
+    "fill": "none",
+    "linestyle": "--",
+    "color": "#db3f3a",
+    "dataset_ids": [
+      "primordial_helium_pdg_2022"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_helium_abundance"
+    ],
+    "dataset": "primordial_helium_pdg_2022",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "photon": "identity"
+    },
+    "confidence": "95% compatibility with measured abundances",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Positive 95% helium-abundance boundary from the solid curve. Zero-temperature alternative, without photon thermal backreaction. The dashed perturbativity marker is stored separately. A line-only display retains published folds and the validity qualification.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "variant_of": "bouley22_bbn_photon_thermal",
+    "source_mass_min_eV": 7.145465078817853e-23,
+    "source_mass_max_eV": 9.000121368152995e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_photon_no_backreaction_perturbativity",
+    "file": "bouley22_bbn_photon_no_backreaction_perturbativity.csv",
+    "label": "Bouley BBN (photon, no backreaction) applicability",
+    "ordinate": "d_photon",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "linestyle": ":",
+    "color": "#b75031",
+    "dataset_ids": [],
+    "parent_dataset_ids": [],
+    "dataset": "theoretical_applicability",
+    "observable_id": "bbn_perturbativity",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "photon": "identity"
+    },
+    "confidence": "applicability only",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Dashed kappa(a_W)=1 marker for applicability of the BBN expansion at weak freeze-out. Individual author dashes supply points on this boundary and obscured regions are gaps.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "variant_of": "bouley22_bbn_photon_no_backreaction",
+    "source_mass_min_eV": 1.8627411359849323e-21,
+    "source_mass_max_eV": 6.660846290809167e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_gluon",
+    "file": "bouley22_bbn_gluon.csv",
+    "label": "Bouley BBN (gluon)",
+    "ordinate": "d_gluon",
+    "role": "bound",
+    "default": true,
+    "fill": "none",
+    "linestyle": "-",
+    "color": "#db3f3a",
+    "dataset_ids": [
+      "primordial_helium_pdg_2022"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_helium_abundance"
+    ],
+    "dataset": "primordial_helium_pdg_2022",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "gluon": "identity"
+    },
+    "confidence": "95% compatibility with measured abundances",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Positive 95% helium-abundance boundary from the solid curve. The dashed perturbativity marker is stored separately. A line-only display retains published folds and the validity qualification.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "source_mass_min_eV": 1.1110961275905771e-24,
+    "source_mass_max_eV": 9.000121368152995e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_gluon_perturbativity",
+    "file": "bouley22_bbn_gluon_perturbativity.csv",
+    "label": "Bouley BBN (gluon) applicability",
+    "ordinate": "d_gluon",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "linestyle": ":",
+    "color": "#b75031",
+    "dataset_ids": [],
+    "parent_dataset_ids": [],
+    "dataset": "theoretical_applicability",
+    "observable_id": "bbn_perturbativity",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "gluon": "identity"
+    },
+    "confidence": "applicability only",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Dashed kappa(a_W)=1 marker for applicability of the BBN expansion at weak freeze-out. Individual author dashes supply points on this boundary and obscured regions are gaps.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "variant_of": "bouley22_bbn_gluon",
+    "source_mass_min_eV": 1.4422528118293093e-22,
+    "source_mass_max_eV": 6.660846290809167e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_quark_mass_difference",
+    "file": "bouley22_bbn_quark_mass_difference.csv",
+    "label": "Bouley BBN (quark mass difference)",
+    "ordinate": "d_quark_mass_difference",
+    "role": "bound",
+    "default": true,
+    "fill": "none",
+    "linestyle": "-",
+    "color": "#db3f3a",
+    "dataset_ids": [
+      "primordial_helium_pdg_2022"
+    ],
+    "parent_dataset_ids": [
+      "primordial_light_element_abundances",
+      "primordial_helium_abundance"
+    ],
+    "dataset": "primordial_helium_pdg_2022",
+    "observable_id": "primordial_abundance",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "quark_mass_difference": "identity"
+    },
+    "confidence": "95% compatibility with measured abundances",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Positive 95% helium-abundance boundary from the solid curve. The published ordinate is the antisymmetric light-quark mass direction. The dashed perturbativity marker is stored separately. A line-only display retains published folds and the validity qualification.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "source_mass_min_eV": 1.1682562856349739e-24,
+    "source_mass_max_eV": 8.140955508436652e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  },
+  {
+    "id": "bouley22_bbn_quark_mass_difference_perturbativity",
+    "file": "bouley22_bbn_quark_mass_difference_perturbativity.csv",
+    "label": "Bouley BBN (quark mass difference) applicability",
+    "ordinate": "d_quark_mass_difference",
+    "role": "consistency",
+    "default": false,
+    "fill": "none",
+    "linestyle": ":",
+    "color": "#b75031",
+    "dataset_ids": [],
+    "parent_dataset_ids": [],
+    "dataset": "theoretical_applicability",
+    "observable_id": "bbn_perturbativity",
+    "analysis_id": "bouley_et_al_2211",
+    "coupling_sign": "positive",
+    "mappings": {
+      "quark_mass_difference": "identity"
+    },
+    "confidence": "applicability only",
+    "operator": "positive one-operator quadratic dilatonic coefficient",
+    "source": "https://arxiv.org/abs/2211.09826v2",
+    "source_version": "2211.09826v2",
+    "source_figure": "Fig. 3",
+    "source_asset": "figs/gridPlot.png",
+    "source_detail": "Dashed kappa(a_W)=1 marker for applicability of the BBN expansion at weak freeze-out. Individual author dashes supply points on this boundary and obscured regions are gaps.",
+    "extraction_method": "author_raster_color_strokes",
+    "dark_matter_fraction": 1.0,
+    "variant_of": "bouley22_bbn_quark_mass_difference",
+    "source_mass_min_eV": 1.659753422983466e-24,
+    "source_mass_max_eV": 6.660846290809167e-07,
+    "figure_asset_sha256": "9586109313c371737c5a80157cc86c52324a28dce565ee495b75a3f84279e59c"
+  }
+]

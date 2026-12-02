@@ -1,0 +1,1515 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,inconsolata,microtype}
+\usepackage[margin=0.85in,top=0.86in,bottom=0.83in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable,multicol,needspace}
+\usepackage[table]{xcolor}
+\usepackage{listings,fancyhdr,titlesec,enumitem,xurl}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=teal,pdfencoding=auto,psdextra]{hyperref}
+\definecolor{navy}{HTML}{173853}
+\definecolor{teal}{HTML}{12665E}
+\definecolor{slate}{HTML}{506575}
+\definecolor{ice}{HTML}{F0F5F6}
+\definecolor{rulegray}{HTML}{CAD7DA}
+\hypersetup{pdftitle={N-body ULDM 0.10.0: Collaborator manual},pdfsubject={Scattering, wind observables and published constraints},bookmarksdepth=2}
+\urlstyle{tt}
+\newcommand{\code}[1]{\ifmmode\text{\texttt{\detokenize{#1}}}\else\nolinkurl{#1}\fi}
+\newcommand{\sym}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\refapi}[1]{\hyperref[api:#1]{\nolinkurl{#1}}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\setlist{nosep,leftmargin=1.5em,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\columnsep}{18pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}N-body ULDM \quad / \quad 0.10.0}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{navy}}{}{}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{teal}}{}{}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=0pt,backgroundcolor=\color{ice},framesep=5pt,
+  xleftmargin=5pt,xrightmargin=5pt,showstringspaces=false,
+  breaklines=true,breakatwhitespace=false,aboveskip=7pt,belowskip=6pt,
+  upquote=true}
+\newcommand{\entryheading}[2]{\subsection{\texorpdfstring{\sym{#1}}{\detokenize{#1}}}\label{api:#1}%
+{\color{teal}\small\textsf{#2}}\par\nobreak}
+\newcommand{\memberheading}[2]{\subsubsection{\texorpdfstring{\sym{#1}}{\detokenize{#1}}}\label{api:#1}%
+{\color{slate}\small\textsf{#2}}\par\nobreak}
+\newcommand{\modhead}[2]{\needspace{3\baselineskip}\par\vspace{3pt}\noindent
+{\color{teal}\bfseries\footnotesize\code{#1}}\par\nopagebreak[4]
+{\footnotesize #2}\par\nopagebreak[4]}
+\newcommand{\sourceentry}[2]{\noindent\hangindent=2.8em\hangafter=1%
+\makebox[2.5em][r]{\textcolor{slate}{\scriptsize #1}}\hspace{0.3em}\code{#2}\par}
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\sffamily\bfseries VERSION 0.10.0}\par
+\vspace{2mm}
+{\color{navy}\sffamily\bfseries\fontsize{29}{32}\selectfont N-body ULDM}\par
+{\sffamily\Large Collaborator manual}\par
+\vspace{3mm}
+{\color{rulegray}\hrule height 0.7pt}
+\vspace{5mm}
+\section{Choose a calculation}
+\label{sec:start}
+The package computes how a scalar wave scatters from spherical matter and how that scattering changes a force, a field observable, or a laboratory wind current. Its plotting module places published measurements on selected coupling axes. The following routes identify the inputs that set the physical scale.
+
+\subsection*{How much force acts on each concentric body?}
+Specify a core, a vacuum gap and a shell with \refapi{ConcentricGeometry}. Call \refapi{solve_concentric} at physical wave number \(k\), then \refapi{concentric_force_response} to obtain the signed core and shell areas \(F_{z,A}/(k^2\langle\phi^2\rangle_\infty)\) in \(\mathrm{m^2}\). The solver handles both objects in the same field. A gap contour encloses the core, and an exterior contour encloses the assembly.
+
+For a boosted Maxwell--Boltzmann (BMB) wind, evaluate these areas at the momenta from \refapi{BMBQuadrature.wave_numbers}, then pass all body and Born channels to \refapi{average_force_response}. Its pressure argument in pascals converts the areas to newtons. Compare each full force with its Born approximation after averaging. The four-layer route uses \refapi{solve_four_layer} and \refapi{four_layer_force_response} for SUEP or SUREF.
+
+\subsection*{What acceleration does a screened probe experience near the ground?}
+Pick a scalar mass, a positive quadratic photon coupling, a height in metres, a halo and a probe. From \refapi{atmospheric_moments}, read \code{J0}, the outward radial derivative of the orientation-averaged intensity in \(\mathrm{m^{-1}}\). Pass it to \refapi{gradient_acceleration} with the same mass, coupling and halo. The returned acceleration is positive inward and includes the sphere's material charge and finite screening. For the atmospheric momentum current itself, read \code{wind_pa} for the horizontal wind or use \refapi{vertical_wind} at the two poles.
+
+\subsection*{Which published bounds can I plot for my coupling?}
+Query \refapi{available_constraints} with the operator and result type. Read the source figure, dataset and coupling map. Inspect the segments returned by \refapi{constraint_data}. Draw selected stable IDs using \refapi{plot_constraints}. The collaborator notebook works from a single NANOGrav lookup to two photon panels containing the 20 reviewed curves that overlap the window through 1 eV.
+
+\clearpage
+\section{Installation, units and navigation}
+Use Python 3.10 or newer. Install the supplied wheel in the environment used by the notebook kernel. The plotting extra provides Matplotlib. The wheel bundles the solver code, spherical geometry inputs and numerical curve tables.
+\begin{lstlisting}[language=bash]
+python -m pip install './nbody_uldm-0.10.0-py3-none-any.whl[plotting]'
+\end{lstlisting}
+The force solvers launch a worker with one numerical thread. Guarded runs on macOS and Linux require a fresh output path with an existing parent outside the installed package. A per-user lock serializes those runs across paths. The guard checks source and input integrity and stops at 4.3 GB of monitored resident memory. Use a new child of a temporary directory for a small example, or a new named directory to retain its results. Field moments and plotting run in the caller.
+
+\subsection*{Which denominator appears in the force?}
+In the nonrelativistic convention of the field-profile papers the mean-square field far from the target is
+\[
+  \langle\phi^2\rangle_\infty=\frac{\phi_0^2}{2}
+  =\frac{\rho_{\rm DM}}{m_{\rm DM}^2}\qquad(\hbar=c=1).
+\]
+Here \(\phi_0\) is the peak amplitude of a monochromatic field with that energy density. The solver's single-wave Cartesian force is \(\langle F_i\rangle_{\rm PW}/\langle\phi^2\rangle_\infty\). For an isolated sphere along the incident direction it equals \(k^2\sigma_{\rm tr}(k)\). Division by that wave's \(k^2\) gives an area when \(k\) is in inverse metres. In a BMB average, \(k\) varies across nodes and the vector projection onto the mean wind axis matters. In the force adapter the parameter \code{k0} is the magnitude \(k_{\rm DM}\) of the mean wave vector. In the atmospheric module the speed-scale and boost are independent halo parameters. The chapters give the corresponding scales explicitly. See the \href{https://arxiv.org/html/2601.16259v2}{clock paper} and the \href{https://arxiv.org/html/2606.28491v2}{directional-force paper} for the incident field convention.
+
+\subsection*{Using the reference}
+Blue headings identify public calls and constructors. Each signature lists positional and keyword-only parameters with their wheel defaults. A star introduces keyword-only arguments. Method signatures omit the instance. Examples within each chapter run in reading order. The public index links to each entry. The implementation index gives qualified names and wheel source lines.
+\begingroup
+\small\setlength{\parskip}{0pt}\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\endgroup
+
+\clearpage
+\section{Plane-wave scattering and body forces}
+
+The solvers use a separate unit incident plane wave for each requested direction. The reported force component is
+\(\langle F_i\rangle/\langle\phi^2\rangle_\infty\), where the brackets on \(F_i\) denote a cycle average. In natural units this response is dimensionless. Dividing by the physical \(k^2\) gives an area in \(\mathrm{m^2}\) when \(k\) is in \(\mathrm{m^{-1}}\). For a single monochromatic wind, multiplying that area by the physical incident momentum flux gives a force in newtons.
+
+\subsection{Worker and output settings}
+
+All three solve functions launch a separate interpreter with one numerical thread. \code{python} selects the interpreter and defaults to the calling executable. \code{timeout} is the worker deadline in seconds, after which Python raises \code{subprocess.TimeoutExpired}. A nonzero worker exit raises \code{RuntimeError} with the worker's error text. \code{checkout=None} selects the bundled solver. An explicit \code{checkout} must identify the compatible \code{N-body_ULDM} research root and the solver modules it expects.
+
+The global multipole, concentric and four-layer calculations require a fresh \code{work_dir} with an existing parent. For the bundled solver the destination must be outside the installed package and cannot be a symlink. The shared per-user guard permits one guarded calculation at a time on macOS or Linux. It enforces a \(4.3\)-GB resident-memory limit and writes elapsed-time, peak-memory and source-integrity receipts. An explicit research checkout also applies its original project guard. In that mode, global and concentric outputs go under \code{screening/outputs}, and four-layer outputs under \code{screening/outputs/exploratory}.
+
+\Needspace{7\baselineskip}
+\entryheading{Sphere}{Class in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import Sphere
+Sphere(center, radius, potential)
+\end{lstlisting}
+
+A frozen description of one uniform solid sphere. \code{center} contains three finite Cartesian coordinates in metres. \code{radius} is finite and positive in metres. \code{potential} is the finite nonnegative step in effective mass squared in \(\mathrm{m^{-2}}\). All three constructor arguments are required. Invalid coordinates, radii or potentials raise \code{ValueError}.
+
+\Needspace{7\baselineskip}
+\entryheading{PlaneWave}{Class in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import PlaneWave
+PlaneWave(direction)
+\end{lstlisting}
+
+A frozen incidence direction, expressed as three finite Cartesian components. The constructor normalizes any vector of finite, positive norm and stores the result in \code{direction}. An invalid vector raises \code{ValueError}. Set the common wave number on \code{Problem}.
+
+\Needspace{7\baselineskip}
+\entryheading{Problem}{Class in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import Problem
+Problem(spheres, k, waves, boundary='outgoing')
+\end{lstlisting}
+
+A frozen collection of separated bodies and incident waves. Supply nonempty \code{spheres} and \code{waves} containing \code{Sphere} and \code{PlaneWave} instances, respectively. The constructor stores both as tuples. The common \code{k} must be finite and positive in \(\mathrm{m^{-1}}\). The supported \code{boundary} value is \code{"outgoing"} for an unbounded exterior. Distance between centres must exceed the sum of the two radii. An incorrect element type raises \code{TypeError} and an invalid geometry, wave number or boundary raises \code{ValueError}.
+
+\Needspace{7\baselineskip}
+\entryheading{ForceResult}{Class in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import ForceResult
+ForceResult(backend, forces)
+\end{lstlisting}
+
+The frozen result of \code{solve}. \code{backend} is the selected solver name. \code{forces[body][wave]} gives a three-component tuple in \(x,y,z\) order. Body and wave indices are zero-based and preserve input order. \code{forces} contains \(N_{\rm body}\times N_{\rm wave}\times3\) real components in the force normalization above. Constructing \code{ForceResult} directly takes the backend string and the nested force tuple.
+
+\Needspace{9\baselineskip}
+\entryheading{solve}{Function in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import solve
+solve(
+    problem, backend, *, checkout=None, python=sys.executable, lmax=None,
+    work_dir=None, inner_radius=None, timeout=180.0)
+\end{lstlisting}
+
+Choose a backend suited to the body arrangement.
+
+\begin{description}
+\item[\code{analytic_sphere}] One sphere. A partial-wave transport calculation with fixed internal cutoff \(\ell_{\max}=16\) gives \(k^2\sigma_{\rm tr}\) along the incident direction. \code{lmax} in the adapter is validated and the transport routine uses its own cutoff.
+\item[\code{local_spheres}] One to three spheres with \(R=1\,\mathrm{m}\), equal potentials at most \(10^8\,\mathrm{m^{-2}}\), and centres on the \(z\) axis in ascending order. The supported interval is \(10^{-6}\leq k\leq0.8\) in \(\mathrm{m^{-1}}\). The default partial-wave cutoff is 16.
+\item[\code{global_multipole}] A shared expansion about the origin for separated spheres. The default partial-wave cutoff is 14. Supply \code{inner_radius} in metres and \code{work_dir}. A zero inner radius uses regular origin conditions. A positive radius must lie strictly within the central vacuum region. An interface through the origin is rejected. The run directory contains the angular cache and guard receipts.
+\end{description}
+
+Explicit \code{lmax} values must be integers from 0 to 16. Invalid backend or backend-specific settings raise \code{ValueError}. A malformed worker return raises \code{RuntimeError}. The analytic and local backends return forces directly and require no output directory.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm import ForceResult, PlaneWave, Problem, Sphere, solve
+
+wave = PlaneWave((0, 0, 1))
+sphere = Sphere(center=(0, 0, 0), radius=1., potential=4.)
+problem = Problem((sphere,), k=0.2, waves=(wave,))
+result = solve(problem, "analytic_sphere")
+assert isinstance(result, ForceResult)
+assert abs(result.forces[0][0][2] - 0.132780) < 1e-6
+print(result.backend, result.forces[0][0])
+\end{lstlisting}
+
+To compare the local and global expansions, use the same separated target and same incident wave. Refine the multipole cutoff before interpreting any residual.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+pair = Problem((Sphere((0, 0, -1.5), 1., 4.),
+                Sphere((0, 0, 1.5), 1., 4.)),
+               k=0.2, waves=(wave,))
+local = solve(pair, "local_spheres")
+with TemporaryDirectory() as tmp:
+    shared = solve(pair, "global_multipole", lmax=8,
+                   inner_radius=0.4, work_dir=Path(tmp) / "pair")
+print(local.forces, shared.forces)
+\end{lstlisting}
+
+\Needspace{9\baselineskip}
+\entryheading{ConcentricGeometry}{Class in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import ConcentricGeometry
+ConcentricGeometry(
+    core_radius, shell_inner_radius, shell_outer_radius, core_potential,
+    shell_potential)
+\end{lstlisting}
+
+A frozen model with three finite radii in metres satisfying
+\(0< r_{\rm core}<r_{\rm in}<r_{\rm out}\). The radii specify the outer boundary of the solid core and the inner and outer boundaries of the material shell. \code{core_potential} and \code{shell_potential} hold the nonnegative finite steps in \(\mathrm{m^{-2}}\) before multiplication by the solve's coupling. All five fields are required. Invalid radii or potentials raise \code{ValueError}.
+
+\Needspace{10\baselineskip}
+\entryheading{solve_concentric}{Function in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import solve_concentric
+solve_concentric(
+    geometry, *, k, coupling, contours, mu, checkout=None, work_dir,
+    python=sys.executable, lmax=10, order=14, max_step=0.15,
+    angular_order=32, born_order=96, timeout=300.0)
+\end{lstlisting}
+
+Solve a single wave along \(+z\) scattering from a core and a shell separated by a vacuum gap. \code{geometry} is a \code{ConcentricGeometry}. Supply a finite positive \(k\) in \(\mathrm{m^{-1}}\), a finite dimensionless \code{coupling} \(g\geq0\) multiplying both potential steps, and a fresh \code{work_dir}. Every \code{contours} entry is a strictly vacuum radius in metres. Include at least one \(r_{\rm core}<r<r_{\rm in}\) and one \(r>r_{\rm out}\). \code{mu} is a nonempty sequence of finite polar cosines \(\mu=\cos\theta\) in \([-1,1]\).
+
+The dimensionless integer \code{lmax} (1--16) caps angular field modes. \code{order} (\(\geq6\)) sets the radial collocation order and positive \code{max_step} sets the largest radial panel length in metres. \code{angular_order} (\(\geq8\)) controls the angular force integrals independently of the requested \code{mu} samples. \code{born_order} (\(\geq8\)) sets radial quadrature for the independent Born field. Invalid arguments raise \code{ValueError}, or \code{TypeError} for an incorrect geometry type.
+
+The returned dictionary is also written to \code{result.json}. It contains the following outputs.
+
+\begin{itemize}
+\item \code{tensor}, \code{incident_tensor}, and \code{delta_tensor} hold the full, incident, and incident-subtracted vacuum stress per \(\langle\phi^2\rangle_\infty\), in \(\mathrm{m^{-2}}\). Their axes are contour, polar sample, Cartesian row, Cartesian column. All samples are at azimuth zero. \code{contours}, \code{mu}, and \code{sampling_basis} describe that grid.
+\item \code{contour_forces} and \code{legacy_contour_forces} contain Cartesian force responses in contour order. \code{forces["core"]} and \code{forces["total"]} are taken at the first listed gap and exterior contours, respectively. The shell force is the exterior result minus the gap result. \code{material_forces} contains the two independent material-interface force estimates in core, shell order. \code{transport_force} is the assembly response from the far-field transport sum, \(k^2\sigma_{\rm tr}\).
+\item \code{born["tensor1"]} and \code{born["contour_forces1"]} are coefficients of the linear term in \(g\). Compare \(g\,\code{tensor1}\) with the incident-subtracted full tensor in the weak-scattering regime. \code{born["body_coefficients"]} and \code{born["compact_coefficients"]} contain the signed Cartesian \(g^2\) force coefficients in core, shell order. The former are finite-\(k\) material-interface references. The latter are the compact-limit references evaluated with the leading \(k^2\) dependence. Multiply the coefficients by \(g^2\) for a physical-amplitude-normalized comparison at the chosen \(g\).
+\item \code{center_intensity} and \code{shell_face_intensity} report normalized field square. The latter supplies \code{inner}, \code{outer}, and \code{inner_over_outer}, with a null ratio for an unresolved denominator. \code{geometry} echoes the radii, steps, \(k\) and \(g\). \code{diagnostics} and the source hash fields record the solver and provenance. A zero shell potential also returns \code{analytic_core_force} for comparison.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm import ConcentricGeometry, solve_concentric
+
+target = ConcentricGeometry(1., 1.4, 2., 0.5, 0.8)
+with TemporaryDirectory() as tmp:
+    concentric = solve_concentric(
+        target, k=0.25, coupling=0.02, contours=(1.15, 2.2),
+        mu=(-0.5, 0., 0.5), work_dir=Path(tmp) / "concentric",
+        order=10, max_step=0.25, angular_order=16, born_order=48,
+    )
+assert len(concentric["tensor"]) == 2
+print(concentric["forces"]["core"], concentric["forces"]["shell"])
+\end{lstlisting}
+
+\Needspace{11\baselineskip}
+\entryheading{solve_four_layer}{Function in nbody\_uldm}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm import solve_four_layer
+solve_four_layer(
+    sensor, *, k, d, checkout=None, work_dir, python=sys.executable,
+    lmax=10, order=14, max_step=0.11, angular_order=22, born_order=24,
+    mu=tuple((i / 25 for i in range(-24, 25))), precision_digits=None,
+    timeout=300)
+\end{lstlisting}
+
+Evaluate the spherical folded-volume MICROSCOPE model for \code{sensor="SUEP"} or \code{"SUREF"}. The layers are the inner test mass, outer test mass, apparatus, and spacecraft bus. The incident plane wave points along \(+z\). Supply a finite positive \(k\) in \(\mathrm{m^{-1}}\), a finite nonnegative dimensionless universal coupling \(d\), and a fresh output path. Effective mass-squared steps are \(d(4\pi G/c^2)\rho_j\) in \(\mathrm{m^{-2}}\) for shell mass density \(\rho_j\) in \(\mathrm{kg/m^3}\). Inertial masses use the folded density-times-volume masses rather than the nominal reference masses available in the geometry record.
+
+In the default double-precision mode, \code{lmax} (1--16), \code{order} (\(\geq6\)), \code{max_step} (positive, in metres), \code{angular_order} (\(\geq8\)) and \code{born_order} (\(\geq8\)) control the field expansion, radial panels, angular force quadrature and Born quadrature as in \code{solve_concentric}. \code{mu} sets a nonempty sequence of finite polar cosines in \([-1,1]\) at azimuth zero. The packaged contour radii form pairs in the central cavity, the test gap, the outer gap and the exterior. Supply \code{precision_digits} as an integer \(\geq25\) for independent finite-wave and static matching. That route uses the requested \code{lmax} and force/form-factor quadratures, with interface matching in place of radial collocation. Invalid settings raise \code{ValueError}.
+
+Both modes return \code{input}, \code{units}, \code{source_sha256}, \code{material_forces} (four Cartesian vectors in layer order), \code{contour_forces} (eight Cartesian vectors in contour order), \code{transport_force} and \code{born}. The force-valued outputs carry the same \(\langle\phi^2\rangle_\infty\) denominator as the other solvers. The \code{input["layers"]} entries include radii, densities, physical and nominal masses, and material and role labels. The worker writes the dictionary to \code{result.json} and checks the guard receipt.
+
+\begin{description}
+\item[Double precision] \code{tensor}, \code{delta_tensor}, and \code{incident_tensor} have shape \((8,N_\mu,3,3)\) and units \(\mathrm{m^{-2}}\). \code{material_forces_modal} is the material force from modal interface products. \code{test_forces} contains the inner and outer force vectors extracted from successive vacuum contours. \code{legacy_contour_forces}, \code{center_intensity}, \code{shell_face_intensity} and \code{diagnostics} supply cross-checks. \code{differential_acceleration_scaled_modal} is the material modal differential and \code{Q_contour} is its stress-based counterpart. The Born output includes the linear stress coefficient and quadratic force coefficients as well as form factors.
+\item[Independent matching] \code{Q}, \code{Q_contour}, the individual force and acceleration outputs, and their \code{_decimal} companions retain the signed responses. Decimal strings carry the extra reported precision. \code{Q_estimator_difference} and \code{Q_contour_spread} compare stress and material estimators. \code{static["Q0_decimal"]} gives the compact-limit reference. This route supplies Born form factors and retains no pointwise stress grid.
+\end{description}
+
+The signed \(Q\)-type responses in \(\mathrm{m^2/kg}\) are
+\[
+Q=\frac{\langle F_{z,1}\rangle/M_1-\langle F_{z,2}\rangle/M_2}
+        {k^2\langle\phi^2\rangle_\infty}.
+\]
+The ordering is inner minus outer. In \code{born}, \code{formfactor_B} contains four longitudinal \(d^2\) force coefficients. \code{Q_born} is the coherent Born differential with \(d^2\) already included. The common leading compact-limit Born acceleration cancels for the folded masses. Near that cancellation, use the signed decimal differential from independent matching and the cancellation-safe Born differential. \code{Q_smallk} and \code{Q_smallk_over_k2} expose the first surviving finite-\(k\) scaling, and \code{Q_nominal_compact} records the counterfactual use of nominal inertial masses.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm import solve_four_layer
+
+with TemporaryDirectory() as tmp:
+    sensor = solve_four_layer(
+        "SUEP", k=0.5, d=1e24, mu=(-0.5, 0., 0.5),
+        work_dir=Path(tmp) / "suep",
+    )
+assert len(sensor["contour_forces"]) == 8
+print(sensor["Q_contour"], sensor["born"]["Q_born"])  # m^2/kg
+\end{lstlisting}
+\Needspace{17\baselineskip}\bigskip
+\section{Boosted Maxwell--Boltzmann fields and forces}
+
+The boost axis points along the mean incident momentum \(\boldsymbol{k}_{\rm DM}\). At a quadrature node \(k\) is the wave number of the individual incident wave. The API names the mean wave number \code{k0}, so \(y=k/k_{\rm DM}\). Each Gaussian component has one-dimensional dispersion \(\sigma_k\). The default BMB grid uses \(\sigma_k/k_{\rm DM}=1/\sqrt{2}\) and a finite integration interval \(0<y<4\) with the original Gaussian normalization. The atmospheric routines have their own halo parameters.
+
+\Needspace{9\baselineskip}
+\entryheading{bmb_quadrature}{Function in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import bmb_quadrature
+bmb_quadrature(
+    *, nk=128, sigma_ratio=1 / sqrt(2), y_max=4.0, L_max=1,
+    quadrature_backend='auto', panel_order=64)
+\end{lstlisting}
+
+Integrate the shifted isotropic Gaussian angular distribution against \(P_L(\cos\theta_k)\) at Gauss--Legendre radial nodes, where \(\theta_k\) is the angle between the incident wave and the boost axis. Use finite positive \code{sigma_ratio} and \code{y_max}. \code{nk} and \code{panel_order} are integers of at least 2. \code{L_max} is a nonnegative integer. The backend choices are \code{"auto"}, \code{"scipy"}, \code{"numpy"}, \code{"composite"}, and the \code{"legendre"} alias for \code{"numpy"}. \code{None} also selects automatic choice. Composite quadrature uses equal-width panels of Gauss--Legendre order \code{panel_order} and requires \code{nk} to be divisible by that order. Invalid settings raise \code{ValueError}. Extreme dispersions or nonfinite weights raise \code{FloatingPointError}. The return is a \code{BMBQuadrature}.
+
+\Needspace{7\baselineskip}
+\entryheading{BMBQuadrature}{Class in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import BMBQuadrature
+BMBQuadrature(y, radial_weights, weights, metadata)
+\end{lstlisting}
+
+The dataclass stores the dimensionless node array \code{y} and unweighted Gauss--Legendre array \code{radial_weights}, each of length \code{nk}. \code{weights[L]} contains one weight per node, with radial quadrature, the radial Jacobian, Gaussian probability and the angular moment already included. \code{weights[0]} describes included probability and \code{weights[1]} projects a longitudinal response onto the boost. \code{metadata} records the actual node count, dispersion, upper limit, highest moment, backend and panel order. These four fields are required when constructing the class directly.
+
+\Needspace{7\baselineskip}
+\memberheading{BMBQuadrature.wave_numbers}{Method in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+BMBQuadrature.wave_numbers(k0)
+\end{lstlisting}
+
+Return the one-dimensional array \(k_{\rm DM}y_j\), in \(\mathrm{m^{-1}}\) for \code{k0} in \(\mathrm{m^{-1}}\), in the same order as the weights. The method raises \code{ValueError} for a nonpositive or nonfinite \code{k0} or nonpositive or nonfinite output wave numbers.
+
+\needspace{8\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.bmb import BMBQuadrature, bmb_quadrature
+
+grid = bmb_quadrature(nk=8)
+nodes = grid.wave_numbers(0.25)
+assert isinstance(grid, BMBQuadrature)
+assert len(nodes) == len(grid.weights[1]) == 8
+print(nodes[0], nodes[-1])
+\end{lstlisting}
+
+\Needspace{7\baselineskip}
+\entryheading{concentric_force_response}{Function in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import concentric_force_response
+concentric_force_response(result, *, k_m_inv, masses_kg=None)
+\end{lstlisting}
+
+Adapt the dictionary from \code{solve_concentric} to signed longitudinal responses. \code{k_m_inv} is the positive finite \emph{node} wave number in \(\mathrm{m^{-1}}\). Use the wave number and length calibration of the solver run. The returned \code{dict[str, Decimal]} contains \code{force_core}, \code{force_shell}, \code{force_total}, \code{born_force_core}, and \code{born_force_shell}. Each is \(\langle F_z\rangle/(k^2\langle\phi^2\rangle_\infty)\) in \(\mathrm{m^2}\). The adapter applies \(g^2\) once to the raw Born body coefficients. Sum the signed Born body responses to obtain a Born total.
+
+If \code{masses_kg} is supplied, its keys must be exactly \code{"core"} and \code{"shell"}, each with a finite positive inertial mass in kilograms. The adapter adds \code{acceleration_core}, \code{acceleration_shell}, their \code{born_} counterparts, and the signed core-minus-shell \code{Q} and \code{Q_born}, all in \(\mathrm{m^2/kg}\). A bad wave number or mass mapping raises \code{ValueError}.
+
+\Needspace{7\baselineskip}
+\entryheading{four_layer_force_response}{Function in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import four_layer_force_response
+four_layer_force_response(result)
+\end{lstlisting}
+
+Adapt the dictionary from \code{solve_four_layer} to signed longitudinal responses. The adapter reads the node \(k\), coupling \(d\), and physical shell masses from the result. It prefers decimal operands and precomputed signed differentials where available. Each output value is a \code{Decimal}. The force responses use \(\langle F_z\rangle/(k^2\langle\phi^2\rangle_\infty)\) in \(\mathrm{m^2}\), and acceleration responses divide by the associated inertial mass to give \(\mathrm{m^2/kg}\).
+
+\begin{itemize}
+\item \code{force_1} through \code{force_4} and \code{acceleration_1} through \code{acceleration_4} follow material layer order. Their \code{born_} counterparts use the coherent form-factor force, multiplied by \(d^2\).
+\item \code{contour_force_0} through \code{contour_force_7} follow zero-based vacuum contour order. \code{contour_acceleration_1} uses the first test-gap contour and \code{contour_acceleration_2} uses the difference of the first outer-gap and first test-gap contours.
+\item \code{transport_force} is the exterior transport response. \code{Q}, \code{Q_contour}, and \code{Q_born} are the signed inner-minus-outer responses from the material, vacuum stress, and coherent Born calculations, respectively. The raw \code{born["Q_born"]} already includes \(d^2\).
+\end{itemize}
+
+The single-node example reads the compact-limit quantity and the finite-wave differential in the same units. It uses a small mode budget for demonstration. For quantitative comparisons check multipole, angular and precision convergence.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from nbody_uldm import solve_four_layer
+from nbody_uldm.bmb import four_layer_force_response
+
+with TemporaryDirectory() as tmp:
+    layered = solve_four_layer(
+        "SUEP", k=0.05, d=1e24, precision_digits=40, lmax=5,
+        angular_order=14, work_dir=Path(tmp) / "layered",
+    )
+layer_channels = four_layer_force_response(layered)
+assert layer_channels["Q"].is_finite()
+print(layer_channels["Q"], layer_channels["Q_born"])
+print(layered["static"]["Q0_decimal"])
+\end{lstlisting}
+
+\Needspace{8\baselineskip}
+\entryheading{average_force_response}{Function in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import average_force_response
+average_force_response(
+    response, *, k0, quadrature, pressure=1, precision_digits=50)
+\end{lstlisting}
+
+Integrate each signed longitudinal channel along the boost axis. \code{response} is either a callable receiving a physical node wave number in \(\mathrm{m^{-1}}\), or an iterable of mappings already aligned with \code{quadrature.wave_numbers(k0)}. Every node must provide the same nonempty set of string keys with finite real values. Decimal-compatible strings and \code{Decimal} values preserve precision. \code{quadrature} must include \(L=1\), and \code{k0} must be finite and positive. \code{precision_digits} is an integer of at least 25 for the reduction. \code{pressure} is finite and nonnegative.
+
+For a force channel \(A_j=\langle F_z\rangle_j/(k_j^2\langle\phi^2\rangle_\infty)\), the calculation is
+\[
+F_\parallel = \texttt{pressure}\sum_j W_{1,j}\,y_j^2 A_j .
+\]
+The projection of incident direction onto the wind axis is contained in \(W_{1,j}\). The factor \(y_j^2\) supplies the momentum-flux dependence. \code{pressure=1} returns the area multiplying the reference flux \(k_{\rm DM}^2\langle\phi^2\rangle_\infty\) in natural units. The SI equivalent pressure is \(\rho_{\rm mass}v_{\rm DM}^2\), where \(\rho_{\rm mass}\) is the dark matter mass density in \(\mathrm{kg/m^3}\) and \(v_{\rm DM}\) is the mean incident speed in \(\mathrm{m/s}\). Supply that pressure in pascals to return force in newtons or acceleration in \(\mathrm{m/s^2}\). At unit pressure the acceleration response has units \(\mathrm{m^2/kg}\).
+
+The return is a mapping of the same channel names to signed \code{Decimal} sums. The function raises \code{ValueError} for inconsistent node count or keys, nonfinite operands, invalid precision or a missing dipole weight. At small differential signal, average the existing signed \code{Q} channel. If subtracting two returned values independently, set a suitable \code{decimal.localcontext()} first. Compute full-to-Born ratios after averaging their numerator and denominator separately.
+
+This short worked example runs one solver calculation per node and averages the core and shell separately. The eight-node grid illustrates the API. Refine the node count and integration interval separately for a numerical result.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from decimal import Decimal
+
+from nbody_uldm import ConcentricGeometry, solve_concentric
+from nbody_uldm.bmb import average_force_response, concentric_force_response
+
+geometry = ConcentricGeometry(1., 1.4, 2., 0.5, 0.8)
+masses = {"core": 5., "shell": 10.}  # illustrative inertial masses in kg
+k0 = 0.25
+with TemporaryDirectory() as tmp:
+    rows = []
+    for i, k in enumerate(grid.wave_numbers(k0)):
+        wave_result = solve_concentric(
+            geometry, k=float(k), coupling=0.02,
+            contours=(1.15, 2.2), mu=(-0.5, 0., 0.5),
+            order=10, max_step=0.25, angular_order=16, born_order=48,
+            work_dir=Path(tmp) / f"node-{i}",
+        )
+        rows.append(concentric_force_response(
+            wave_result, k_m_inv=float(k), masses_kg=masses,
+        ))
+    per_pressure = average_force_response(rows, k0=k0, quadrature=grid)
+
+# 0.4 GeV/cm^3 as an energy density, converted to mass density.
+rho_mass = Decimal("0.4e15") * Decimal("1.602176634e-19")
+rho_mass /= Decimal(299792458)**2
+pressure_pa = rho_mass * Decimal(300000)**2
+physical = average_force_response(
+    rows, k0=k0, quadrature=grid, pressure=pressure_pa,
+)
+assert per_pressure["force_core"].is_finite()
+print(physical["force_core"], physical["born_force_core"])  # N
+print(physical["Q"])  # m/s^2, signed core minus shell
+\end{lstlisting}
+
+\Needspace{11\baselineskip}
+\entryheading{sphere_moments}{Function in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import sphere_moments
+sphere_moments(
+    K, xi, *, boundary, U=None,
+    observables=('field', 'gradient', 'wind', 'tensor'), L_max=5, nk=128,
+    ell_max=None, sigma_ratio=1 / sqrt(2), y_max=4.0, buffer_scale=10.0,
+    buffer_offset=3.0, method='matched', chunk_size=None)
+\end{lstlisting}
+
+Compute exterior local field, gradient, wind current, or gradient-tensor multipoles around one sphere of radius \(R\). Supply dimensionless \(K=k_{\rm DM}R>0\) and \(\xi=r/R>1\). Use \code{boundary="finite"} with finite \(U=VR^2\geq0\), where \(V\) is the step in effective mass squared. Use \code{boundary="dirichlet"} for zero surface field and omit \(U\). Select one or more of \code{"field"}, \code{"gradient"}, \code{"wind"}, and \code{"tensor"} as \code{observables}. \code{L_max} is the highest output multipole, an integer from 0 to 5. Supply \code{nk} as an integer of at least 4 and finite positive \code{sigma_ratio} and \code{y_max}. The output is a \code{SphereMoments}.
+
+\code{method="matched"} uses stable spherical functions and matches the field and radial derivative across a finite step for propagating, threshold and evanescent interior solutions. It uses a leading weak-step term in the scattering ratio when \(0<U\leq10^{-8}\) and \(U<10^{-3}(Ky)^2\). \code{method="archive"} replays the historical Dirichlet evaluators. For a quantitative comparison at moderate \(K\), the matched evaluation avoids accuracy loss observed in the archived gradient recurrence.
+
+\code{ell_max} limits internal scattering waves. The default selects the wide cutoff for matched mode or the archived cutoff for archive mode. Use \code{"wide"}, \code{"archive"} in archive mode, or an integer \(\geq L_{\max}\). In matched mode each node retains scattering waves up to the smaller of this ceiling and
+\(\lfloor Ky+\texttt{buffer\_scale}\sqrt[3]{Ky}+\texttt{buffer\_offset}\rfloor\).
+The buffers must be finite and nonnegative. The optional positive integer \code{chunk_size} limits radial batches in the matched route and compatible archive routes. Refine the partial-wave ceiling, buffer and radial rule separately. Invalid settings raise \code{ValueError}. A method can additionally raise \code{ArithmeticError} for unsupported or nonfinite coefficients and \code{MemoryError} for excessive tables.
+
+With a unit incident spatial wave \(\psi\), let \(\boldsymbol D=R\nabla\). The local field quantity is \(\langle|\psi|^2\rangle\), with the full vacuum value normalized to one. The gradient families describe \(-\boldsymbol D\langle|\psi|^2\rangle\). Dividing by \(R\) gives the signed gradient response per metre. The wind families describe \(\langle y\,\mathrm{Im}(\psi^*\boldsymbol D\psi)\rangle/K\), including the extra \(y\) from the wind convention. The tensor families describe \(\mathrm{Re}\langle(D_i\psi)^*D_j\psi\rangle/K^2\) in the orthonormal spherical frame. The latter two quantities are dimensionless responses in units of \(\rho_{\rm mass}v_{\rm DM}^2\) when expressed as physical momentum fluxes. They are local field observables, while \code{average_force_response} integrates forces on actual scattering bodies.
+
+\Needspace{7\baselineskip}
+\entryheading{FieldProfile}{Class in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import FieldProfile
+FieldProfile(scattered, da_dxi)
+\end{lstlisting}
+
+\code{scattered} contains the excess scalar coefficients and \code{da_dxi} their radial derivatives with respect to \(\xi=r/R\). Both are one-dimensional arrays of length \(L_{\max}+1\), in increasing \(L\) order. The excess includes interference. The constructor takes both arrays.
+
+\Needspace{7\baselineskip}
+\memberheading{FieldProfile.total}{Property in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+FieldProfile.total
+\end{lstlisting}
+
+Return a copy of the field coefficients with the unit vacuum monopole added to element 0. Since the addback is constant, its radial derivative vanishes.
+
+\Needspace{7\baselineskip}
+\entryheading{MomentFamilies}{Class in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import MomentFamilies
+MomentFamilies(vacuum, scattered, total)
+\end{lstlisting}
+
+Contain the three mappings \code{vacuum}, \code{scattered}, and \code{total}, each from a family name to an \(L_{\max}+1\) coefficient array in ascending \(L\). For wind, family names are \code{r} and \code{theta}. For the tensor they are \code{rr}, \code{rtheta}, \code{plus} for \(\theta\theta+\varphi\varphi\), and \code{minus} for \(\theta\theta-\varphi\varphi\). The tensor's vacuum part uses the full analytic Gaussian average. The wind's vacuum part and the scattered corrections use the numerical momentum interval. \code{total} adds \code{vacuum} and \code{scattered} family by family.
+
+\Needspace{7\baselineskip}
+\entryheading{SphereMoments}{Class in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.bmb import SphereMoments
+SphereMoments(field, gradient, wind, tensor, metadata)
+\end{lstlisting}
+
+Bundle the requested \code{field}, \code{gradient}, \code{wind}, and \code{tensor} alongside \code{metadata}. \code{field} is a \code{FieldProfile}. \code{gradient} is a dictionary with \code{r} and \code{theta} coefficient arrays. \code{wind} and \code{tensor} are \code{MomentFamilies}. An unrequested observable is \code{None}. \code{metadata["calculations"]} records the effective numerical settings per calculation, including tensor families and the field or gradient path under \code{"gradient"}.
+
+\Needspace{7\baselineskip}
+\memberheading{SphereMoments.at_mu}{Method in nbody\_uldm.bmb}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+SphereMoments.at_mu(mu, *, part='total')
+\end{lstlisting}
+
+Reconstruct the available observables at finite \(\mu=\cos\theta\in[-1,1]\), measured from the mean momentum axis. Accept a cosine scalar or array. The reconstructed components have the cosine input shape, with a scalar result for scalar input. \code{part} selects \code{"total"}, \code{"vacuum"}, or \code{"scattered"}. Unrequested observables are absent from the dictionary. \code{field} maps to the scalar intensity, \code{gradient} and \code{wind} to dictionaries with \code{r} and \code{theta}, and \code{tensor} to \code{rr}, \code{rtheta}, \code{thetatheta}, and \code{phiphi}. The vector and tensor components use the local orthonormal frame.
+
+The reconstruction uses ordinary Legendre polynomials for the scalar, radial, and tensor trace families. Associated polynomials with the Condon--Shortley phase have order 1 for polar vectors and \(r\theta\), and order 2 for the transverse difference. Invalid cosines or an invalid part raise \code{ValueError}.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.bmb import FieldProfile, MomentFamilies, SphereMoments
+from nbody_uldm.bmb import sphere_moments
+
+moments = sphere_moments(1., 1.15, boundary="finite", U=0.7, nk=32)
+assert isinstance(moments, SphereMoments)
+assert isinstance(moments.field, FieldProfile)
+assert isinstance(moments.wind, MomentFamilies)
+local = moments.at_mu([0., 0.5])
+print(moments.field.total)
+print(local["gradient"]["r"], local["tensor"]["rr"])
+hard = sphere_moments(1., 1.15, boundary="dirichlet",
+                      observables="field", nk=32)
+print(hard.at_mu(0.)["field"])
+\end{lstlisting}
+\Needspace{17\baselineskip}\bigskip
+\section{Atmospheric screening and near-ground observables}
+
+The atmosphere interface treats a repulsive quadratic photon coupling
+$d_e^{(2)}\geq 0$. Heights $h=r-R_\oplus$ are measured outward from the
+surface of a uniform spherical Earth. The scalar wave solves
+$(\nabla^2+k^2-V)\psi=0$, with unit incident amplitude and outgoing
+scattering. The package uses a constant solid potential and an
+exponential atmospheric potential,
+\[
+ V(r)=d_e^{(2)}
+ \begin{cases}
+ V_{\oplus,1}, & r\leq R_\oplus,\\
+ V_{A,1}\exp[-(r-R_\oplus)/H], & r>R_\oplus.
+ \end{cases}
+\]
+Enter the rest energy $m_{\rm DM}c^2$ in eV where the API requests
+\code{mass_eV}. Heights can be one scalar or a nonempty one-dimensional
+sequence of finite, nonnegative values in metres. The output preserves their
+order and keeps the height axis for a single input.
+
+The \emph{atmospheric} halo uses speed scale $v_0$ for the dimensionless speed
+$y=v/v_0$ and for $k_0=m_{\rm DM}v_0/\hbar$, so that $k=k_0y$ in inverse
+metres. Its boost can differ from $v_0$. The intensity is
+$S=\langle|\psi|^2\rangle$ for unit incident amplitude, and the outward
+derivative $J=\partial_h S$ is in inverse metres. Both are halo averages.
+The wind is the signed, speed-weighted current of the incident and scattered
+field in Pa,
+\[
+ \mathbf W =
+ \frac{\rho_{\infty,E}}{c^2}v_0^2
+ \left\langle \frac{y}{k_0}
+      \operatorname{Im}\!\left(\psi^*\nabla\psi\right)\right\rangle ,
+\]
+where $\rho_{\infty,E}$ is the far-field halo energy density in SI. A single
+incident wave contributes $\rho_{\infty,E}|\mathbf v|\mathbf v/c^2$.
+Relating the ambient current to a force on a particular target requires its
+scattering response.
+
+\Needspace{10\baselineskip}
+\entryheading{EarthAtmosphere}{Class in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import EarthAtmosphere
+EarthAtmosphere(
+    radius_m=6371000.0, scale_height_m=8500.0,
+    earth_potential_per_d_m2=9.870556127697872e-26,
+    air_potential_per_d_m2=1.433908474255217e-29)
+\end{lstlisting}
+The model parameters are \code{radius_m} ($R_\oplus=6371$ km),
+\code{scale_height_m} ($H=8.5$ km), \code{earth_potential_per_d_m2}
+($V_{\oplus,1}\simeq9.87056\times10^{-26}\,\mathrm{m}^{-2}$), and
+\code{air_potential_per_d_m2}
+($V_{A,1}\simeq1.43391\times10^{-29}\,\mathrm{m}^{-2}$).
+The defaults for the latter two follow from $4\pi G\rho Q_e/c^2$ with
+solid and surface-air densities of 5514 and $1.225\,\mathrm{kg\,m^{-3}}$,
+and photon charges of 0.00191823 and 0.001254328126673094.
+The two lengths must be positive, both potentials nonnegative, and all four
+fields finite. An air potential of zero removes the atmospheric barrier.
+
+\Needspace{9\baselineskip}
+\entryheading{Halo}{Class in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import Halo
+Halo(
+    speed_m_s=220000.0, boost_m_s=232000.0, escape_m_s=544000.0,
+    rho_GeV_cm3=0.4, lab_y_max=None)
+\end{lstlisting}
+The Galactic-frame distribution is proportional to
+$\exp(-v_{\rm Gal}^2/v_0^2)$, normalized on the Galactic escape sphere when
+an escape speed is supplied. The fields are \code{speed_m_s} ($v_0$, default
+220 km/s), \code{boost_m_s} (laboratory boost magnitude, 232 km/s),
+\code{escape_m_s} (Galactic escape speed, 544 km/s), \code{rho_GeV_cm3}
+(far-field energy density, $0.40\,\mathrm{GeV\,cm^{-3}}$), and
+\code{lab_y_max} (optional upper lab speed in units of $v_0$).
+Specify a positive finite speed scale, nonnegative finite boost and energy
+density, and positive finite cutoffs where present. An untruncated Galactic
+Maxwellian (\code{escape_m_s=None}) requires a finite \code{lab_y_max}.
+The lab cut keeps the Galactic normalization and can therefore retain less
+than the full population.
+\Needspace{7\baselineskip}
+\memberheading{Halo.y_max}{Property in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+Halo.y_max
+\end{lstlisting}
+The dimensionless upper end of the lab speed integral. This is the smaller
+of the explicit lab cutoff, if supplied, and $(v_{\rm esc}+v_{\rm boost})/v_0$,
+if the Galactic cutoff is supplied.
+\Needspace{7\baselineskip}
+\memberheading{Halo.pressure_pa}{Property in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+Halo.pressure_pa
+\end{lstlisting}
+The pressure scale $(\rho_{\infty,E}/c^2)v_0^2$ in Pa. This is
+$3.45123\times10^{-11}$ Pa for the default halo. Evaluating the directional
+speed moment gives the actual homogeneous wind current.
+
+\Needspace{9\baselineskip}
+\entryheading{ProbeSphere}{Class in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import ProbeSphere
+ProbeSphere(
+    radius_m=0.01, density_kg_m3=20000.0,
+    photon_charge=0.004328105934982654)
+\end{lstlisting}
+An isolated uniform spherical test body specified by \code{radius_m},
+\code{density_kg_m3}, and the dimensionless dilaton photon charge
+\code{photon_charge}. The defaults are 1 cm, $20{,}000\,\mathrm{kg\,m^{-3}}$,
+and the study's $^{197}$Au charge $Q_e\simeq0.00432811$. Radius and density
+must be positive, charge nonnegative, and all inputs finite.
+\Needspace{7\baselineskip}
+\memberheading{ProbeSphere.screening_factor}{Method in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+ProbeSphere.screening_factor(coupling)
+\end{lstlisting}
+Returns the dimensionless static response to a slowly varying external
+gradient. The input is the finite nonnegative $d_e^{(2)}$. With radius
+$R_t$, mass density $\rho_t$, and photon charge $Q_{e,t}$,
+\[
+ f_s = \frac{3}{s^2}\left(1-\frac{\tanh s}{s}\right),\qquad
+ s^2=\frac{4\pi G}{c^2}\rho_tQ_{e,t}d_e^{(2)}R_t^2 .
+\]
+The implementation evaluates a small-$s$ series for $s^2<10^{-4}$,
+including the transparent limit $f_s=1$ at $s=0$.
+
+\needspace{8\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.atmosphere import EarthAtmosphere, Halo, ProbeSphere
+
+earth = EarthAtmosphere()
+halo = Halo()
+probe = ProbeSphere()
+print(earth.radius_m, halo.y_max, halo.pressure_pa)
+print(probe.photon_charge, probe.screening_factor(1e14))
+\end{lstlisting}
+
+\Needspace{7\baselineskip}
+\entryheading{static_field}{Function in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import static_field
+static_field(coupling, heights_m=(1.0, 10.0), *, earth=EarthAtmosphere())
+\end{lstlisting}
+Returns the pair \code{(B, dB_dh)} at the sampled heights. Each member is a
+one-dimensional array, with the field $B$ dimensionless and the outward
+derivative in $\mathrm{m}^{-1}$. This is the regular zero-energy spherical
+solution with $B(\infty)=1$. The solver matches the interior solution to
+the exponential atmosphere. The transparent limit is $B=1$ and $dB/dh=0$.
+Invalid heights or coupling raise \code{ValueError}. A field below the
+representable range raises \code{ArithmeticError}. In the leading static
+profile the squared-field derivative is $2B\,dB/dh$.
+
+\Needspace{10\baselineskip}
+\entryheading{atmospheric_moments}{Function in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import atmospheric_moments
+atmospheric_moments(
+    mass_eV, coupling, heights_m=(1.0, 10.0), *, earth=EarthAtmosphere(),
+    halo=Halo(), order=None, observables=('field', 'gradient', 'wind'),
+    handoff=100.0, ell_extra=0, low_k=0.003)
+\end{lstlisting}
+Returns \code{AtmosphericMoments} for a positive finite rest energy and
+a finite nonnegative coupling $d_e^{(2)}$. Select any nonempty subset of
+\code{field}, \code{gradient}, and \code{wind} with \code{observables}.
+A string selects one observable. The default requests all three.
+The polar axis for the scalar orientation moments is set by the mean
+incident momentum. For an outward unit normal $\hat{\mathbf r}$ and wind
+direction $\hat{\mathbf w}$, the monopole and dipole terms in the normalized
+intensity are $S_0+S_1(\hat{\mathbf r}\cdot\hat{\mathbf w})$. The horizontal
+current is evaluated at $\hat{\mathbf r}\cdot\hat{\mathbf w}=0$.
+If using the laboratory velocity as polar axis, reverse the signs of
+the scalar dipoles $S_1$ and $J_1$.
+
+The solver splits the halo by \emph{per-mode} $kR_\oplus$. Through
+\code{low_k} it uses the static solution for the leading scalar monopole
+and evaluates the leading anisotropy and phase-current coefficients at
+small finite $k$. Above \code{low_k} and through \code{handoff} it matches
+spherical partial waves. Above \code{handoff} it uses a local planar model
+with refracted far-side occupations. The defaults are $0.003$ and $100$.
+Set \code{low_k=0} for direct finite-$k$ treatment throughout the
+spherical band. The transparent case uses homogeneous halo moments.
+At extreme opacity the solver can omit a spherical band with a small
+evanescence bound.
+
+The quadrature order must be an integer between 2 and 256. With
+\code{order=None}, the order is 64 when the gradient is requested and 12
+otherwise. \code{ell_extra} is a nonnegative integer added to the spherical
+partial-wave cutoff. The numerical split requires a finite positive
+\code{handoff}. The value of \code{low_k} must lie between 0 and 0.01
+and below that split.
+Invalid inputs raise \code{ValueError}. Unsupported opacity or partial-wave
+budgets, failed radial matching, or nonfinite results can raise
+\code{ArithmeticError}. At a given physical point refine \code{order} and
+\code{ell_extra} and vary \code{handoff} to assess numerical convergence and
+sensitivity to the propagation model. The physical approximations require
+a perturbative fractional shift and, for the planar band, locally planar
+propagation.
+
+\Needspace{9\baselineskip}
+\entryheading{AtmosphericMoments}{Class in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import AtmosphericMoments
+AtmosphericMoments(
+    S0, J0, S1, J1, wind_pa, wind_error_bound_pa, S0_error_bound,
+    J0_error_bound_per_m, methods)
+\end{lstlisting}
+The arrays have one axis in the requested height order. The first five fields
+are \code{None} when their respective observable is omitted.
+\begin{description}
+\item[\code{S0}, \code{S1}] Intensity monopole and dipole, dimensionless.
+\item[\code{J0}, \code{J1}] Their outward derivatives, in $\mathrm{m}^{-1}$.
+\item[\code{wind_pa}] Signed current along the asymptotic horizontal wind, in Pa.
+\item[\code{S0_error_bound}, \code{J0_error_bound_per_m}]
+Absolute bounds from the opaque spherical-band omission on the intensity
+monopole and its outward derivative, in their respective units.
+\item[\code{wind_error_bound_pa}] Absolute allowance in Pa from
+bounded spherical omissions and the planar wind bounce tail.
+Use order, partial-wave, and handoff variations to assess errors beyond
+these returned allowances.
+\item[\code{methods}] Tuple of descriptions of the branches used.
+\end{description}
+
+\Needspace{7\baselineskip}
+\entryheading{fractional_alpha_shift}{Function in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import fractional_alpha_shift
+fractional_alpha_shift(mass_eV, coupling, intensity, halo=Halo())
+\end{lstlisting}
+Takes the normalized intensity $S=\langle\phi^2\rangle/\langle\phi^2\rangle_\infty$
+as \code{intensity}. The return value is the dimensionless time- and
+ensemble-mean shift $\langle\delta\alpha/\alpha\rangle$, with the shape
+of the scalar or array supplied. For example, supply \code{S0} for the
+orientation monopole, or 1 for the unmodified far-field shift. In natural
+units this is
+\[
+ \left\langle\frac{\delta\alpha}{\alpha}\right\rangle
+ =\frac{\kappa^2 d_e^{(2)}}{2}
+   \frac{\rho_{\infty,E}}{m_{\rm DM}^2} S ,
+ \qquad \kappa^2=4\pi G.
+\]
+The function converts the halo's energy density and the rest energy in eV
+to this normalization. Invalid rest energy or coupling raises
+\code{ValueError}. The linearized fractional shift assumes perturbativity.
+
+\Needspace{9\baselineskip}
+\entryheading{gradient_acceleration}{Function in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import gradient_acceleration
+gradient_acceleration(
+    mass_eV, coupling, outward_gradient_per_m, probe=ProbeSphere(),
+    halo=Halo())
+\end{lstlisting}
+Returns the signed radial acceleration of an isolated, statically screened
+\code{ProbeSphere} in $\mathrm{m\,s^{-2}}$, positive inward. The argument
+\code{outward_gradient_per_m} is the outward derivative $J$ of the
+dimensionless normalized intensity. Use \code{J0} for the inverse-metre
+orientation monopole. A negative result indicates outward acceleration.
+The test-body formula is
+\[
+ a_{\rm in}=Q_{e,t}c^2 f_s\,\partial_h
+          \left\langle\frac{\delta\alpha}{\alpha}\right\rangle .
+\]
+The input derivative can be a scalar or a height array, and the result has
+the same shape. The external gradient must vary slowly across the probe
+for this local approximation. Invalid rest energy or coupling raises
+\code{ValueError}.
+
+\Needspace{7\baselineskip}
+\entryheading{free_wind_pa}{Function in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import free_wind_pa
+free_wind_pa(halo=Halo())
+\end{lstlisting}
+Returns a float in Pa for homogeneous-halo current along the asymptotic
+flow using the selected lab support. It multiplies \code{halo.pressure_pa}
+by $\langle y^2\mu_k\rangle$ with
+$\mu_k=\hat{\mathbf k}\cdot\hat{\mathbf w}$. For the default halo the
+value is $6.56209\times10^{-11}$ Pa. Use a nonzero reference when forming
+the ratio to the free wind.
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.atmosphere import (
+    AtmosphericMoments, atmospheric_moments, fractional_alpha_shift,
+    free_wind_pa, gradient_acceleration, static_field,
+)
+
+heights = (1.0, 10.0)
+mass_eV, coupling = 1e-14, 1e14
+B, dB_dh = static_field(coupling, heights, earth=earth)
+moments = atmospheric_moments(mass_eV, coupling, heights,
+                              earth=earth, halo=halo)
+assert isinstance(moments, AtmosphericMoments)
+mean_shift = fractional_alpha_shift(mass_eV, coupling, moments.S0, halo)
+a_in = gradient_acceleration(mass_eV, coupling, moments.J0, probe, halo)
+print(B, dB_dh, mean_shift, a_in)
+print(moments.wind_pa / free_wind_pa(halo))
+\end{lstlisting}
+
+\Needspace{9\baselineskip}
+\entryheading{vertical_wind}{Function in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import vertical_wind
+vertical_wind(
+    mass_eV, coupling, heights_m=(1.0, 10.0), *, earth=EarthAtmosphere(),
+    halo=Halo(), order=12, ell_extra=0, handoff=100.0, low_k=0.003)
+\end{lstlisting}
+Computes the outward component of the speed-weighted current at the two
+poles of the asymptotic incident wind. Use the same mass, coupling, Earth,
+halo, and height conventions as \code{atmospheric_moments}. Each pole
+calculation uses the full distribution on the supplied support. The axes
+are local to the observation sites, with positive radial current pointing
+up at each. For a transparent Earth the two currents are equal and
+opposite. Earth and atmospheric scattering can change those magnitudes
+by different amounts.
+
+The default quadrature order is 12. The bounds on \code{order},
+\code{ell_extra}, \code{handoff}, and \code{low_k} are those of
+\code{atmospheric_moments}. The low-$k$ spherical contribution uses a radial
+Wronskian to evaluate the screened current. Finite-$k$ modes use
+spherical partial-wave interference. The high-$k$ band uses local planar
+transmission and an incoherent sum over refracted chords. Its stationary
+normal flux is conserved in height. In a height difference, subtract the
+two spherical values directly to cancel the planar contribution.
+Invalid domains raise \code{ValueError}. Unsupported spherical modes,
+unrepresentable matching, failures of planar flux conservation, or
+nonfinite currents or kernel bounds can raise \code{ArithmeticError}.
+
+\Needspace{10\baselineskip}
+\entryheading{VerticalWind}{Class in nbody\_uldm.atmosphere}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.atmosphere import VerticalWind
+VerticalWind(
+    orientations, heights_m, spherical_pa, planar_pa, total_pa,
+    spherical_error_bound_pa, error_bound_pa, planar_active, planar_closed,
+    exact_zero, methods)
+\end{lstlisting}
+The following fields describe the two-pole result in the order returned.
+\begin{description}
+\item[\code{orientations}] \code{("overhead", "from_below")}. The mean
+incident momentum has radial cosine $-1$ in row 0 and $+1$ in row 1.
+\item[\code{heights_m}] One-dimensional array in the input height order.
+\item[\code{spherical_pa}, \code{planar_pa}, \code{total_pa}]
+Signed arrays in Pa, shaped $(2,N_h)$. The planar value repeats across
+every height in a row. The total is the sum of the two speed bands.
+\item[\code{spherical_error_bound_pa}, \code{error_bound_pa}]
+Absolute allowances in Pa with the same array axes. The spherical
+allowance includes opaque-mode omissions and numerical kernel estimates.
+The total also adds planar underflow, bounce-tail omissions, and numerical
+kernel estimates. To use the spherical allowance on a height difference,
+add its two entries. The low-$k$ truncation allowance is based on sampled
+finite-mode comparisons. Check quadrature, partial-wave budget, and
+spherical--planar overlap separately.
+\item[\code{planar_active}, \code{planar_closed}] Whether the planar speed
+band is nonempty and whether the solver identifies it as entirely closed,
+respectively. Closure gives zero planar contribution. The spherical band
+can still carry radial current.
+\item[\code{exact_zero}] Boolean array with shape $(2,N_h)$, set for zero
+halo density or vanishing boost.
+\item[\code{methods}] Tuple of branch descriptions for the returned result.
+\end{description}
+
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.atmosphere import VerticalWind, vertical_wind
+
+wind = vertical_wind(1e-12, 1e12, heights, earth=earth, halo=halo)
+assert isinstance(wind, VerticalWind)
+print(wind.orientations, wind.heights_m)
+print(wind.total_pa)  # outward-positive Pa at both poles
+delta_pa = wind.spherical_pa[:, 1] - wind.spherical_pa[:, 0]
+delta_kernel_pa = wind.spherical_error_bound_pa.sum(axis=1)
+print(delta_pa, delta_kernel_pa)
+\end{lstlisting}
+
+The installed examples \code{atmospheric_wind.py} and
+\code{vertical_wind.py} under \code{share/nbody-uldm/examples/} show
+representative contour workflows with fresh output paths. Both examples
+check perturbativity, vary the discretization and the handoff, and record
+resolution status. The vertical example also checks the height differences
+on paired solver settings because the difference can be less well resolved
+than either total current.
+\Needspace{17\baselineskip}\bigskip
+\section{Published constraints and parameter-space plots}
+\label{ch:plots}
+The plotting module has two entry points for choosing curves. The paper panels reproduce a specified figure convention using panel-local names such as \code{recast}. The extended catalog assigns stable IDs such as \code{paper_photon_recast} and records how each result maps to a quadratic dilatonic coupling. Both interfaces use mass in eV and return ordinary Matplotlib axes. All tabulations are bundled.
+
+\Needspace{7\baselineskip}
+\entryheading{available_panels}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import available_panels
+available_panels(order=None)
+\end{lstlisting}
+Return a sorted list of \code{(order, coupling)} string pairs for installed panel definitions. With \code{order=None}, inspect both \code{linear} and \code{quadratic}. These are the two accepted order strings. Version 0.10.0 provides six quadratic panels: universal, photon, gluon, electron mass, average light-quark mass, and quark-mass difference. An allowed order with no installed panels returns an empty list.
+\Needspace{7\baselineskip}
+\entryheading{panel_info}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import panel_info
+panel_info(order, coupling)
+\end{lstlisting}
+Look up a pair returned by \code{available_panels}. The result is a fresh dictionary with the panel's convention, axis limits, curve metadata and the \code{paper_curves} selection. Use \code{info["curves"][name]} to find the source and plotting role of a curve. Unknown panel pairs raise \code{ValueError}.
+\Needspace{8\baselineskip}
+\entryheading{plot_parameter_space}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import plot_parameter_space
+plot_parameter_space(
+    order, coupling, *, curves=None, xlim=None, ylim=None, ax=None)
+\end{lstlisting}
+Draw a built-in panel. The required \code{order} and \code{coupling} identify its tabulation. \code{curves=None} draws all panel entries, \code{"paper"} draws the published selection, and a name or sequence of names selects individual entries. An empty list gives labeled axes. Supply \code{xlim} in eV and \code{ylim} in the panel's ordinate, each as two increasing, finite, positive values. Their defaults come from the panel. \code{ax} can be an existing Matplotlib Axes. The return is \code{(figure, axes)}. Unknown curve names raise \code{ValueError}.
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.plotting import (
+    available_panels, panel_info, plot_parameter_space, plot_csv,
+)
+import matplotlib.pyplot as plt
+
+assert ("quadratic", "photon") in available_panels("quadratic")
+info = panel_info("quadratic", "photon")
+print(info["curves"]["recast"]["source"])
+fig, ax = plot_parameter_space("quadratic", "photon", curves="paper")
+\end{lstlisting}
+
+\Needspace{9\baselineskip}
+\entryheading{plot_csv}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import plot_csv
+plot_csv(
+    ax, path, *, label, color=None, linestyle='-', fill='none',
+    mass_range_eV=None)
+\end{lstlisting}
+Overlay a UTF-8 CSV on existing positive log axes. Supply a legend \code{label}; \code{color} and \code{linestyle} follow Matplotlib conventions. The return is the first \code{Line2D} artist. Headers are literal: \code{mass_eV,d} for a line, or \code{mass_eV,lower,upper} for a band. With just a single \code{d} row, give \code{mass_range_eV=(lo, hi)} for a horizontal threshold. Each ordinate must already use the convention of the axes.
+Mass must be finite, positive and increasing within each contiguous segment. An optional \code{segment} column separates branches, an empty ordinate or NaN breaks a line, and the lower edge must lie at or below the upper edge. Use \code{fill="none"}, \code{"above"} or \code{"below"} for a line and \code{"none"} or \code{"between"} for a band. Set axis limits before requesting a filled region. Incompatible columns, ranges or shading raise \code{ValueError}. This example adds three illustrative points to the preceding figure.
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "illustration.csv"
+    path.write_text("mass_eV,d\n1e-12,2e15\n1e-11,4e15\n1e-10,8e15\n")
+    line = plot_csv(ax, path, label="Illustration", linestyle=":")
+    assert len(line.get_xdata()) == 3
+plt.close(fig)
+\end{lstlisting}
+
+\Needspace{9\baselineskip}
+\entryheading{available_constraints}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import available_constraints
+available_constraints(
+    coupling=None, *, dataset=None, observable=None, analysis=None,
+    kind=None)
+\end{lstlisting}
+Return a fresh dictionary keyed by stable curve ID. With no coupling filter the result includes native-only entries. The accepted coupling keys are \code{universal}, \code{photon}, \code{gluon}, \code{electron_mass}, \code{average_light_quark_mass}, and \code{quark_mass_difference}. A coupling selects entries with a documented mapping onto that operator. Optional string filters intersect: \code{dataset} matches direct or parent dataset IDs, \code{observable} and \code{analysis} match their respective IDs, and \code{kind} accepts \code{constraint}, \code{projection} or \code{applicability}. An unknown coupling or kind raises \code{ValueError}. A valid query can return an empty dictionary.
+Inspect \code{source}, the source figure when recorded, \code{confidence} when available, \code{dataset_ids}, \code{parent_dataset_ids}, \code{role}, \code{mappings}, and \code{mapping_notes}. A release \code{kind} identifies the nature of an entry. The notebook separately gives review status, Earth-response validity and owner decision for its selected photon curves. Analyses sharing timing data, a satellite mission or a sky map can be statistically dependent.
+\Needspace{7\baselineskip}
+\entryheading{constraint_data}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import constraint_data
+constraint_data(curve_id, *, coupling='universal', ordinate='dilatonic')
+\end{lstlisting}
+Load one catalog ID and return a dictionary with \code{segments}, \code{ordinate}, \code{fill}, \code{excluded_side}, and \code{mapping}. Each segment is \code{(mass, edges)}, where \code{mass} is a positive 1-D array in eV and \code{edges} is a list of one ordinate array or two interval-edge arrays of the same length. Multiple branches can occupy the same mass range. Integrate or draw each segment separately and preserve missing values.
+The default \code{ordinate="dilatonic"} applies the curve's mapping for the selected coupling. \code{"native"} retains the source ordinate and full tabulated range. \code{fill} specifies rendering; the separately reported excluded side can be defined even for a line with no shading. Decreasing mappings can reverse the edge order and excluded side. An unknown ID, ordinate, or unavailable dilatonic mapping raises \code{ValueError}.
+\Needspace{9\baselineskip}
+\entryheading{plot_constraints}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import plot_constraints
+plot_constraints(
+    coupling='universal', *, include=None, ordinate='dilatonic', xlim=None,
+    ylim=None, ax=None, selection='default')
+\end{lstlisting}
+Draw the extended catalog on log axes. The default \code{selection="default"} chooses compatible representative constraints. \code{"all_analyses"} includes alternative constraint analyses, and \code{"projections"} selects compatible forecasts. Pass explicit stable IDs through \code{include} to reproduce a reviewed selection. Explicit IDs require the default selection argument. Native plots require explicit IDs with a common native ordinate and compatible sign branches. Duplicate or unknown IDs and mixed native axes raise \code{ValueError}.
+The default mass ceiling is 1 eV. A curve is drawn across its visible support. Set \code{xlim} and \code{ylim} as positive increasing pairs, in eV and the chosen ordinate respectively. With no \code{ylim}, the limits follow visible values. Supply \code{ax} to draw into an existing Axes. The function returns \code{(figure, axes)}. The notebook uses identical limits on both photon panels, clips the Spitzer curves at 1 eV, and separates the reviewed constraints and estimates from comparisons and holds.
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.plotting import (
+    available_constraints, constraint_data, plot_constraints,
+)
+
+curve_id = "gan_pta_12p5_photon_coherent_unscreened"
+records = available_constraints("photon", dataset="nanograv_12p5yr_timing",
+                                kind="constraint")
+entry = records[curve_id]
+print(entry["source"], entry["dataset_ids"], entry["mapping_notes"])
+curve = constraint_data(curve_id, coupling="photon")
+mass, (limit,) = curve["segments"][0]
+assert mass.shape == limit.shape
+fig, ax = plot_constraints("photon", include=[curve_id])
+plt.close(fig)
+\end{lstlisting}
+
+\Needspace{7\baselineskip}
+\entryheading{convert_ordinate}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import convert_ordinate
+convert_ordinate(mass_eV, values, *, source, target)
+\end{lstlisting}
+Provide \code{mass_eV} and \code{values} as scalars or broadcast-compatible arrays and the \code{source} and \code{target} coordinate strings. Mass is positive and finite. Ordinate values are positive and finite, with NaN allowed for a gap. The result follows the broadcast shape, scalar for scalar input. Each conversion stays within one operator family. The electron conventions are \code{delaunay_electron}, \code{day_electron_scale_gev} and \code{abs_d_electron_mass}. The universal pair is \code{inverse_universal_scale_gev_inv} and \code{abs_d_universal}. For nucleons use \code{sigma_n_cm2}, \code{inverse_lambda_n_gev_inv}, \code{nucleon_lambda_GeV}, or \code{abs_d_n}. For photons use \code{photon_lambda_GeV}, \code{inverse_photon_scale_gev_inv}, \code{abs_d_photon}, or \code{physical_annihilation_cm3_s}.
+For example, the photon-scale convention gives \(\lvert d_e^{(2)}\rvert=(\kappa\Lambda_\gamma)^{-2}\). The underlying two-photon self-conjugate annihilation rate is in \(\mathrm{cm^3\,s^{-1}}\). A source-specific emissivity conversion is applied by \code{constraint_data} for Kasuya's plot. A nucleon cross section is in \(\mathrm{cm^2}\) and fixes a coupling magnitude under the selected contact-interaction convention. Unsupported pairs and invalid domains raise \code{ValueError}.
+\Needspace{7\baselineskip}
+\entryheading{projection_index}{Function in nbody\_uldm.plotting}
+\begin{lstlisting}[basicstyle=\ttfamily\small,backgroundcolor=\color{white},frame=leftline,framerule=1pt,rulecolor=\color{rulegray},aboveskip=2pt,belowskip=3pt]
+from nbody_uldm.plotting import projection_index
+projection_index()
+\end{lstlisting}
+Return a dictionary keyed by forecast ID. The \code{availability} field distinguishes \code{tabulated} forecasts from \code{reference_only} bibliographic records. Both have \code{kind="projection"}. Only a tabulated entry supplies coordinates for plotting.
+\needspace{9\baselineskip}
+\begin{lstlisting}
+from nbody_uldm.plotting import convert_ordinate, projection_index
+import numpy as np
+
+d = convert_ordinate(1e-12, 1e10, source="photon_lambda_GeV",
+                     target="abs_d_photon")
+scale = convert_ordinate(1e-12, d, source="abs_d_photon",
+                         target="photon_lambda_GeV")
+np.testing.assert_allclose(scale, 1e10)
+forecasts = projection_index()
+print(sorted({v["availability"] for v in forecasts.values()}))
+\end{lstlisting}
+\Needspace{18\baselineskip}\bigskip
+\section{Alphabetical public index}
+Each name links to its definition, call signature and examples in the corresponding chapter. Import functions and types from the indicated public module. Access methods and properties on their owning instances.
+\begingroup\small\renewcommand{\arraystretch}{1.10}
+\begin{longtable}{@{}p{0.39\linewidth}p{0.32\linewidth}lr@{}}
+\toprule Name & Public module & Kind & Page\\ \midrule\endhead
+\refapi{atmospheric_moments} & \code{nbody_uldm.atmosphere} & Function & \pageref{api:atmospheric_moments}\\
+\refapi{AtmosphericMoments} & \code{nbody_uldm.atmosphere} & Class & \pageref{api:AtmosphericMoments}\\
+\refapi{available_constraints} & \code{nbody_uldm.plotting} & Function & \pageref{api:available_constraints}\\
+\refapi{available_panels} & \code{nbody_uldm.plotting} & Function & \pageref{api:available_panels}\\
+\refapi{average_force_response} & \code{nbody_uldm.bmb} & Function & \pageref{api:average_force_response}\\
+\refapi{bmb_quadrature} & \code{nbody_uldm.bmb} & Function & \pageref{api:bmb_quadrature}\\
+\refapi{BMBQuadrature} & \code{nbody_uldm.bmb} & Class & \pageref{api:BMBQuadrature}\\
+\refapi{BMBQuadrature.wave_numbers} & \code{nbody_uldm.bmb} & Method & \pageref{api:BMBQuadrature.wave_numbers}\\
+\refapi{concentric_force_response} & \code{nbody_uldm.bmb} & Function & \pageref{api:concentric_force_response}\\
+\refapi{ConcentricGeometry} & \code{nbody_uldm} & Class & \pageref{api:ConcentricGeometry}\\
+\refapi{constraint_data} & \code{nbody_uldm.plotting} & Function & \pageref{api:constraint_data}\\
+\refapi{convert_ordinate} & \code{nbody_uldm.plotting} & Function & \pageref{api:convert_ordinate}\\
+\refapi{EarthAtmosphere} & \code{nbody_uldm.atmosphere} & Class & \pageref{api:EarthAtmosphere}\\
+\refapi{FieldProfile} & \code{nbody_uldm.bmb} & Class & \pageref{api:FieldProfile}\\
+\refapi{FieldProfile.total} & \code{nbody_uldm.bmb} & Property & \pageref{api:FieldProfile.total}\\
+\refapi{ForceResult} & \code{nbody_uldm} & Class & \pageref{api:ForceResult}\\
+\refapi{four_layer_force_response} & \code{nbody_uldm.bmb} & Function & \pageref{api:four_layer_force_response}\\
+\refapi{fractional_alpha_shift} & \code{nbody_uldm.atmosphere} & Function & \pageref{api:fractional_alpha_shift}\\
+\refapi{free_wind_pa} & \code{nbody_uldm.atmosphere} & Function & \pageref{api:free_wind_pa}\\
+\refapi{gradient_acceleration} & \code{nbody_uldm.atmosphere} & Function & \pageref{api:gradient_acceleration}\\
+\refapi{Halo} & \code{nbody_uldm.atmosphere} & Class & \pageref{api:Halo}\\
+\refapi{Halo.pressure_pa} & \code{nbody_uldm.atmosphere} & Property & \pageref{api:Halo.pressure_pa}\\
+\refapi{Halo.y_max} & \code{nbody_uldm.atmosphere} & Property & \pageref{api:Halo.y_max}\\
+\refapi{MomentFamilies} & \code{nbody_uldm.bmb} & Class & \pageref{api:MomentFamilies}\\
+\refapi{panel_info} & \code{nbody_uldm.plotting} & Function & \pageref{api:panel_info}\\
+\refapi{PlaneWave} & \code{nbody_uldm} & Class & \pageref{api:PlaneWave}\\
+\refapi{plot_constraints} & \code{nbody_uldm.plotting} & Function & \pageref{api:plot_constraints}\\
+\refapi{plot_csv} & \code{nbody_uldm.plotting} & Function & \pageref{api:plot_csv}\\
+\refapi{plot_parameter_space} & \code{nbody_uldm.plotting} & Function & \pageref{api:plot_parameter_space}\\
+\refapi{ProbeSphere} & \code{nbody_uldm.atmosphere} & Class & \pageref{api:ProbeSphere}\\
+\refapi{ProbeSphere.screening_factor} & \code{nbody_uldm.atmosphere} & Method & \pageref{api:ProbeSphere.screening_factor}\\
+\refapi{Problem} & \code{nbody_uldm} & Class & \pageref{api:Problem}\\
+\refapi{projection_index} & \code{nbody_uldm.plotting} & Function & \pageref{api:projection_index}\\
+\refapi{solve} & \code{nbody_uldm} & Function & \pageref{api:solve}\\
+\refapi{solve_concentric} & \code{nbody_uldm} & Function & \pageref{api:solve_concentric}\\
+\refapi{solve_four_layer} & \code{nbody_uldm} & Function & \pageref{api:solve_four_layer}\\
+\refapi{Sphere} & \code{nbody_uldm} & Class & \pageref{api:Sphere}\\
+\refapi{sphere_moments} & \code{nbody_uldm.bmb} & Function & \pageref{api:sphere_moments}\\
+\refapi{SphereMoments} & \code{nbody_uldm.bmb} & Class & \pageref{api:SphereMoments}\\
+\refapi{SphereMoments.at_mu} & \code{nbody_uldm.bmb} & Method & \pageref{api:SphereMoments.at_mu}\\
+\refapi{static_field} & \code{nbody_uldm.atmosphere} & Function & \pageref{api:static_field}\\
+\refapi{vertical_wind} & \code{nbody_uldm.atmosphere} & Function & \pageref{api:vertical_wind}\\
+\refapi{VerticalWind} & \code{nbody_uldm.atmosphere} & Class & \pageref{api:VerticalWind}\\
+\bottomrule\end{longtable}\endgroup
+\clearpage
+\section{Implementation index}
+This index locates every explicit Python function and method definition in the wheel, including nested definitions, property getters, and constructor checks. Each heading is a module under \code{nbody_uldm}. A line number refers to its source inside this release. Re-exported functions appear once here at their implementation; the alphabetical index gives their public import paths. The 48 Python modules contain 374 explicit definitions. Python generates dataclass constructors at runtime. Their call signatures appear in the public reference.
+\begin{multicols}{2}\raggedcolumns\footnotesize\setlength{\parskip}{0pt}\smallskip
+\modhead{__init__}{Public imports and package version.}
+{\itshape No explicit definitions.}\par
+\modhead{_atmosphere_plane}{Planar atmospheric propagation and halo averaging.}
+\sourceentry{20}{_gauss}
+\sourceentry{24}{_intervals}
+\sourceentry{34}{_exact_modes}
+\sourceentry{58}{_exact_modes.basis}
+\sourceentry{95}{_closed_airy}
+\sourceentry{99}{_closed_airy.basis}
+\sourceentry{140}{_channels}
+\sourceentry{187}{_halo_speed_cells}
+\sourceentry{199}{_halo_angle_parameters}
+\sourceentry{205}{_scalar_moments}
+\sourceentry{216}{_azimuth_current}
+\sourceentry{235}{_lower_directions}
+\sourceentry{242}{_lower_azimuth_current}
+\sourceentry{259}{plane_average}
+\modhead{_atmosphere_sphere}{Spherical waves for a uniform interior and exponential air.}
+\sourceentry{16}{_profile_parameters}
+\sourceentry{30}{static_profile}
+\sourceentry{79}{_bessel_ratio}
+\sourceentry{92}{_surface_pair}
+\sourceentry{127}{_matching_endpoint}
+\sourceentry{135}{radial_modes}
+\sourceentry{176}{radial_modes.rhs}
+\sourceentry{192}{_matching_weights}
+\sourceentry{216}{_normalize_modes}
+\sourceentry{235}{_bare_modes}
+\sourceentry{246}{_bare_modes.rhs}
+\sourceentry{270}{_geometric_moments}
+\sourceentry{279}{slow_mode_bounds}
+\modhead{_bmb.__init__}{Access to the historical field-moment implementation.}
+\sourceentry{8}{evaluate}
+\modhead{_bmb.dm_wind_momentum_current_optimized}{Sparse angular sums for the wind current.}
+\sourceentry{44}{_phase_i_power}
+\sourceentry{48}{_gaunt_legendre_coefficient}
+\sourceentry{84}{_theta_coupling_from_radial}
+\sourceentry{94}{sparse_current_coupling_terms}
+\sourceentry{135}{dense_pair_count}
+\sourceentry{139}{current_correction_bilinear}
+\sourceentry{148}{_initial_spherical_values}
+\sourceentry{156}{radial_wave_table_recurrence}
+\sourceentry{186}{radial_wave_table_recurrence.store_order}
+\sourceentry{278}{_accumulate_scattered_sparse}
+\modhead{_bmb.dm_wind_momentum_current_reference}{Reference angular sums for the wind current.}
+\sourceentry{71}{MomentumCurrentConfig.__post_init__}
+\sourceentry{103}{default_l_sum_max}
+\sourceentry{110}{gauss_legendre_y_grid}
+\sourceentry{117}{_series_from_coefficients}
+\sourceentry{124}{_sinhc}
+\sourceentry{143}{wind_weights_dimensionless}
+\sourceentry{222}{vacuum_current_multipoles}
+\sourceentry{235}{radial_coupling_matrices}
+\sourceentry{249}{theta_coupling_matrices}
+\sourceentry{270}{angular_coupling_tables}
+\sourceentry{278}{_active_order_mask}
+\sourceentry{285}{radial_wave_table}
+\sourceentry{347}{current_correction_bilinear}
+\sourceentry{358}{_accumulate_scattered}
+\sourceentry{396}{evaluate_momentum_current_multipoles}
+\sourceentry{475}{_associated_p1}
+\sourceentry{481}{_sum_basis}
+\sourceentry{495}{evaluate_current_at_mu}
+\modhead{_bmb.dm_wind_pressure_tensor_reference}{Reference pressure-tensor moments.}
+\sourceentry{63}{PressureTensorConfig.__post_init__}
+\sourceentry{99}{default_l_sum_max}
+\sourceentry{106}{gauss_legendre_y_grid}
+\sourceentry{113}{_series_from_coefficients}
+\sourceentry{120}{_sinhc}
+\sourceentry{139}{pressure_wind_weights_dimensionless}
+\sourceentry{216}{vacuum_pressure_multipoles}
+\sourceentry{236}{_legendre_derivative_values}
+\sourceentry{247}{scalar_coupling_matrices}
+\sourceentry{259}{vector_coupling_matrices}
+\sourceentry{273}{trace_coupling_matrices}
+\sourceentry{288}{spin2_coupling_matrices}
+\sourceentry{346}{angular_coupling_tables}
+\sourceentry{363}{_active_order_mask}
+\sourceentry{370}{radial_wave_table}
+\sourceentry{424}{correction_pair}
+\sourceentry{433}{_accumulate_scattered}
+\sourceentry{476}{evaluate_pressure_tensor_multipoles}
+\sourceentry{569}{_associated_p1}
+\sourceentry{575}{_associated_p2}
+\sourceentry{581}{_sum_basis}
+\sourceentry{597}{evaluate_tensor_at_mu}
+\modhead{_bmb.dm_wind_pressure_tensor_v2}{Sparse multipole sums for the pressure tensor.}
+\sourceentry{64}{PressureTensorV2Config.__post_init__}
+\sourceentry{80}{PressureTensorV2Config.as_reference_config}
+\sourceentry{124}{FamilySafety.as_dict}
+\sourceentry{139}{_phase_i_power}
+\sourceentry{143}{_gaunt_legendre_coefficient}
+\sourceentry{174}{_vector_coupling_from_scalar}
+\sourceentry{183}{_trace_coupling_from_scalar}
+\sourceentry{191}{_candidate_pairs_for_L}
+\sourceentry{206}{sparse_cvt_coupling_terms}
+\sourceentry{248}{sparse_term_count}
+\sourceentry{255}{dense_pair_count}
+\sourceentry{259}{_initial_spherical_values}
+\sourceentry{267}{_needed_order_mask}
+\sourceentry{274}{_scatter_order_mask}
+\sourceentry{281}{radial_wave_table_recurrence}
+\sourceentry{303}{radial_wave_table_recurrence.store_order}
+\sourceentry{394}{correction_pair}
+\sourceentry{403}{_accumulate_scattered_sparse}
+\sourceentry{450}{estimate_radial_chunk_memory_bytes}
+\sourceentry{455}{_nan_array}
+\sourceentry{459}{_result_with_scattered}
+\modhead{_bmb.dm_wind_pressure_tensor_v3}{Pressure tensor with optimized angular contractions.}
+\sourceentry{65}{PressureTensorV3Config.__post_init__}
+\sourceentry{83}{PressureTensorV3Config.as_reference_config}
+\sourceentry{99}{PressureTensorV3Config.as_v2_config}
+\sourceentry{122}{default_l_sum_max}
+\sourceentry{126}{_phase_i_power}
+\sourceentry{130}{_candidate_pairs_for_L}
+\sourceentry{134}{_triangle_allowed}
+\sourceentry{138}{_log_factorial}
+\sourceentry{145}{wigner_3j_int}
+\sourceentry{199}{analytic_spin2_D_coefficient}
+\sourceentry{222}{sparse_analytic_d_coupling_terms}
+\sourceentry{247}{sparse_term_count}
+\sourceentry{253}{dense_pair_count}
+\sourceentry{257}{estimate_radial_chunk_memory_bytes}
+\sourceentry{261}{preflight_family_safety}
+\sourceentry{326}{_result_with_scattered}
+\sourceentry{335}{evaluate_pressure_tensor_multipoles_v3}
+\modhead{_bmb.dm_wind_thin_born_force}{Born wind moment for a compact target.}
+\sourceentry{34}{compact_born_response}
+\sourceentry{40}{_response_values}
+\sourceentry{51}{_force_vacuum_multipoles}
+\sourceentry{67}{evaluate_thin_born_force_multipoles}
+\modhead{_bmb.finite}{Stable radial matching and exterior BMB observables.}
+\sourceentry{32}{_deep_forbidden_ratio}
+\sourceentry{46}{_large_modified_ratio}
+\sourceentry{48}{_large_modified_ratio.polynomial}
+\sourceentry{61}{_interior_surface_pair}
+\sourceentry{109}{_incident_wave}
+\sourceentry{116}{_weak_scattered_wave}
+\sourceentry{137}{_matched_scattered_wave}
+\sourceentry{172}{_scattered_wave}
+\sourceentry{199}{matched_exterior}
+\sourceentry{215}{_wave_table}
+\sourceentry{237}{_correction}
+\sourceentry{242}{_field_gradient}
+\sourceentry{267}{_wind_moment}
+\sourceentry{285}{_tensor_moments}
+\sourceentry{309}{evaluate}
+\modhead{_bmb.forces}{Signed per-body force responses and dipole averaging.}
+\sourceentry{8}{_decimal}
+\sourceentry{18}{average_force_response}
+\sourceentry{59}{_longitudinal}
+\sourceentry{63}{four_layer_force_response}
+\sourceentry{116}{concentric_force_response}
+\modhead{_bmb.high_k_phase_shift_riccati_v3b}{Radial basis functions, quadrature and partial-wave sums.}
+\sourceentry{51}{PhaseShiftRiccatiV3bConfig.__post_init__}
+\sourceentry{74}{default_l_sum_max}
+\sourceentry{80}{nk_for_k0}
+\sourceentry{101}{_cached_legendre_nodes_weights}
+\sourceentry{118}{gauss_legendre_y_grid}
+\sourceentry{150}{_sinhc}
+\sourceentry{159}{_series_from_coefficients}
+\sourceentry{176}{source_weight_array_dimensionless}
+\sourceentry{260}{_initial_spherical_values}
+\sourceentry{268}{_active_order_mask}
+\sourceentry{283}{clebsch_l1_p1}
+\sourceentry{287}{clebsch_l0_p1}
+\sourceentry{291}{clebsch_l2_p1}
+\sourceentry{301}{clebsch_l2_p2}
+\sourceentry{305}{clebsch_l3_p1}
+\sourceentry{309}{clebsch_l3_p2}
+\sourceentry{315}{clebsch_l4_p1}
+\sourceentry{321}{clebsch_l4_p2}
+\sourceentry{327}{clebsch_l4_p3}
+\sourceentry{333}{clebsch_l5_p1}
+\sourceentry{339}{clebsch_l5_p2}
+\sourceentry{345}{clebsch_l5_p3}
+\sourceentry{351}{_phase_shift_riccati_table_chunk}
+\sourceentry{374}{_phase_shift_riccati_table_chunk.store_order}
+\sourceentry{486}{_scattered_pair_from_table}
+\sourceentry{515}{_project_pair}
+\sourceentry{523}{_accumulate_multipole_table_chunk}
+\sourceentry{570}{estimate_dense_table_memory_bytes}
+\sourceentry{580}{estimate_chunked_table_memory_bytes}
+\sourceentry{586}{_normalize_multipoles}
+\sourceentry{597}{partial_wave_multipoles_v3b}
+\modhead{_bmb.quadrature}{Angular and radial weights for a shifted Gaussian.}
+\sourceentry{22}{BMBQuadrature.wave_numbers}
+\sourceentry{34}{bmb_quadrature}
+\modhead{_execution}{Worker launch and output validation.}
+\sourceentry{8}{checkout_root}
+\sourceentry{12}{run_directory}
+\sourceentry{24}{run_worker}
+\modhead{_solvers.__init__}{Namespace for bundled numerical kernels.}
+{\itshape No explicit definitions.}\par
+\modhead{_solvers.born}{Core and shell first-Born form factors and stress.}
+\sourceentry{21}{_validate}
+\sourceentry{57}{_BornField.__init__}
+\sourceentry{69}{_BornField._integrals}
+\sourceentry{89}{_BornField.radial_coefficients}
+\sourceentry{106}{_BornField.values_and_gradients}
+\sourceentry{126}{_unit_rule}
+\sourceentry{130}{_gauss_interval}
+\sourceentry{136}{_incident}
+\sourceentry{143}{_tensor1}
+\sourceentry{158}{_contour_force1}
+\sourceentry{167}{_interface_moment1}
+\sourceentry{175}{_homogeneous_diagnostic}
+\sourceentry{215}{born_case}
+\modhead{_solvers.born_layers}{First-Born stress and forces for multiple layers.}
+\sourceentry{35}{_inputs}
+\sourceentry{69}{_integer_option}
+\sourceentry{80}{_LayeredBornField.__init__}
+\sourceentry{90}{_scaled_shell_moment}
+\sourceentry{97}{_ball_shape}
+\sourceentry{109}{_shell_shape_correction}
+\sourceentry{128}{_form_factors}
+\sourceentry{173}{form_factor_case}
+\sourceentry{178}{born_case}
+\modhead{_solvers.boundaries}{Wave matching across finite radial steps.}
+\sourceentry{9}{regular}
+\sourceentry{33}{outgoing_g_dtn}
+\sourceentry{43}{outgoing_ratio}
+\modhead{_solvers.cache_identity}{Identifiers for cached angular coefficients.}
+\sourceentry{9}{sha}
+\sourceentry{12}{digest}
+\modhead{_solvers.fields}{Cartesian field values and analytic gradients.}
+\sourceentry{8}{angular_derivatives}
+\sourceentry{19}{field_gradient}
+\sourceentry{40}{field_values}
+\modhead{_solvers.forces}{Material-surface and vacuum-contour force integrals.}
+\sourceentry{8}{surface_force}
+\sourceentry{14}{stress_force}
+\modhead{_solvers.full_solver}{Finite-wave core and shell force calculations.}
+\sourceentry{29}{ConcentricMaterial.__init__}
+\sourceentry{46}{ConcentricMaterial._potential}
+\sourceentry{53}{ConcentricMaterial.prepare}
+\sourceentry{57}{ConcentricMaterial.matrix_per_d}
+\sourceentry{62}{_stress_tensor}
+\sourceentry{71}{_tensor_at}
+\sourceentry{78}{_integrated_tensor_force}
+\sourceentry{87}{_interface_observables}
+\sourceentry{96}{_material_forces}
+\sourceentry{119}{_transport_force}
+\sourceentry{152}{_validate}
+\sourceentry{183}{_json_safe}
+\sourceentry{197}{run_case}
+\modhead{_solvers.gaunt}{Sparse coupling of real spherical harmonics.}
+\sourceentry{16}{fac}
+\sourceentry{18}{wigner3j}
+\sourceentry{30}{expansion}
+\sourceentry{35}{real_gaunt}
+\sourceentry{48}{GauntTable.__init__}
+\sourceentry{84}{GauntTable.apply}
+\modhead{_solvers.harmonics}{Orthonormal real spherical harmonics.}
+\sourceentry{8}{indices}
+\sourceentry{11}{polar}
+\sourceentry{15}{harmonics}
+\modhead{_solvers.incident}{Expansion coefficients of the incident plane wave.}
+\sourceentry{6}{plane_wave}
+\modhead{_solvers.layer_run}{Load a packaged sensor and manage its calculation.}
+\sourceentry{16}{load_layers}
+\sourceentry{49}{run}
+\modhead{_solvers.layer_wave}{Tensor and contour response of concentric layers.}
+\sourceentry{35}{LayeredMaterial.__init__}
+\sourceentry{56}{LayeredMaterial._potential}
+\sourceentry{63}{_validated_layers}
+\sourceentry{82}{_validate}
+\sourceentry{106}{_modal_moments}
+\sourceentry{122}{_interface_forces}
+\sourceentry{150}{wave_case}
+\modhead{_solvers.materials}{Potential multipoles for spherical material volumes.}
+\sourceentry{19}{Sphere.__post_init__}
+\sourceentry{24}{multipoles}
+\sourceentry{39}{SpheresMaterial.__init__}
+\sourceentry{57}{SpheresMaterial.project}
+\sourceentry{60}{SpheresMaterial.unpack}
+\sourceentry{62}{SpheresMaterial.matrix_at}
+\sourceentry{65}{SpheresMaterial.prepare}
+\sourceentry{73}{SpheresMaterial.matrix_per_d}
+\modhead{_solvers.precise}{Arbitrary-precision finite-wave and static matching.}
+\sourceentry{21}{Shell.mass}
+\sourceentry{34}{_number}
+\sourceentry{41}{_model}
+\sourceentry{62}{_regions}
+\sourceentry{75}{_basis}
+\sourceentry{105}{_Mode.__init__}
+\sourceentry{128}{_Mode._evaluate}
+\sourceentry{133}{_Mode.at}
+\sourceentry{141}{_decimal}
+\sourceentry{145}{_check_precision}
+\sourceentry{150}{static_case}
+\sourceentry{163}{static_case.moment}
+\sourceentry{192}{_wave_at}
+\sourceentry{202}{_intensity_moment}
+\sourceentry{213}{_legendre}
+\sourceentry{223}{_angular_rule}
+\sourceentry{229}{_contour_force}
+\sourceentry{245}{_contours}
+\sourceentry{258}{finite_case}
+\sourceentry{291}{finite_case.acceleration}
+\sourceentry{309}{finite_case.vectors}
+\sourceentry{312}{finite_case.decimal_vectors}
+\modhead{_solvers.quadrature}{Angular quadrature nodes and weights.}
+\sourceentry{5}{angular_rule}
+\modhead{_solvers.radial_v2}{Finite-wave radial multipole integration.}
+\sourceentry{16}{chebyshev_rule}
+\sourceentry{30}{panel_edges}
+\sourceentry{59}{RadialSolution.harmonics}
+\sourceentry{120}{RadialSolution.fields_xyz}
+\sourceentry{129}{solve_radial}
+\sourceentry{177}{solve_radial.add}
+\modhead{_solvers.resources}{Output paths, run locking and integrity checks.}
+\sourceentry{21}{validate_output}
+\sourceentry{31}{source_hashes}
+\sourceentry{45}{_acquire_lock}
+\sourceentry{71}{shared_worker_lock}
+\sourceentry{83}{Run.__init__}
+\sourceentry{86}{Run.__enter__}
+\sourceentry{111}{Run._write_receipt}
+\sourceentry{114}{Run._check_memory}
+\sourceentry{121}{Run._monitor_memory}
+\sourceentry{127}{Run.__exit__}
+\modhead{_solvers.sphere_reference}{Independent one-sphere radial matching.}
+\sourceentry{10}{interior}
+\sourceentry{19}{match}
+\modhead{_solvers.sphere_response}{Surface response of a homogeneous sphere.}
+\sourceentry{6}{hankel}
+\sourceentry{10}{log_slopes}
+\sourceentry{24}{response}
+\modhead{_solvers.spheres}{Local multipoles for collinear homogeneous spheres.}
+\sourceentry{17}{harmonics}
+\sourceentry{27}{translation}
+\sourceentry{49}{Operator.solve}
+\sourceentry{70}{prepare}
+\sourceentry{97}{Solution.profiles}
+\sourceentry{109}{Solution.forces}
+\modhead{_solvers.transport}{One-sphere transport cross section and force.}
+\sourceentry{7}{transport}
+\modhead{_vertical_plane}{Planar vertical current at the wind poles.}
+\sourceentry{13}{_transmission}
+\sourceentry{47}{_density}
+\sourceentry{52}{_direct_entry_edges}
+\sourceentry{72}{_pole_average}
+\sourceentry{105}{plane_radial_average}
+\modhead{_vertical_sphere}{Spherical vertical current at the wind poles.}
+\sourceentry{22}{_quadrature}
+\sourceentry{26}{_adjacent_log_gaps}
+\sourceentry{49}{low_radial}
+\sourceentry{68}{low_radial.rhs}
+\sourceentry{112}{pole_shell}
+\sourceentry{211}{opaque_radial_logbound}
+\modhead{_worker}{Dispatch a worker to the selected numerical backend.}
+\sourceentry{11}{solver_module}
+\sourceentry{15}{local_spheres}
+\sourceentry{37}{global_multipole}
+\sourceentry{64}{analytic_sphere}
+\sourceentry{72}{concentric_spheres}
+\sourceentry{136}{dispatch}
+\sourceentry{167}{main}
+\modhead{atmosphere}{Screened field, gradient and wind in terrestrial air.}
+\sourceentry{29}{EarthAtmosphere.__post_init__}
+\sourceentry{45}{Halo.__post_init__}
+\sourceentry{59}{Halo.y_max}
+\sourceentry{68}{Halo.pressure_pa}
+\sourceentry{80}{ProbeSphere.__post_init__}
+\sourceentry{90}{ProbeSphere.screening_factor}
+\sourceentry{106}{_check_coupling}
+\sourceentry{111}{_shift_factor}
+\sourceentry{127}{fractional_alpha_shift}
+\sourceentry{132}{gradient_acceleration}
+\sourceentry{144}{_heights}
+\sourceentry{151}{static_field}
+\sourceentry{180}{_gauss}
+\sourceentry{184}{_segments}
+\sourceentry{191}{_speed_nodes}
+\sourceentry{198}{_angular_measure}
+\sourceentry{226}{_free_moments}
+\sourceentry{234}{free_wind_pa}
+\sourceentry{240}{_angular_basis}
+\sourceentry{258}{_shell}
+\sourceentry{281}{atmospheric_moments}
+\sourceentry{450}{_directed_speed_moment}
+\sourceentry{459}{vertical_wind}
+\modhead{backends}{Public adapters for separated and concentric solvers.}
+\sourceentry{17}{solve}
+\sourceentry{71}{solve_concentric}
+\modhead{bmb}{Exterior field moments and angular reconstruction.}
+\sourceentry{27}{FieldProfile.total}
+\sourceentry{41}{_series}
+\sourceentry{57}{SphereMoments.at_mu}
+\sourceentry{89}{sphere_moments}
+\modhead{four_layer}{Plane-wave response of the spherical sensor models.}
+\sourceentry{9}{solve_four_layer}
+\modhead{model}{Geometry, incidence and force-result dataclasses.}
+\sourceentry{7}{_vec}
+\sourceentry{20}{Sphere.__post_init__}
+\sourceentry{38}{ConcentricGeometry.__post_init__}
+\sourceentry{51}{PlaneWave.__post_init__}
+\sourceentry{66}{Problem.__post_init__}
+\modhead{plotting.__init__}{Discovery, data overlays and paper panels.}
+\sourceentry{13}{available_panels}
+\sourceentry{26}{_panel_folder}
+\sourceentry{34}{panel_info}
+\sourceentry{40}{plot_csv}
+\sourceentry{56}{plot_parameter_space}
+\modhead{plotting._constraints}{Catalog records, coupling conversions and selections.}
+\sourceentry{71}{convert_ordinate}
+\sourceentry{149}{_catalog}
+\sourceentry{200}{_result_kind}
+\sourceentry{208}{_check_coupling}
+\sourceentry{213}{available_constraints}
+\sourceentry{229}{projection_index}
+\sourceentry{238}{_mapped_values}
+\sourceentry{258}{_ordinate_label}
+\sourceentry{265}{_values}
+\sourceentry{300}{constraint_data}
+\sourceentry{309}{_visible_values}
+\sourceentry{325}{_limits}
+\sourceentry{334}{plot_constraints}
+\modhead{plotting._curves}{Delimited tables, segments and exclusion shading.}
+\sourceentry{10}{positive_range}
+\sourceentry{17}{_read_table}
+\sourceentry{55}{draw_table}
+\sourceentry{67}{draw_segments}
+\end{multicols}
+\end{document}

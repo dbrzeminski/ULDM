@@ -1,0 +1,90 @@
+[
+  {
+    "id": "sherrill_ybp_sr_photon",
+    "file": "sherrill_ybp_sr_photon.csv",
+    "label": "Sherrill Yb⁺/Sr",
+    "ordinate": "sherrill_photon",
+    "fill": "above",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "photon": "sherrill_double"
+    },
+    "source": "https://arxiv.org/abs/2302.04565v2",
+    "source_figure": "Fig. 6 lower",
+    "source_version": "arXiv:2302.04565v2",
+    "source_detail": "Fig. 6 lower, fig_6_v2.pdf. Author PDF 95% limit vector extracted from the published quadratic mass and dimensionless coupling axes. Amplitude limit, local scalar density 0.3 GeV/cm^3, quadratic stochastic factor one. The package coefficient is twice the source coefficient. The all-other-coefficients-zero photon slice is direct.",
+    "dataset_ids": [
+      "npl_ybp_sr"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "sherrill_2023_quadratic_clock",
+    "band": "2m_phi",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "magnitude",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      5.172497572550958e-21,
+      3.4447626220990047e-17
+    ]
+  },
+  {
+    "id": "sherrill_sr_cs_electron_difference",
+    "file": "sherrill_sr_cs_electron_difference.csv",
+    "label": "Sherrill Sr/Cs (electron mass − gluon)",
+    "ordinate": "sherrill_electron_minus_gluon",
+    "fill": "above",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "electron_mass": "sherrill_double",
+      "gluon": "sherrill_gluon_slice"
+    },
+    "source": "https://arxiv.org/abs/2302.04565v2",
+    "source_figure": "Fig. 8 upper",
+    "source_version": "arXiv:2302.04565v2",
+    "source_detail": "Fig. 8 upper, fig_8_v2.pdf. Author PDF 95% limit vector extracted from the published quadratic mass and dimensionless coupling axes. Amplitude limit, local scalar density 0.3 GeV/cm^3, quadratic stochastic factor one. The package coefficient is twice the source coefficient. Electron-only with d_g = 0 and every other coefficient zero. For the gluon-only slice use the full Sr/Cs response 1.07 |d_g|, so the native electron-difference upper limit is multiplied by 2/1.07.",
+    "dataset_ids": [
+      "npl_sr_cs"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "sherrill_2023_quadratic_clock",
+    "band": "2m_phi",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "magnitude",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      1.8000417768278335e-21,
+      1.72263997481894e-18
+    ]
+  },
+  {
+    "id": "sherrill_sr_cs_light_quark_difference",
+    "file": "sherrill_sr_cs_light_quark_difference.csv",
+    "label": "Sherrill Sr/Cs (light quark mass − gluon)",
+    "ordinate": "sherrill_light_quark_minus_gluon",
+    "fill": "above",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "average_light_quark_mass": "sherrill_double"
+    },
+    "source": "https://arxiv.org/abs/2302.04565v2",
+    "source_figure": "Fig. 8 lower",
+    "source_version": "arXiv:2302.04565v2",
+    "source_detail": "Fig. 8 lower, fig_8_v2.pdf. Author PDF 95% limit vector extracted from the published quadratic mass and dimensionless coupling axes. Amplitude limit, local scalar density 0.3 GeV/cm^3, quadratic stochastic factor one. The package coefficient is twice the source coefficient. Average-light-quark-only with d_g = 0 and every other coefficient zero. The related electron-difference trace supplies the shared Sr/Cs pure-gluon slice.",
+    "dataset_ids": [
+      "npl_sr_cs"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "sherrill_2023_quadratic_clock",
+    "band": "2m_phi",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "magnitude",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      1.8000417768278335e-21,
+      1.72263997481894e-18
+    ]
+  }
+]

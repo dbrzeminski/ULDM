@@ -1,0 +1,317 @@
+[
+  {
+    "id": "brax_pair_neutron_optical_bragg",
+    "label": "Brax et al. neutron optical and Bragg",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_neutron_optical_bragg.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 12. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.8254773570159086e-05,
+      125857.65508906661
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_neutron_optical_total",
+    "label": "Brax et al. neutron optical and total",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_neutron_optical_total.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 13. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0,
+      3228758.644876228
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_hd",
+    "label": "Brax et al. ${\\rm HD}^+$",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_hd.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 14. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0,
+      10576.06064720515
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_h2",
+    "label": "Brax et al. ${\\rm H}_2$",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_h2.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 15. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0,
+      7593.531335133553
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_antiprotonic_helium",
+    "label": "Brax et al. antiprotonic helium",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_antiprotonic_helium.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 16. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0,
+      65151.82121506297
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_muonic_deuterium",
+    "label": "Brax et al. muonic deuterium",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_muonic_deuterium.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 17. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0,
+      2045703.7054678216
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_green_longer",
+    "label": "Brax et al. green trace (longer separation)",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_green_longer.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 25. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. One of the closely spaced green traces by the AFM and micro-oscillator labels. The plot does not label this trace individually.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      0.3149496802081945,
+      5.443916490812032
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_green_intermediate",
+    "label": "Brax et al. green trace (intermediate separation)",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_green_intermediate.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 26. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. One of the closely spaced green traces by the AFM and micro-oscillator labels. The plot does not label this trace individually.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      0.4008931329931426,
+      8.709325760566822
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_afm",
+    "label": "Brax et al. AFM (shortest green trace)",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_afm.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 27. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. AFM identification follows the shortest-range falloff.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      2.0011280754558474,
+      15.450879281706273
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_lamoreaux",
+    "label": "Brax et al. Lamoreaux",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_lamoreaux.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 28. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. Includes the figure's horizontal dashed continuation.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      0.0010001729269953547,
+      0.6537538144584121
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_iupui",
+    "label": "Brax et al. IUPUI",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_iupui.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 29. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. Includes the figure's horizontal dashed continuation.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      0.0010001729269953547,
+      4.9927852202534355
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_stanford",
+    "label": "Brax et al. Stanford",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_stanford.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 33. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. Includes the figure's horizontal dashed continuation.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0002447299707829e-06,
+      0.0500168257874012
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_blue_upper",
+    "label": "Brax et al. unlabeled upper blue trace",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_blue_upper.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 34. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1. The figure gives no separate label for this blue trace.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      0.0009318215703584742,
+      0.06395894188906502
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_eot_wash",
+    "label": "Brax et al. Eöt-Wash",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_eot_wash.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 36. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      1.0002447299707829e-06,
+      0.0068110706287582
+    ],
+    "mappings": {}
+  },
+  {
+    "id": "brax_pair_bouncing_neutrons",
+    "label": "Brax et al. bouncing neutrons",
+    "ordinate": "inverse_lambda_n_gev_inv",
+    "file": "brax_pair_bouncing_neutrons.csv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/1710.00850v1#page=13",
+    "source_detail": "arXiv:1710.00850v1, Fig. 2, SummaryPlotAII.pdf, colored PDF path 37. Vector extraction calibrated on the printed log axes. The authors' 95% CL excluded region lies above the curve. Equal proton and neutron coupling to a real scalar, Eq. (2.1) Oa. The plotted ordinate is 1/Lambda_N in GeV^-1.",
+    "source_version": "arXiv:1710.00850v1",
+    "source_figure": "Fig. 2",
+    "extraction": "author PDF vectors",
+    "operator": "Oa = phi^2 Nbar N / (2 Lambda_N)",
+    "confidence": "95% CL (as published)",
+    "source_mass_range_eV": [
+      2.8580068642226076e-05,
+      0.6753858460777807
+    ],
+    "mappings": {}
+  }
+]

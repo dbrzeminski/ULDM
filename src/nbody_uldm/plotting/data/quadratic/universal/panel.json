@@ -1,0 +1,62 @@
+{
+  "paper": "figure2_standalone, Fig. 2",
+  "convention": "Positive dimensionless universal quadratic coupling d.",
+  "ylabel": "$d$",
+  "xlim": [
+    1e-12,
+    2.1587927667898825e-07
+  ],
+  "ylim": [
+    1e+17,
+    1e+30
+  ],
+  "kR_per_eV": 26889012500.0,
+  "paper_curves": [
+    "sn1987a",
+    "bbn",
+    "lageos_ii",
+    "microscope_recast",
+    "microscope_projection"
+  ],
+  "curves": {
+    "sn1987a": {
+      "label": "SN1987A",
+      "role": "estimate",
+      "source": "Sibiryakov, Sørensen and Yu (arXiv:2006.04820v2), Sec. 5, free-streaming estimate.",
+      "color": "0.45",
+      "fill": "above",
+      "mass_range_eV": [
+        1e-12,
+        2.1587927667898825e-07
+      ]
+    },
+    "bbn": {
+      "label": "BBN",
+      "role": "approximation",
+      "source": "Graphical high-mass BBN approximation from Fig. 2, following arXiv:2006.04820v2, Fig. 5. Positive universal coupling, scalar supplies all dark matter.",
+      "color": "0.45",
+      "linestyle": "--"
+    },
+    "lageos_ii": {
+      "label": "LAGEOS-II sensitivity",
+      "role": "sensitivity",
+      "source": "Revisited LAGEOS-II sensitivity in Fig. 2, full ell=4 curve with source segment boundaries.",
+      "color": "#708090",
+      "fill": "above"
+    },
+    "microscope_recast": {
+      "label": "MICROSCOPE joint recast (stat. + syst.)",
+      "role": "recast",
+      "source": "figure2_standalone, Fig. 2",
+      "color": "#2ca02c",
+      "fill": "between"
+    },
+    "microscope_projection": {
+      "label": "MICROSCOPE full-signal projection (stat. only)",
+      "role": "projection",
+      "source": "figure2_standalone, Fig. 2",
+      "color": "#2ca02c",
+      "linestyle": "--"
+    }
+  }
+}

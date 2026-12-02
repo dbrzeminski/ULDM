@@ -1,0 +1,14 @@
+{
+  "geometry.csv": {
+    "source": "universal-coupling-scalars/outputs/exploratory/MICROSCOPE/folded_four_layer_20261016_v1/geometry.csv",
+    "source_sha256": "d481ba647cb29e46606dc86743b755815b50a55b14a4f8ebd02e108d60516734",
+    "selected_sha256": "cd0c7a551a9c7bd0b5d945d82ed55df74a283aa77ba285071d0f16e06bdbe1f3",
+    "selection": "geometry == folded_volume; all columns and sensor rows retained"
+  },
+  "screening.csv": {
+    "source": "universal-coupling-scalars/outputs/exploratory/MICROSCOPE/folded_four_layer_20261016_v1/screening.csv",
+    "source_sha256": "08b442154ffca33f7bff5ee28a6d6ac4c0b9bc3406bb9baf2089fa67c4962024",
+    "selected_sha256": "9268c9d8268d61c066a4ffbac00b8132200fca662cc89f614bf3bfe5e84a5c83",
+    "selection": "geometry == folded_volume; all columns and sensor rows retained"
+  }
+}

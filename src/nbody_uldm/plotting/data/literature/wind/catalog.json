@@ -1,0 +1,305 @@
+[
+  {
+    "id": "fu_suep_without_housing",
+    "label": "MICROSCOPE SUEP (without housing, Born)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": false,
+    "file": "fu_suep_without_housing.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "microscope_spin_suep",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#e68300",
+    "confidence": "2 sigma",
+    "source": "https://arxiv.org/abs/2606.07008v1",
+    "source_figure": "Fig. 4",
+    "source_mass_support_eV": [
+      0.001,
+      0.1
+    ],
+    "source_detail": "Fig. 4, original arXiv source asset figs/constraint_plot.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Spin-frequency N2B fit to the same sensor data for both housing variants. The solid curve uses only the two test mass cylinders. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The source shades above the solid curves. An independent near-best-point check finds first Born center-field corrections of order 0.4 (SUEP) and 0.8 (SUREF)."
+  },
+  {
+    "id": "fu_suep_with_housing",
+    "label": "MICROSCOPE SUEP (with housing, Born)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": true,
+    "file": "fu_suep_with_housing.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "dataset": "microscope_spin_suep",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#e68300",
+    "confidence": "2 sigma",
+    "excluded_side": "above",
+    "source": "https://arxiv.org/abs/2606.07008v1",
+    "source_figure": "Fig. 4",
+    "source_mass_support_eV": [
+      0.001,
+      0.1
+    ],
+    "source_detail": "Fig. 4, original arXiv source asset figs/constraint_plot.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Spin-frequency N2B fit to the same sensor data for both housing variants. The dashed curve includes a 0.935 kg outer cylindrical housing. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The source shades above the solid curves. An independent near-best-point check finds first Born center-field corrections of order 0.4 (SUEP) and 0.8 (SUREF)."
+  },
+  {
+    "id": "fu_suref_without_housing",
+    "label": "MICROSCOPE SUREF (without housing, Born)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": false,
+    "file": "fu_suref_without_housing.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "microscope_spin_suref",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#397aad",
+    "confidence": "2 sigma",
+    "source": "https://arxiv.org/abs/2606.07008v1",
+    "source_figure": "Fig. 4",
+    "source_mass_support_eV": [
+      0.001,
+      0.0967248779
+    ],
+    "source_detail": "Fig. 4, original arXiv source asset figs/constraint_plot.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Spin-frequency N2B fit to the same sensor data for both housing variants. The solid curve uses only the two test mass cylinders. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The source shades above the solid curves. An independent near-best-point check finds first Born center-field corrections of order 0.4 (SUEP) and 0.8 (SUREF)."
+  },
+  {
+    "id": "fu_suref_with_housing",
+    "label": "MICROSCOPE SUREF (with housing, Born)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": true,
+    "file": "fu_suref_with_housing.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "dataset": "microscope_spin_suref",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#397aad",
+    "confidence": "2 sigma",
+    "excluded_side": "above",
+    "source": "https://arxiv.org/abs/2606.07008v1",
+    "source_figure": "Fig. 4",
+    "source_mass_support_eV": [
+      0.001,
+      0.0967147514
+    ],
+    "source_detail": "Fig. 4, original arXiv source asset figs/constraint_plot.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Spin-frequency N2B fit to the same sensor data for both housing variants. The dashed curve includes a 0.935 kg outer cylindrical housing. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The source shades above the solid curves. An independent near-best-point check finds first Born center-field corrections of order 0.4 (SUEP) and 0.8 (SUREF)."
+  },
+  {
+    "id": "matsumoto_roll_1964",
+    "label": "Roll et al. (1964) (wind recast)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": true,
+    "file": "matsumoto_roll_1964.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "matsumoto_roll_1964",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#519d99",
+    "confidence": "95% CL acceleration inputs (Table I)",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.0061665477,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The low-mass cutoff is where the source's isolated-body model ceases to apply. Fu et al. Fig. 4 redraws the torsion-balance comparison (green)."
+  },
+  {
+    "id": "matsumoto_braginskii_1972",
+    "label": "Braginskii et al. (1972) (wind recast)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": true,
+    "file": "matsumoto_braginskii_1972.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "matsumoto_braginskii_1972",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#cc9023",
+    "confidence": "95% CL acceleration inputs (Table I)",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.0562801663,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The low-mass cutoff is where the source's isolated-body model ceases to apply. Fu et al. Fig. 4 redraws the torsion-balance comparison (green)."
+  },
+  {
+    "id": "matsumoto_eot_wash_1994",
+    "label": "Eöt-Wash (1994) (wind recast)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": true,
+    "file": "matsumoto_eot_wash_1994.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "matsumoto_eot_wash_1994",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#cc654e",
+    "confidence": "95% CL acceleration inputs (Table I)",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.0113950724,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The low-mass cutoff is where the source's isolated-body model ceases to apply. Fu et al. Fig. 4 redraws the torsion-balance comparison (green)."
+  },
+  {
+    "id": "matsumoto_eot_wash_2008_2012",
+    "label": "Eöt-Wash (2008/2012) (wind recast)",
+    "ordinate": "sigma_n_cm2",
+    "role": "recast",
+    "default": true,
+    "file": "matsumoto_eot_wash_2008_2012.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "matsumoto_eot_wash_2008_2012",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#487ec2",
+    "confidence": "95% CL acceleration inputs (Table I)",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.0228354456,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The source fit uses its weak-scattering wind template and an incident halo at the target. The low-mass cutoff is where the source's isolated-body model ceases to apply. Fu et al. Fig. 4 redraws the torsion-balance comparison (green)."
+  },
+  {
+    "id": "matsumoto_sn_cooling",
+    "label": "Nucleon cooling (free-streaming edge)",
+    "ordinate": "sigma_n_cm2",
+    "role": "cooling",
+    "default": true,
+    "file": "matsumoto_sn_cooling.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "matsumoto_sn_cooling",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#60646e",
+    "origin": "https://arxiv.org/abs/0709.3825",
+    "excluded_side": "above",
+    "dilatonic_fill": "none",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.001,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Gray horizontal threshold for nucleon bremsstrahlung from the cited Olive–Pospelov analysis. The free-streaming estimate supplies a weak-coupling edge. The figure gives no trapping edge. The dilatonic magnitude shown is for the nucleon part of universal mass scaling."
+  },
+  {
+    "id": "matsumoto_background_force",
+    "label": "Wake force (published estimate)",
+    "ordinate": "sigma_n_cm2",
+    "role": "estimate",
+    "default": true,
+    "file": "matsumoto_background_force.csv",
+    "fill": "above",
+    "linestyle": "-",
+    "dataset": "matsumoto_background_force",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#71717a",
+    "origin": "https://arxiv.org/abs/2401.08745v2",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.001,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. The light gray region is the short-range halo-background force estimate from Van Tilburg. Fu et al. Fig. 4 redraws the same analysis in gray. Maps to universal coupling magnitude in the isoscalar mass-density approximation. The original estimate uses an approximate geometry and has no assigned confidence level."
+  },
+  {
+    "id": "matsumoto_asymmetric_tb",
+    "label": "Asymmetric torsion balance (projection)",
+    "ordinate": "sigma_n_cm2",
+    "role": "projection",
+    "default": false,
+    "file": "matsumoto_asymmetric_tb.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "dataset": "matsumoto_asymmetric_tb",
+    "coupling_sign": "magnitude",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#292929",
+    "origin": "https://arxiv.org/abs/2409.09950v2",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.001,
+      1.0
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Projected sensitivity from an asymmetric rotating torsion balance. Maps to universal coupling magnitude in the isoscalar mass-density approximation."
+  },
+  {
+    "id": "matsumoto_iron_screening",
+    "label": "Thick iron wall (published threshold)",
+    "ordinate": "sigma_n_cm2",
+    "role": "screening",
+    "default": false,
+    "file": "matsumoto_iron_screening.csv",
+    "fill": "none",
+    "linestyle": ":",
+    "dataset": "matsumoto_iron_screening",
+    "coupling_sign": "repulsive",
+    "operator": "Real-scalar contact benchmark −g_N φ² N̄N/2, with equal nucleon coefficients.",
+    "mappings": {
+      "universal": "sigma_isoscalar"
+    },
+    "color": "#353535",
+    "source": "https://arxiv.org/abs/2506.07763v2",
+    "source_figure": "Fig. 2",
+    "source_mass_support_eV": [
+      0.001,
+      0.0840850221
+    ],
+    "source_detail": "Fig. 2, original arXiv source asset Figures/limits.pdf. Digitized from the vector path within the displayed figure window. Elastic microscopic cross section per nucleon, equal proton and neutron contact amplitudes. Repulsive branch only. The source's dotted threshold concerns penetration of a thick iron wall. At m_phi=0.01 eV and v=0.001, Fig. 2 shows 2.00e-47 cm² compared with 2.69e-52 cm² from the stated Appendix A contact propagation criterion. Use the published trajectory as a comparison line with that qualification."
+  }
+]

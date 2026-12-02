@@ -1,0 +1,199 @@
+{
+  "files": {
+    "born.py": {
+      "adaptations": [
+        "Copied byte for byte."
+      ],
+      "source_path": "n-body/code/exploratory/concentric_spheres_20261123_v1/born.py",
+      "source_sha256": "6c5542ac13c2a79327e4f0647486981a86ed599527d165b9c771e36ebcc54ac5",
+      "source_version": "concentric_spheres_20261123_v1"
+    },
+    "born_layers.py": {
+      "adaptations": [
+        "Imported the packaged concentric Born helpers."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/born_layers.py",
+      "source_sha256": "155b4dbf36a6917fa169b0ddea7572e797bc6b76d24fc6da802734af0a332710",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "boundaries.py": {
+      "adaptations": [
+        "Copied byte for byte."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_20261013_v1/boundaries.py",
+      "source_sha256": "ec3d42581bd51b53453916f36da3ccc04b1a2aa14acf7f3711cd14bfefb0ffda",
+      "source_version": "multipole_finite_k_20261013_v1"
+    },
+    "cache_identity.py": {
+      "adaptations": [
+        "Retained the source hash and metadata digest functions used by the Gaunt table."
+      ],
+      "source_path": "screening/code/exploratory/multipole_gaunt_cached_20261013_v1/common.py",
+      "source_sha256": "8a2c358a211e75b44aa083d9b65e2c6daa4a17bd91c9531cf9abd4ac47571489",
+      "source_version": "multipole_gaunt_cached_20261013_v1"
+    },
+    "fields.py": {
+      "adaptations": [
+        "Removed unused import through the research material module."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/fields.py",
+      "source_sha256": "81baa84a62b8a1763411fe1d3c4e87355462f2e2416d3fe21c1d35020bf99599",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    },
+    "forces.py": {
+      "adaptations": [
+        "Retained the two force evaluators used by the public solvers and used package imports."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/forces.py",
+      "source_sha256": "32f9fde42bfc07faf6de29d9ba0256be1a399bbfa1bbab0ff6717eed74117fbc",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    },
+    "full_solver.py": {
+      "adaptations": [
+        "Used the packaged shared radial, angular, and force routines."
+      ],
+      "source_path": "n-body/code/exploratory/concentric_spheres_20261123_v1/full_solver.py",
+      "source_sha256": "900de0f28996072ba13729d1b0c04120958f69eda658adf8b259a12f6c86eec5",
+      "source_version": "concentric_spheres_20261123_v1"
+    },
+    "gaunt.py": {
+      "adaptations": [
+        "Replaced dynamic project reference loading with the extracted basis and fingerprints of the packaged Gaunt and basis source."
+      ],
+      "source_path": "screening/code/exploratory/multipole_gaunt_cached_20261013_v1/gaunt.py",
+      "source_sha256": "5591cb578bcf051c66e3efe92d5ff5e9b7560ebf6f497548435c37679e608b9f",
+      "source_version": "multipole_gaunt_cached_20261013_v1"
+    },
+    "harmonics.py": {
+      "adaptations": [
+        "Extracted the real harmonic basis used by the spherical solvers from the original reference. The folded-geometry solver is outside this package's scope."
+      ],
+      "source_path": "screening/code/exploratory/multipole_gaunt_cached_20261013_v1/originals/direct_folded.py",
+      "source_sha256": "edb19ade3c702bcb27e6b1e403ede025ea254b32f5296de61528a69ddf9ba420",
+      "source_version": "multipole_gaunt_cached_20261013_v1"
+    },
+    "incident.py": {
+      "adaptations": [
+        "Imported the packaged angular basis directly."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_20261013_v1/incident.py",
+      "source_sha256": "83f175ba0375a1abd1ebfe47ec2bbfccf5162c0be6c95f5056dc3504566a7343",
+      "source_version": "multipole_finite_k_20261013_v1"
+    },
+    "inputs/geometry.csv": {
+      "adaptations": [
+        "Copied byte for byte as a packaged four-layer input."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/inputs/geometry.csv",
+      "source_sha256": "cd0c7a551a9c7bd0b5d945d82ed55df74a283aa77ba285071d0f16e06bdbe1f3",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "inputs/provenance.json": {
+      "adaptations": [
+        "Kept source project and dataset paths, original and selected hashes, and selection descriptions. Removed the machine-specific parent directory from the historical source labels."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/inputs/provenance.json",
+      "source_sha256": "75812754501a5b7475228dffb47c354a00dec52b289accee90d57f7db699aacd",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "inputs/screening.csv": {
+      "adaptations": [
+        "Copied byte for byte as a packaged four-layer input."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/inputs/screening.csv",
+      "source_sha256": "9268c9d8268d61c066a4ffbac00b8132200fca662cc89f614bf3bfe5e84a5c83",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "layer_run.py": {
+      "adaptations": [
+        "Read packaged inputs without a project path. Use stable package-relative guard hashes and packaged imports."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/layer_run.py",
+      "source_sha256": "67df7ff21791908cb0212d8eb5bb305cd9933aa99010c999eab25bd04ddda3f1",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "layer_wave.py": {
+      "adaptations": [
+        "Renamed to identify the layered geometry and used the shared packaged solver imports."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/wave.py",
+      "source_sha256": "92391dad0d383ece39b19f4fe698f421e03d9ec8b2f20d562b7e3becb6a774cf",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "materials.py": {
+      "adaptations": [
+        "Replaced project-path setup with imports of the packaged angular basis and Gaunt table."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/materials.py",
+      "source_sha256": "b66c781e92b28275e6cda959c582bd77dd690aa5a883897422a8ff722d151669",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    },
+    "precise.py": {
+      "adaptations": [
+        "Preserved the solver and exposed serialized high-precision operands for BMB averages."
+      ],
+      "source_path": "n-body/code/exploratory/four_layer_wind_20261123_v1/precise.py",
+      "source_sha256": "6a29e5b51c933cfc7cf9a032fc17b31bbe114ea460bfb073dd7f0efcd0b2849e",
+      "source_version": "four_layer_wind_20261123_v1"
+    },
+    "quadrature.py": {
+      "adaptations": [
+        "Retained the angular integration rule used by the public solvers."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/quadrature.py",
+      "source_sha256": "0fd1264a3543c2f37d868095722333cce387e9238b4e152ce66da84d7bca418c",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    },
+    "radial_v2.py": {
+      "adaptations": [
+        "Used package imports for the basis and radial boundaries. The worker configures numerical threads."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/radial_v2.py",
+      "source_sha256": "aafd4ece3f2209d992812e246c167bf769c2f118943b9cf29199c15116e260b5",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    },
+    "resources.py": {
+      "adaptations": [
+        "Hash the bundled sources and inputs. Validate fresh output paths outside the package and share a per-user lock on macOS and Linux. Preserve the sampled RSS memory guard and resource receipt fields.",
+        "Allow explicit-checkout workers to take the same per-user lock while retaining the original project guard."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/resources.py",
+      "source_sha256": "04ceaddc83d2f017df812a09ed2b480b2f7f2ac7e3e76ff0d0e01d4ec01cb010",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    },
+    "sphere_reference.py": {
+      "adaptations": [
+        "Retained analytic one-sphere matching and its interior solution."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_20261013_v1/sphere_reference.py",
+      "source_sha256": "36516b6a545d9503f5d5464c9211ea6c66e14f44d14e4b8eae94feb081915913",
+      "source_version": "multipole_finite_k_20261013_v1"
+    },
+    "sphere_response.py": {
+      "adaptations": [
+        "Retained only the partial-wave matching helpers used by the few-sphere solver."
+      ],
+      "source_path": "n-body/code/exploratory/two_spheres_wave_20261013_v1/wave.py",
+      "source_sha256": "0c623e72fb77b15e8f9502c64bf5ef9820bbcbe2b110143d936bf4d38d28f332",
+      "source_version": "two_spheres_wave_20261013_v1"
+    },
+    "spheres.py": {
+      "adaptations": [
+        "Retained the supported few-sphere solution and forces. Imported the extracted response and configured numerical threads in the worker."
+      ],
+      "source_path": "n-body/code/exploratory/few_spheres_wave_20261013_v1/spheres.py",
+      "source_sha256": "2f72c2c42832f5045f68bbbfa55fee9adc999c2354fc363766a65d42b4242de3",
+      "source_version": "few_spheres_wave_20261013_v1"
+    },
+    "transport.py": {
+      "adaptations": [
+        "Imported the packaged sphere reference directly."
+      ],
+      "source_path": "screening/code/exploratory/multipole_finite_k_forces_20261013_v2/transport.py",
+      "source_sha256": "4778b52d87ab0a3b9a074ce4be3c04f38a9fbf68ee2846046246dd441dafe5e9",
+      "source_version": "multipole_finite_k_forces_20261013_v2"
+    }
+  },
+  "schema_version": 1,
+  "source_root": "N-body_ULDM"
+}

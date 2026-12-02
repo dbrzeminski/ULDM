@@ -1,0 +1,136 @@
+{
+  "archive": "microscope_coefficient_solvers.zip",
+  "archive_sha256": "19ceaa1889b95fb47b5b0fd1cf865a2e252388f5e3b5fd6025fa4f3dc97fc06c",
+  "archive_sha256sums_verified": true,
+  "files": {
+    "dm_wind_momentum_current_reference.py": {
+      "member": "microscope_coefficient_solvers/dm_wind_momentum_current_reference.py",
+      "sha256": "1617a12c00976bdee705382bc094b68eda2f0c3520e2902dc7454109bb0617f5",
+      "source": "pressure/code/level2_reference/dm_wind_momentum_current_reference.py",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": [
+        "vacuum_current_at_mu",
+        "coupling_table_check"
+      ]
+    },
+    "dm_wind_momentum_current_optimized.py": {
+      "member": "microscope_coefficient_solvers/dm_wind_momentum_current_optimized.py",
+      "sha256": "14cc0a6fcfbbd610bceefb3800c0522e682b2b6094e85bbe340550f5853be54c",
+      "source": "pressure/code/level2_reference/dm_wind_momentum_current_optimized.py",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": [
+        "default_l_sum_max",
+        "vacuum_current_multipoles",
+        "evaluate_current_at_mu",
+        "vacuum_current_at_mu",
+        "sparse_term_count",
+        "evaluate_momentum_current_multipoles_optimized",
+        "evaluate_momentum_current_multipoles",
+        "coupling_comparison_rows"
+      ]
+    },
+    "dm_wind_pressure_tensor_reference.py": {
+      "member": "microscope_coefficient_solvers/dm_wind_pressure_tensor_reference.py",
+      "sha256": "5d42d05682462331e1646a316ccc12f01ed57974b04a12a34e23dce73d1c1e7f",
+      "source": "pressure/code/level1_working/dm_wind_pressure_tensor_reference.py",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": [
+        "vacuum_tensor_at_mu"
+      ]
+    },
+    "dm_wind_pressure_tensor_v2.py": {
+      "member": "microscope_coefficient_solvers/dm_wind_pressure_tensor_v2.py",
+      "sha256": "340049f39e6d6ee061a146254af0825a71824704a1297b0ce0d5ba7445b9c0b4",
+      "source": "pressure/code/level1_working/dm_wind_pressure_tensor_v2.py",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": [
+        "default_l_sum_max",
+        "evaluate_tensor_at_mu",
+        "vacuum_tensor_at_mu",
+        "sparse_d_coupling_terms",
+        "_spin2_projection_orders",
+        "estimate_spin2_projection_memory_bytes",
+        "preflight_family_safety",
+        "evaluate_pressure_tensor_multipoles_v2",
+        "evaluate_pressure_tensor_multipoles",
+        "finite_executed_family_status",
+        "compare_against_reference"
+      ]
+    },
+    "dm_wind_pressure_tensor_v3.py": {
+      "member": "microscope_coefficient_solvers/dm_wind_pressure_tensor_v3.py",
+      "sha256": "134eca58aab3b0db62414cc5035ff2dd724e8f5edbdc4e34fe3676b69c8b2062",
+      "source": "pressure/code/level1_working/dm_wind_pressure_tensor_v3.py",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": [
+        "evaluate_tensor_at_mu",
+        "vacuum_tensor_at_mu",
+        "evaluate_pressure_tensor_multipoles",
+        "finite_executed_family_status",
+        "analytic_D_known_value_rows",
+        "analytic_D_projection_comparison_rows",
+        "compare_against_reference"
+      ]
+    },
+    "dm_wind_thin_born_force.py": {
+      "member": "microscope_coefficient_solvers/dm_wind_thin_born_force.py",
+      "sha256": "bebc265ef71042b2fd7c0b4dbf58df67a5515bec9431104fc715f63e67d09b17",
+      "source": "pressure/code/level2_reference/dm_wind_thin_born_force_moment_scan.ipynb (evaluator cell 3)",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": []
+    },
+    "high_k_phase_shift_riccati_v3b.py": {
+      "member": "microscope_coefficient_solvers/high_k_phase_shift_riccati_v3b.py",
+      "sha256": "7719bd40ead34063fd6df6ae399671aa6ae1257b575ca0c3a46d97193b592c04",
+      "source": "force_coefficients/code/level2_reference/high_k_phase_shift_riccati_v3b.py",
+      "adaptations": [
+        "Retained the runtime dependency closure of the archived coefficient evaluators and direct reference checks.",
+        "Changed sibling archive imports to relative package imports."
+      ],
+      "omitted_definitions": [
+        "_WaveState",
+        "source_weights_dimensionless",
+        "_make_wave_state",
+        "_scattered_product",
+        "_scattered_product_prime",
+        "_accumulate_chunk",
+        "_accumulate_table_chunk",
+        "estimate_streaming_memory_bytes",
+        "partial_wave_a1_a2_v3b_legacy",
+        "scan_phase_shift_riccati_v3bb",
+        "convergence_table_v3b",
+        "scan_phase_shift_riccati_v3bbb_legacy",
+        "convergence_table_v3bb_legacy",
+        "_repo_root_from_here",
+        "load_v1_module",
+        "compare_v1_v3b",
+        "load_v2_module",
+        "compare_v2_v3b",
+        "compare_v3b_against_level2",
+        "harmonic_coefficients_aq_from_rows",
+        "harmonic_coefficients_aq",
+        "stress_grid_v3b",
+        "summarize_runtime_ratio",
+        "main"
+      ]
+    }
+  }
+}

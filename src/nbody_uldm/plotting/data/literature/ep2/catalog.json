@@ -1,0 +1,909 @@
+[
+  {
+    "id": "gan19_photon_forward",
+    "label": "Gan et al., MICROSCOPE EP (forward)",
+    "ordinate": "inverse_photon_scale_gev_inv",
+    "role": "recast",
+    "default": false,
+    "file": "gan19_photon_forward.csv",
+    "fill": "none",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2504.11522v2",
+    "source_figure": "19",
+    "source_detail": "Fig. 19, author asset MICROSCOPE.pdf, vector stroke. Repulsive photon coupling. Final aggregate SUEP Eötvös result uses the 1σ quadrature uncertainty. Forward and backward orientations illustrate radial hard-sphere response. Source shading selects the conservative orientation and distinguishes response regimes. The canvas ceiling clips the visible trajectory at the high-mass end. The hard-sphere response is extrapolated above k₀R⊕=500 (about 2.11e-08 eV).",
+    "operator": "φ² FμνFμν/(8 Λγ²)",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "1σ final aggregate uncertainty used as the sensitivity",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-19,
+      1.175267669048429e-07
+    ],
+    "mappings": {
+      "photon": "photon_inverse_scale"
+    },
+    "dataset_ids": [
+      "microscope_final_ep_aggregate"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "gan2025_microscope_earth_response",
+    "excluded_side": "above",
+    "source_version": "arXiv:2504.11522v2",
+    "source_asset": "MICROSCOPE.pdf",
+    "source_asset_sha256": "f2d35884ce264075a8726f46e483d27fa2a70ca557a5f604cf85615f993607cd",
+    "variant": "forward",
+    "color": "#be2d8d",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "extrapolation_start_eV": 2.108256153814191e-08
+  },
+  {
+    "id": "gan19_photon_backward",
+    "label": "Gan et al., MICROSCOPE EP (backward)",
+    "ordinate": "inverse_photon_scale_gev_inv",
+    "role": "recast",
+    "default": false,
+    "file": "gan19_photon_backward.csv",
+    "fill": "none",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2504.11522v2",
+    "source_figure": "19",
+    "source_detail": "Fig. 19, author asset MICROSCOPE.pdf, vector stroke. Repulsive photon coupling. Final aggregate SUEP Eötvös result uses the 1σ quadrature uncertainty. Forward and backward orientations illustrate radial hard-sphere response. Source shading selects the conservative orientation and distinguishes response regimes. The canvas ceiling clips the visible trajectory at the high-mass end. The hard-sphere response is extrapolated above k₀R⊕=500 (about 2.11e-08 eV).",
+    "operator": "φ² FμνFμν/(8 Λγ²)",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "1σ final aggregate uncertainty used as the sensitivity",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-19,
+      9.633655804764015e-08
+    ],
+    "mappings": {
+      "photon": "photon_inverse_scale"
+    },
+    "dataset_ids": [
+      "microscope_final_ep_aggregate"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "gan2025_microscope_earth_response",
+    "excluded_side": "above",
+    "source_version": "arXiv:2504.11522v2",
+    "source_asset": "MICROSCOPE.pdf",
+    "source_asset_sha256": "f2d35884ce264075a8726f46e483d27fa2a70ca557a5f604cf85615f993607cd",
+    "variant": "backward",
+    "color": "#007f94",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "extrapolation_start_eV": 2.108256153814191e-08
+  },
+  {
+    "id": "gan19_photon_spherical",
+    "label": "Gan et al., MICROSCOPE EP (spherical)",
+    "ordinate": "inverse_photon_scale_gev_inv",
+    "role": "alternative",
+    "default": false,
+    "file": "gan19_photon_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2504.11522v2",
+    "source_figure": "19",
+    "source_detail": "Fig. 19, author asset MICROSCOPE.pdf, vector stroke. Repulsive photon coupling. Final aggregate SUEP Eötvös result uses the 1σ quadrature uncertainty. Forward and backward orientations illustrate radial hard-sphere response. Source shading selects the conservative orientation and distinguishes response regimes. The canvas ceiling clips the visible trajectory at the high-mass end. Spherical-ansatz comparison within the same figure.",
+    "operator": "φ² FμνFμν/(8 Λγ²)",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "1σ final aggregate uncertainty used as the sensitivity",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-19,
+      1.250609121054916e-07
+    ],
+    "mappings": {
+      "photon": "photon_inverse_scale"
+    },
+    "dataset_ids": [
+      "microscope_final_ep_aggregate"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "gan2025_microscope_earth_response",
+    "excluded_side": "above",
+    "source_version": "arXiv:2504.11522v2",
+    "source_asset": "MICROSCOPE.pdf",
+    "source_asset_sha256": "f2d35884ce264075a8726f46e483d27fa2a70ca557a5f604cf85615f993607cd",
+    "variant": "spherical",
+    "color": "#4b4b4b",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "extrapolation_start_eV": null
+  },
+  {
+    "id": "bouley16_gluon_ep",
+    "label": "Bouley et al., MICROSCOPE EP",
+    "ordinate": "d_gluon",
+    "role": "recast",
+    "default": false,
+    "file": "bouley16_gluon_ep.csv",
+    "fill": "between",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red solid observed EP-band result. The author fill polygon supplies both screened edges and resolves more vertices than the drawn stroke. The fit uses 19 SUEP segments with errors combined in quadrature.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      5.1930341718874785e-09
+    ],
+    "mappings": {
+      "gluon": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "ep",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#c23634"
+  },
+  {
+    "id": "bouley16_gluon_spherical",
+    "label": "Bouley et al., MICROSCOPE EP (spherical)",
+    "ordinate": "d_gluon",
+    "role": "alternative",
+    "default": false,
+    "file": "bouley16_gluon_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Black dashed spherical alternative for the same EP measurements. Only its plotted threshold line is stored.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1e-05
+    ],
+    "mappings": {
+      "gluon": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "spherical",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "above",
+    "color": "#4b4b4b"
+  },
+  {
+    "id": "bouley16_gluon_full",
+    "label": "Bouley et al., next-generation full band (projection)",
+    "ordinate": "d_gluon",
+    "role": "projection",
+    "default": false,
+    "file": "bouley16_gluon_full.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red dashed next-generation full-band sensitivity. The outlined region includes the high-coupling screening edge. The author vectors include the visible contour plus the continuation of some lower-edge values just below the y-axis frame. Section IV.4 uses a Galileo Galilei-like satellite, two sensitive axes, η of order 10⁻¹⁷ and an approximately flat noise spectrum over the sidebands.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L. projected",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      2.3277479978203003e-07
+    ],
+    "mappings": {
+      "gluon": "identity"
+    },
+    "dataset_ids": [],
+    "observable_id": "full_band_differential_acceleration",
+    "analysis_id": "bouley2026_next_generation",
+    "parent_dataset_ids": [],
+    "design_id": "bouley2026_galileo_galilei_like",
+    "variant": "full",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#984140"
+  },
+  {
+    "id": "bouley16_photon_ep",
+    "label": "Bouley et al., MICROSCOPE EP",
+    "ordinate": "d_photon",
+    "role": "recast",
+    "default": false,
+    "file": "bouley16_photon_ep.csv",
+    "fill": "between",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "14 and 16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red solid observed EP-band result. The author fill polygon supplies both screened edges and resolves more vertices than the drawn stroke. The fit uses 19 SUEP segments with errors combined in quadrature.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      5.992691039534742e-08
+    ],
+    "mappings": {
+      "photon": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "ep",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      },
+      {
+        "figure": "14",
+        "source_asset": "figs/constraint_e_with_ratio.pdf",
+        "relation": "lower edge of same result"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#c23634"
+  },
+  {
+    "id": "bouley16_photon_spherical",
+    "label": "Bouley et al., MICROSCOPE EP (spherical)",
+    "ordinate": "d_photon",
+    "role": "alternative",
+    "default": false,
+    "file": "bouley16_photon_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "14 and 16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Black dashed spherical alternative for the same EP measurements. Only its plotted threshold line is stored.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1e-05
+    ],
+    "mappings": {
+      "photon": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "spherical",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      },
+      {
+        "figure": "14",
+        "source_asset": "figs/constraint_e_with_ratio.pdf",
+        "relation": "lower edge of same result"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "above",
+    "color": "#4b4b4b"
+  },
+  {
+    "id": "bouley16_photon_full",
+    "label": "Bouley et al., next-generation full band (projection)",
+    "ordinate": "d_photon",
+    "role": "projection",
+    "default": false,
+    "file": "bouley16_photon_full.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red dashed next-generation full-band sensitivity. The outlined region includes the high-coupling screening edge. The author vectors include the visible contour plus the continuation of some lower-edge values just below the y-axis frame. Section IV.4 uses a Galileo Galilei-like satellite, two sensitive axes, η of order 10⁻¹⁷ and an approximately flat noise spectrum over the sidebands.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L. projected",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      4.347920563784046e-06
+    ],
+    "mappings": {
+      "photon": "identity"
+    },
+    "dataset_ids": [],
+    "observable_id": "full_band_differential_acceleration",
+    "analysis_id": "bouley2026_next_generation",
+    "parent_dataset_ids": [],
+    "design_id": "bouley2026_galileo_galilei_like",
+    "variant": "full",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#984140"
+  },
+  {
+    "id": "bouley16_electron_mass_ep",
+    "label": "Bouley et al., MICROSCOPE EP",
+    "ordinate": "d_electron_mass",
+    "role": "recast",
+    "default": false,
+    "file": "bouley16_electron_mass_ep.csv",
+    "fill": "between",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red solid observed EP-band result. The author fill polygon supplies both screened edges and resolves more vertices than the drawn stroke. The fit uses 19 SUEP segments with errors combined in quadrature.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      3.189010908226211e-08
+    ],
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "ep",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#c23634"
+  },
+  {
+    "id": "bouley16_electron_mass_spherical",
+    "label": "Bouley et al., MICROSCOPE EP (spherical)",
+    "ordinate": "d_electron_mass",
+    "role": "alternative",
+    "default": false,
+    "file": "bouley16_electron_mass_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Black dashed spherical alternative for the same EP measurements. Only its plotted threshold line is stored.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1e-05
+    ],
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "spherical",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "above",
+    "color": "#4b4b4b"
+  },
+  {
+    "id": "bouley16_electron_mass_full",
+    "label": "Bouley et al., next-generation full band (projection)",
+    "ordinate": "d_electron_mass",
+    "role": "projection",
+    "default": false,
+    "file": "bouley16_electron_mass_full.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red dashed next-generation full-band sensitivity. The outlined region includes the high-coupling screening edge. The author vectors include the visible contour plus the continuation of some lower-edge values just below the y-axis frame. Section IV.4 uses a Galileo Galilei-like satellite, two sensitive axes, η of order 10⁻¹⁷ and an approximately flat noise spectrum over the sidebands.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L. projected",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1.4363586721733198e-06
+    ],
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "dataset_ids": [],
+    "observable_id": "full_band_differential_acceleration",
+    "analysis_id": "bouley2026_next_generation",
+    "parent_dataset_ids": [],
+    "design_id": "bouley2026_galileo_galilei_like",
+    "variant": "full",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#984140"
+  },
+  {
+    "id": "bouley16_average_light_quark_mass_ep",
+    "label": "Bouley et al., MICROSCOPE EP",
+    "ordinate": "d_average_light_quark_mass",
+    "role": "recast",
+    "default": false,
+    "file": "bouley16_average_light_quark_mass_ep.csv",
+    "fill": "between",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red solid observed EP-band result. The author fill polygon supplies both screened edges and resolves more vertices than the drawn stroke. The fit uses 19 SUEP segments with errors combined in quadrature.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      9.572764320118407e-09
+    ],
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "ep",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#c23634"
+  },
+  {
+    "id": "bouley16_average_light_quark_mass_spherical",
+    "label": "Bouley et al., MICROSCOPE EP (spherical)",
+    "ordinate": "d_average_light_quark_mass",
+    "role": "alternative",
+    "default": false,
+    "file": "bouley16_average_light_quark_mass_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Black dashed spherical alternative for the same EP measurements. Only its plotted threshold line is stored.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1e-05
+    ],
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "spherical",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "above",
+    "color": "#4b4b4b"
+  },
+  {
+    "id": "bouley16_average_light_quark_mass_full",
+    "label": "Bouley et al., next-generation full band (projection)",
+    "ordinate": "d_average_light_quark_mass",
+    "role": "projection",
+    "default": false,
+    "file": "bouley16_average_light_quark_mass_full.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red dashed next-generation full-band sensitivity. The outlined region includes the high-coupling screening edge. The author vectors include the visible contour plus the continuation of some lower-edge values just below the y-axis frame. Section IV.4 uses a Galileo Galilei-like satellite, two sensitive axes, η of order 10⁻¹⁷ and an approximately flat noise spectrum over the sidebands.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L. projected",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      6.967453114894208e-07
+    ],
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "dataset_ids": [],
+    "observable_id": "full_band_differential_acceleration",
+    "analysis_id": "bouley2026_next_generation",
+    "parent_dataset_ids": [],
+    "design_id": "bouley2026_galileo_galilei_like",
+    "variant": "full",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#984140"
+  },
+  {
+    "id": "bouley16_quark_mass_difference_ep",
+    "label": "Bouley et al., MICROSCOPE EP",
+    "ordinate": "d_quark_mass_difference",
+    "role": "recast",
+    "default": false,
+    "file": "bouley16_quark_mass_difference_ep.csv",
+    "fill": "between",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red solid observed EP-band result. The author fill polygon supplies both screened edges and resolves more vertices than the drawn stroke. The fit uses 19 SUEP segments with errors combined in quadrature.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1.0145667183627289e-07
+    ],
+    "mappings": {
+      "quark_mass_difference": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "ep",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#c23634"
+  },
+  {
+    "id": "bouley16_quark_mass_difference_spherical",
+    "label": "Bouley et al., MICROSCOPE EP (spherical)",
+    "ordinate": "d_quark_mass_difference",
+    "role": "alternative",
+    "default": false,
+    "file": "bouley16_quark_mass_difference_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Black dashed spherical alternative for the same EP measurements. Only its plotted threshold line is stored.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1e-05
+    ],
+    "mappings": {
+      "quark_mass_difference": "identity"
+    },
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "spherical",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "above",
+    "color": "#4b4b4b"
+  },
+  {
+    "id": "bouley16_quark_mass_difference_full",
+    "label": "Bouley et al., next-generation full band (projection)",
+    "ordinate": "d_quark_mass_difference",
+    "role": "projection",
+    "default": false,
+    "file": "bouley16_quark_mass_difference_full.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red dashed next-generation full-band sensitivity. The outlined region includes the high-coupling screening edge. The author vectors include the visible contour plus the continuation of some lower-edge values just below the y-axis frame. Section IV.4 uses a Galileo Galilei-like satellite, two sensitive axes, η of order 10⁻¹⁷ and an approximately flat noise spectrum over the sidebands.",
+    "operator": "Single quadratic dilatonic operator, Eq. (2).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L. projected",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      7.431530593718426e-06
+    ],
+    "mappings": {
+      "quark_mass_difference": "identity"
+    },
+    "dataset_ids": [],
+    "observable_id": "full_band_differential_acceleration",
+    "analysis_id": "bouley2026_next_generation",
+    "parent_dataset_ids": [],
+    "design_id": "bouley2026_galileo_galilei_like",
+    "variant": "full",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#984140"
+  },
+  {
+    "id": "bouley16_higgs_ep",
+    "label": "Bouley et al., MICROSCOPE EP",
+    "ordinate": "higgs_d",
+    "role": "recast",
+    "default": false,
+    "file": "bouley16_higgs_ep.csv",
+    "fill": "between",
+    "linestyle": "-",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red solid observed EP-band result. The author fill polygon supplies both screened edges and resolves more vertices than the drawn stroke. The fit uses 19 SUEP segments with errors combined in quadrature.",
+    "operator": "Correlated quadratic Higgs portal, d_H^(2), Eq. (7).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      4.9271803736805676e-09
+    ],
+    "mappings": {},
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "ep",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#c23634"
+  },
+  {
+    "id": "bouley16_higgs_spherical",
+    "label": "Bouley et al., MICROSCOPE EP (spherical)",
+    "ordinate": "higgs_d",
+    "role": "alternative",
+    "default": false,
+    "file": "bouley16_higgs_spherical.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Black dashed spherical alternative for the same EP measurements. Only its plotted threshold line is stored.",
+    "operator": "Correlated quadratic Higgs portal, d_H^(2), Eq. (7).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L.",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      1e-05
+    ],
+    "mappings": {},
+    "dataset_ids": [
+      "microscope_suep_19_ep_segments"
+    ],
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "bouley2026_microscope_earth_response",
+    "parent_dataset_ids": [
+      "microscope_final"
+    ],
+    "design_id": null,
+    "variant": "spherical",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "above",
+    "color": "#4b4b4b"
+  },
+  {
+    "id": "bouley16_higgs_full",
+    "label": "Bouley et al., next-generation full band (projection)",
+    "ordinate": "higgs_d",
+    "role": "projection",
+    "default": false,
+    "file": "bouley16_higgs_full.csv",
+    "fill": "none",
+    "linestyle": "--",
+    "source": "https://arxiv.org/abs/2606.28481v2",
+    "source_figure": "16",
+    "source_detail": "Fig. 16, author asset figs/constraint_dilaton_MICRO.pdf. Red dashed next-generation full-band sensitivity. The outlined region includes the high-coupling screening edge. The author vectors include the visible contour plus the continuation of some lower-edge values just below the y-axis frame. Section IV.4 uses a Galileo Galilei-like satellite, two sensitive axes, η of order 10⁻¹⁷ and an approximately flat noise spectrum over the sidebands.",
+    "operator": "Correlated quadratic Higgs portal, d_H^(2), Eq. (7).",
+    "extraction_method": "author_pdf_vectors",
+    "confidence": "95% C.L. projected",
+    "coupling_sign": "repulsive",
+    "source_mass_support_eV": [
+      1e-18,
+      3.5913612071563514e-07
+    ],
+    "mappings": {},
+    "dataset_ids": [],
+    "observable_id": "full_band_differential_acceleration",
+    "analysis_id": "bouley2026_next_generation",
+    "parent_dataset_ids": [],
+    "design_id": "bouley2026_galileo_galilei_like",
+    "variant": "full",
+    "appearances": [
+      {
+        "figure": "16",
+        "source_asset": "figs/constraint_dilaton_MICRO.pdf"
+      }
+    ],
+    "source_version": "arXiv:2606.28481v2",
+    "source_asset": "figs/constraint_dilaton_MICRO.pdf",
+    "source_asset_sha256": "c18ae8dc8e8435e1f7a0690f4a76513ef1d866e2322dcfad89a1670baf079389",
+    "excluded_side": "between",
+    "color": "#984140"
+  }
+]

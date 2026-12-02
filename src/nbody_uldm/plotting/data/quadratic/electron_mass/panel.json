@@ -1,0 +1,62 @@
+{
+  "paper": "arXiv:2606.28491v1, Fig. 6",
+  "convention": "Positive dimensionless quadratic coupling, single-coupling panel. kappa = sqrt(4 pi G_N), Lambda = 1/(kappa sqrt(d)).",
+  "ylabel": "$d^{(2)}_{m_e}$",
+  "xlim": [
+    3.7189911681571317e-13,
+    5.985313298111152e-07
+  ],
+  "ylim": [
+    1.7190765384248237e+17,
+    2.0923865980663044e+33
+  ],
+  "kR_per_eV": 26889012497.857834,
+  "paper_curves": [
+    "bbn",
+    "sn1987a",
+    "recast",
+    "forecast",
+    "low_mass"
+  ],
+  "curves": {
+    "bbn": {
+      "label": "BBN",
+      "role": "bound",
+      "source": "BBN_electron-2.csv, Bouley et al. (cited in Fig. 5). UV completion and cosmology dependent.",
+      "color": "0.45",
+      "linestyle": ":"
+    },
+    "sn1987a": {
+      "label": "SN1987A",
+      "role": "estimate",
+      "source": "Supernova energy-loss estimate, Fig. 5 caption and june24_run.json. 1/Lambda = 0.0042 GeV^-1, d = ((1/Lambda)/kappa)^2, kappa = 2.903543424313321e-19 GeV^-1.",
+      "color": "0.45",
+      "fill": "above",
+      "mass_range_eV": [
+        3.7189911681571317e-13,
+        5.985313298111152e-07
+      ]
+    },
+    "recast": {
+      "label": "MICROSCOPE recast",
+      "role": "recast",
+      "source": "arXiv:2606.28491v1, Fig. 6, screened gradient-only folded-volume intervals.",
+      "color": "C1",
+      "fill": "between"
+    },
+    "forecast": {
+      "label": "MICROSCOPE forecast",
+      "role": "forecast",
+      "source": "arXiv:2606.28491v1, Fig. 6, screened gradient-only folded-volume intervals.",
+      "color": "C1",
+      "linestyle": "--"
+    },
+    "low_mass": {
+      "label": "Low-mass approximation",
+      "role": "approximation",
+      "source": "arXiv:2606.28491v1, Fig. 6, low-mass approximation to the recast.",
+      "color": "black",
+      "linestyle": "--"
+    }
+  }
+}

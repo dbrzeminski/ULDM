@@ -1,0 +1,62 @@
+{
+  "dataset_parents": {
+    "microscope_final": "microscope_mission",
+    "microscope_2017_ep_first": "microscope_mission",
+    "kennedy_2020_h_si": "kennedy_2020_atom_cavity",
+    "kennedy_2020_sr_si": "kennedy_2020_atom_cavity",
+    "nanograv_12p5yr_timing": "nanograv",
+    "kennedy_2020_sr_si_echo": "kennedy_2020_atom_cavity",
+    "primordial_helium_pdg_2018": "primordial_helium_abundance",
+    "primordial_deuterium_pdg_2018": "primordial_deuterium_abundance",
+    "primordial_helium_pdg_2022": "primordial_helium_abundance",
+    "primordial_helium_abundance": "primordial_light_element_abundances",
+    "primordial_deuterium_abundance": "primordial_light_element_abundances"
+  },
+  "entry_updates": {
+    "paper_universal_bbn": {
+      "default": false,
+      "dataset_note": "Legacy paper-panel comparison retained for reproducibility.",
+      "dataset_ids": [
+        "primordial_helium_pdg_2018"
+      ]
+    },
+    "paper_gluon_bbn": {
+      "default": false,
+      "dataset_note": "Legacy paper-panel comparison retained for reproducibility.",
+      "dataset_ids": [
+        "primordial_helium_pdg_2022"
+      ]
+    },
+    "paper_quark_mass_difference_bbn": {
+      "default": false,
+      "dataset_note": "Legacy paper-panel comparison retained for reproducibility.",
+      "dataset_ids": [
+        "primordial_helium_pdg_2022"
+      ]
+    },
+    "paper_photon_bbn": {
+      "default": false,
+      "dataset_note": "Legacy paper-panel comparison retained for reproducibility.",
+      "dataset_ids": [
+        "primordial_helium_pdg_2022"
+      ]
+    },
+    "paper_electron_mass_bbn": {
+      "default": false,
+      "dataset_note": "Legacy paper-panel comparison retained for reproducibility.",
+      "dataset_ids": [
+        "primordial_helium_pdg_2022"
+      ]
+    },
+    "paper_electron_mass_sn1987a": {
+      "default": false,
+      "dataset_note": "Legacy electron cooling estimate; alternative normalization of an SN1987A cooling edge."
+    },
+    "matsumoto_eot_wash_2008_2012": {
+      "dataset_ids": [
+        "eot_wash_2008_2012",
+        "eot_wash_schlamminger_2008"
+      ]
+    }
+  }
+}

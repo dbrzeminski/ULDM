@@ -1,0 +1,6 @@
+[
+  {"id":"van_tilburg_fig6_reach","source":"https://arxiv.org/abs/2401.08745v2","source_figure":"Fig. 6","label":"Van Tilburg, prospective force searches","role":"projection","scope":"Prospective reach only; the inferred existing force limit is indexed separately."},
+  {"id":"gan_fig8_scattering","source":"https://arxiv.org/abs/2504.11522v2","source_figure":"Fig. 8","label":"Gan et al., scattering-force reach","role":"projection"},
+  {"id":"gan_fig16_background","source":"https://arxiv.org/abs/2504.11522v2","source_figure":"Fig. 16","label":"Gan et al., background-force sensitivity using historical precision benchmarks","role":"projection"},
+  {"id":"gan_fig17_background","source":"https://arxiv.org/abs/2504.11522v2","source_figure":"Fig. 17","label":"Gan et al., prospective background-force experiments","role":"projection"}
+]

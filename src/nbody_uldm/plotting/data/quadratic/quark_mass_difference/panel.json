@@ -1,0 +1,49 @@
+{
+  "paper": "arXiv:2606.28491v1, Fig. 6",
+  "convention": "Positive dimensionless quadratic coupling, single-coupling panel. kappa = sqrt(4 pi G_N), Lambda = 1/(kappa sqrt(d)).",
+  "ylabel": "$d^{(2)}_{\\delta m}$",
+  "xlim": [
+    3.7189911681571317e-13,
+    7.8263e-07
+  ],
+  "ylim": [
+    2.7143313764240376e+16,
+    2.046983483878252e+31
+  ],
+  "kR_per_eV": 26889012497.857834,
+  "paper_curves": [
+    "bbn",
+    "recast",
+    "forecast",
+    "low_mass"
+  ],
+  "curves": {
+    "bbn": {
+      "label": "BBN",
+      "role": "bound",
+      "source": "BBN_deltam_solid.csv, Bouley et al. (cited in Fig. 5). UV completion and cosmology dependent.",
+      "color": "0.45"
+    },
+    "recast": {
+      "label": "MICROSCOPE recast",
+      "role": "recast",
+      "source": "arXiv:2606.28491v1, Fig. 6, screened gradient-only folded-volume intervals.",
+      "color": "C4",
+      "fill": "between"
+    },
+    "forecast": {
+      "label": "MICROSCOPE forecast",
+      "role": "forecast",
+      "source": "arXiv:2606.28491v1, Fig. 6, screened gradient-only folded-volume intervals.",
+      "color": "C4",
+      "linestyle": "--"
+    },
+    "low_mass": {
+      "label": "Low-mass approximation",
+      "role": "approximation",
+      "source": "arXiv:2606.28491v1, Fig. 6, low-mass approximation to the recast.",
+      "color": "black",
+      "linestyle": "--"
+    }
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "dataset_parents": {
+    "microscope_final_ep_aggregate": "microscope_final",
+    "microscope_ep_segment_estimates": "microscope_final",
+    "microscope_suep_19_ep_segments": "microscope_final",
+    "microscope_spin_suep": "microscope_final",
+    "microscope_spin_suref": "microscope_final",
+    "planck_cib_217ghz": "planck_cib_anisotropies",
+    "planck_cib_857ghz": "planck_cib_anisotropies",
+    "spitzer_irac_cib_45um": "spitzer_irac_cib",
+    "spitzer_irac_cib_36um": "spitzer_irac_cib",
+    "hst_optical_cib_085um": "hst_optical_cib",
+    "hst_optical_cib_0606um": "hst_optical_cib"
+  },
+  "legacy_groups": [
+    {
+      "curve_ids": [
+        "paper_average_light_quark_mass_recast",
+        "paper_electron_mass_recast",
+        "paper_gluon_recast",
+        "paper_photon_recast",
+        "paper_quark_mass_difference_recast"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1"
+    },
+    {
+      "curve_ids": [
+        "paper_average_light_quark_mass_forecast",
+        "paper_electron_mass_forecast",
+        "paper_gluon_forecast",
+        "paper_photon_forecast",
+        "paper_quark_mass_difference_forecast"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "full_band_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1",
+      "dataset_usage": "noise and geometry benchmark"
+    },
+    {
+      "curve_ids": [
+        "paper_average_light_quark_mass_low_mass"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1",
+      "variant_of": "paper_average_light_quark_mass_recast"
+    },
+    {
+      "curve_ids": [
+        "paper_electron_mass_bbn",
+        "paper_gluon_bbn",
+        "paper_photon_bbn",
+        "paper_quark_mass_difference_bbn"
+      ],
+      "dataset_ids": [
+        "primordial_light_element_abundances"
+      ],
+      "observable_id": "primordial_abundance",
+      "analysis_id": "bouley_et_al_2211"
+    },
+    {
+      "curve_ids": [
+        "paper_electron_mass_sn1987a",
+        "paper_gluon_sn1987a",
+        "paper_photon_sn1987a"
+      ],
+      "dataset_ids": [
+        "sn1987a_neutrinos"
+      ],
+      "observable_id": "stellar_energy_loss",
+      "analysis_id": "brzeminski_pierce_2606v1_sn_comparison"
+    },
+    {
+      "curve_ids": [
+        "paper_electron_mass_low_mass"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1",
+      "variant_of": "paper_electron_mass_recast"
+    },
+    {
+      "curve_ids": [
+        "paper_gluon_low_mass"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1",
+      "variant_of": "paper_gluon_recast"
+    },
+    {
+      "curve_ids": [
+        "paper_photon_low_mass"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1",
+      "variant_of": "paper_photon_recast"
+    },
+    {
+      "curve_ids": [
+        "paper_quark_mass_difference_low_mass"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "brzeminski_pierce_2606v1",
+      "variant_of": "paper_quark_mass_difference_recast"
+    },
+    {
+      "curve_ids": [
+        "paper_universal_sn1987a"
+      ],
+      "dataset_ids": [
+        "sn1987a_neutrinos"
+      ],
+      "observable_id": "stellar_energy_loss",
+      "analysis_id": "banerjee_brzeminski_2611_sn_comparison"
+    },
+    {
+      "curve_ids": [
+        "paper_universal_bbn"
+      ],
+      "dataset_ids": [
+        "primordial_light_element_abundances"
+      ],
+      "observable_id": "primordial_abundance",
+      "analysis_id": "sibiryakov_et_al_2006"
+    },
+    {
+      "curve_ids": [
+        "paper_universal_lageos_ii"
+      ],
+      "dataset_ids": [
+        "lageos2_lucchesi_peron_1993_2005"
+      ],
+      "observable_id": "pericentre_precession",
+      "analysis_id": "banerjee_brzeminski_2611"
+    },
+    {
+      "curve_ids": [
+        "paper_universal_microscope_recast"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "ep_differential_acceleration",
+      "analysis_id": "banerjee_brzeminski_2611"
+    },
+    {
+      "curve_ids": [
+        "paper_universal_microscope_projection"
+      ],
+      "dataset_ids": [
+        "microscope_ep_segment_estimates"
+      ],
+      "observable_id": "full_band_differential_acceleration",
+      "analysis_id": "banerjee_brzeminski_2611",
+      "dataset_usage": "noise and geometry benchmark"
+    },
+    {
+      "curve_ids": [
+        "fu_suep_without_housing"
+      ],
+      "dataset_ids": [
+        "microscope_spin_suep"
+      ],
+      "observable_id": "spin_differential_acceleration",
+      "analysis_id": "fu_2606_spin_fit",
+      "variant_of": "fu_suep_with_housing"
+    },
+    {
+      "curve_ids": [
+        "fu_suep_with_housing"
+      ],
+      "dataset_ids": [
+        "microscope_spin_suep"
+      ],
+      "observable_id": "spin_differential_acceleration",
+      "analysis_id": "fu_2606_spin_fit"
+    },
+    {
+      "curve_ids": [
+        "fu_suref_without_housing"
+      ],
+      "dataset_ids": [
+        "microscope_spin_suref"
+      ],
+      "observable_id": "spin_differential_acceleration",
+      "analysis_id": "fu_2606_spin_fit",
+      "variant_of": "fu_suref_with_housing"
+    },
+    {
+      "curve_ids": [
+        "fu_suref_with_housing"
+      ],
+      "dataset_ids": [
+        "microscope_spin_suref"
+      ],
+      "observable_id": "spin_differential_acceleration",
+      "analysis_id": "fu_2606_spin_fit"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_roll_1964"
+      ],
+      "dataset_ids": [
+        "roll_1964"
+      ],
+      "observable_id": "torsion_balance_differential_acceleration",
+      "analysis_id": "matsumoto_2506"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_braginskii_1972"
+      ],
+      "dataset_ids": [
+        "braginskii_1972"
+      ],
+      "observable_id": "torsion_balance_differential_acceleration",
+      "analysis_id": "matsumoto_2506"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_eot_wash_1994"
+      ],
+      "dataset_ids": [
+        "eot_wash_1994"
+      ],
+      "observable_id": "torsion_balance_differential_acceleration",
+      "analysis_id": "matsumoto_2506"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_eot_wash_2008_2012"
+      ],
+      "dataset_ids": [
+        "eot_wash_2008_2012"
+      ],
+      "observable_id": "torsion_balance_differential_acceleration",
+      "analysis_id": "matsumoto_2506"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_sn_cooling"
+      ],
+      "dataset_ids": [
+        "sn1987a_neutrinos"
+      ],
+      "observable_id": "stellar_energy_loss",
+      "analysis_id": "olive_pospelov_0709"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_background_force"
+      ],
+      "dataset_ids": [
+        "short_range_isl_compilation_van_tilburg"
+      ],
+      "observable_id": "short_range_force",
+      "analysis_id": "van_tilburg_2401_eq37",
+      "origin": "https://arxiv.org/html/2401.08745v2#S3.SS1",
+      "appearances": [
+        "Van Tilburg Fig. 6, original estimate",
+        "Matsumoto Fig. 2, digitized redraw",
+        "Fu Fig. 4, repeated comparison"
+      ]
+    },
+    {
+      "curve_ids": [
+        "matsumoto_asymmetric_tb"
+      ],
+      "dataset_ids": [],
+      "observable_id": "torsion_balance_differential_acceleration",
+      "analysis_id": "luo_2409",
+      "design_id": "asymmetric_rotating_balance"
+    },
+    {
+      "curve_ids": [
+        "matsumoto_iron_screening"
+      ],
+      "dataset_ids": [],
+      "observable_id": "iron_propagation_criterion",
+      "analysis_id": "matsumoto_2506"
+    },
+    {
+      "curve_ids": [
+        "photon_sn1987a"
+      ],
+      "dataset_ids": [
+        "sn1987a_neutrinos"
+      ],
+      "observable_id": "stellar_energy_loss",
+      "analysis_id": "gan_2504_app_f"
+    },
+    {
+      "curve_ids": [
+        "photon_hb"
+      ],
+      "dataset_ids": [
+        "horizontal_branch_cooling"
+      ],
+      "observable_id": "stellar_energy_loss",
+      "analysis_id": "gan_2504_app_f"
+    },
+    {
+      "curve_ids": [
+        "photon_rg"
+      ],
+      "dataset_ids": [
+        "red_giant_cooling"
+      ],
+      "observable_id": "stellar_energy_loss",
+      "analysis_id": "gan_2504_app_f"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_neutron_optical_bragg"
+      ],
+      "dataset_ids": [
+        "brax_input_neutron_optical_bragg"
+      ],
+      "observable_id": "neutron_scattering_length",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_neutron_optical_total"
+      ],
+      "dataset_ids": [
+        "brax_input_neutron_optical_total"
+      ],
+      "observable_id": "neutron_scattering_length",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_hd"
+      ],
+      "dataset_ids": [
+        "brax_input_hd"
+      ],
+      "observable_id": "molecular_transition_energy",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_h2"
+      ],
+      "dataset_ids": [
+        "brax_input_h2"
+      ],
+      "observable_id": "molecular_transition_energy",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_antiprotonic_helium"
+      ],
+      "dataset_ids": [
+        "brax_input_antiprotonic_helium"
+      ],
+      "observable_id": "molecular_transition_energy",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_muonic_deuterium"
+      ],
+      "dataset_ids": [
+        "brax_input_muonic_deuterium"
+      ],
+      "observable_id": "molecular_transition_energy",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_green_longer"
+      ],
+      "dataset_ids": [],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum",
+      "dataset_note": "Individual stroke has unresolved experimental attribution in Fig. 2."
+    },
+    {
+      "curve_ids": [
+        "brax_pair_green_intermediate"
+      ],
+      "dataset_ids": [],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum",
+      "dataset_note": "Individual stroke has unresolved experimental attribution in Fig. 2."
+    },
+    {
+      "curve_ids": [
+        "brax_pair_afm"
+      ],
+      "dataset_ids": [
+        "afm_fischbach_2001"
+      ],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_lamoreaux"
+      ],
+      "dataset_ids": [
+        "brax_input_lamoreaux"
+      ],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_iupui"
+      ],
+      "dataset_ids": [
+        "iupui_chen_2016"
+      ],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_stanford"
+      ],
+      "dataset_ids": [
+        "stanford_smullin_2005"
+      ],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_blue_upper"
+      ],
+      "dataset_ids": [],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum",
+      "dataset_note": "Individual stroke has unresolved experimental attribution in Fig. 2."
+    },
+    {
+      "curve_ids": [
+        "brax_pair_eot_wash"
+      ],
+      "dataset_ids": [
+        "brax_input_eot_wash"
+      ],
+      "observable_id": "short_range_force",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    },
+    {
+      "curve_ids": [
+        "brax_pair_bouncing_neutrons"
+      ],
+      "dataset_ids": [
+        "brax_input_bouncing_neutrons"
+      ],
+      "observable_id": "neutron_bound_state_energy",
+      "analysis_id": "brax_fichet_pignol_1710_vacuum"
+    }
+  ]
+}

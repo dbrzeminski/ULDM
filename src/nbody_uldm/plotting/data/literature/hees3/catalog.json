@@ -1,0 +1,1011 @@
+[
+  {
+    "id": "hees_be_ti_photon_negative",
+    "file": "hees_be_ti_photon_negative.csv",
+    "label": "Hees Eöt-Wash Be/Ti",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, negative branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      1.0003786938194131e-25,
+      0.09996214495353083
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11
+  },
+  {
+    "id": "hees_be_ti_photon_positive",
+    "file": "hees_be_ti_photon_positive.csv",
+    "label": "Hees Eöt-Wash Be/Ti",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, positive branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      1.0003786938194131e-25,
+      3.097268566943966e-11
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11
+  },
+  {
+    "id": "hees_be_ti_photon_positive_high_kr",
+    "file": "hees_be_ti_photon_positive_high_kr.csv",
+    "label": "Hees Eöt-Wash Be/Ti (finite-wave effects unresolved)",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "consistency",
+    "default": false,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, positive branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved. This entry contains the above-threshold continuation of the same source curve.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      3.097268566943966e-11,
+      5.2461764737255374e-08
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": ":",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "variant_of": "hees_be_ti_photon_positive"
+  },
+  {
+    "id": "hees_dysprosium_photon_negative",
+    "file": "hees_dysprosium_photon_negative.csv",
+    "label": "Hees dysprosium",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, negative branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Berkeley dysprosium radio-frequency spectroscopy. Both visible strokes of the same dataset are retained. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling. The short-term 14.5-hour trace is segment 1. The nine long-term days are segment 2. Explicit selection is required because a harmonic recast of the original displayed Dy limit differs by up to about a factor of two at sampled masses.",
+    "dataset_ids": [
+      "berkeley_dysprosium_st",
+      "berkeley_dysprosium_lt"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1503.06886v2",
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      5.120413772430683e-25,
+      3.654379097864487e-16
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#00aa00",
+    "stochastic_convention": "Published deterministic harmonic amplitude, using the fixed-density field amplitude.",
+    "parent_dataset_ids": [
+      "berkeley_dysprosium"
+    ],
+    "segment_dataset_ids": {
+      "1": "berkeley_dysprosium_st",
+      "2": "berkeley_dysprosium_lt"
+    }
+  },
+  {
+    "id": "hees_dysprosium_photon_positive",
+    "file": "hees_dysprosium_photon_positive.csv",
+    "label": "Hees dysprosium",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, positive branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Berkeley dysprosium radio-frequency spectroscopy. Both visible strokes of the same dataset are retained. The short-term 14.5-hour trace is segment 1. The nine long-term days are segment 2. Explicit selection is required because a harmonic recast of the original displayed Dy limit differs by up to about a factor of two at sampled masses.",
+    "dataset_ids": [
+      "berkeley_dysprosium_st",
+      "berkeley_dysprosium_lt"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1503.06886v2",
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      5.120413772430683e-25,
+      1.2346995009861387e-17
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#00aa00",
+    "stochastic_convention": "Published deterministic harmonic amplitude, using the fixed-density field amplitude.",
+    "parent_dataset_ids": [
+      "berkeley_dysprosium"
+    ],
+    "segment_dataset_ids": {
+      "1": "berkeley_dysprosium_st",
+      "2": "berkeley_dysprosium_lt"
+    }
+  },
+  {
+    "id": "hees_microscope_2017_photon_negative",
+    "file": "hees_microscope_2017_photon_negative.csv",
+    "label": "Hees MICROSCOPE 2017",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, negative branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Historical solid curve using the first reported MICROSCOPE Pt/Ti Eötvös result. The authors use a spherical Earth response and a spatially homogeneous far-field oscillation. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      1.0003786938194131e-25,
+      0.09996214495353083
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ]
+  },
+  {
+    "id": "hees_microscope_2017_photon_positive",
+    "file": "hees_microscope_2017_photon_positive.csv",
+    "label": "Hees MICROSCOPE 2017",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, positive branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Historical solid curve using the first reported MICROSCOPE Pt/Ti Eötvös result. The authors use a spherical Earth response and a spatially homogeneous far-field oscillation.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      1.0003786938194131e-25,
+      0.00014211083052756662
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ]
+  },
+  {
+    "id": "hees_microscope_osc_photon_negative",
+    "file": "hees_microscope_osc_photon_negative.csv",
+    "label": "Hees MICROSCOPE periodic forecast",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "projection",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, negative branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Dashed estimate of achievable reach for an oscillatory UFF search using historical MICROSCOPE sensitivity. No periodic signal fit is performed for this figure. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_oscillatory_differential_acceleration",
+    "analysis_id": "hees_2018_periodic_microscope_forecast",
+    "confidence": "forecast sensitivity using historical residual scale",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      1.0003786938194131e-25,
+      2.17093619719398e-14
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "--",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ],
+    "dataset_usage": "historic uncertainty benchmark for hypothetical oscillatory reanalysis"
+  },
+  {
+    "id": "hees_microscope_osc_photon_positive",
+    "file": "hees_microscope_osc_photon_positive.csv",
+    "label": "Hees MICROSCOPE periodic forecast",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "projection",
+    "default": false,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, positive branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Dashed estimate of achievable reach for an oscillatory UFF search using historical MICROSCOPE sensitivity. No periodic signal fit is performed for this figure.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_oscillatory_differential_acceleration",
+    "analysis_id": "hees_2018_periodic_microscope_forecast",
+    "confidence": "forecast sensitivity using historical residual scale",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      1.0003786938194131e-25,
+      2.17093619719398e-14
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "--",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ],
+    "dataset_usage": "historic uncertainty benchmark for hypothetical oscillatory reanalysis"
+  },
+  {
+    "id": "hees_rb_cs_photon_negative",
+    "file": "hees_rb_cs_photon_negative.csv",
+    "label": "Hees SYRTE Rb/Cs",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, negative branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "SYRTE Rb/Cs frequency-ratio oscillation at twice the scalar frequency. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "syrte_rb_cs"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1604.08514v3",
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      2.0685467707652117e-25,
+      1.1966828450093577e-18
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#aa0000",
+    "stochastic_convention": "Published deterministic harmonic amplitude, using the fixed-density field amplitude."
+  },
+  {
+    "id": "hees_rb_cs_photon_positive",
+    "file": "hees_rb_cs_photon_positive.csv",
+    "label": "Hees SYRTE Rb/Cs",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, photon, upper left, positive branch",
+    "source_asset": "constraints_quad_de.pdf",
+    "source_asset_sha256": "5fae79f3bfad744f475c5f0ccaa8d7502287c365b6655dc04adf0bc176807cf8",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "SYRTE Rb/Cs frequency-ratio oscillation at twice the scalar frequency.",
+    "dataset_ids": [
+      "syrte_rb_cs"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1604.08514v3",
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      2.0685467707652117e-25,
+      1.1966828450093577e-18
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#aa0000",
+    "stochastic_convention": "Published deterministic harmonic amplitude, using the fixed-density field amplitude."
+  },
+  {
+    "id": "hees_be_ti_light_quark_negative",
+    "file": "hees_be_ti_light_quark_negative.csv",
+    "label": "Hees Eöt-Wash Be/Ti",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, negative branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      0.10001373633809515
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11
+  },
+  {
+    "id": "hees_be_ti_light_quark_positive",
+    "file": "hees_be_ti_light_quark_positive.csv",
+    "label": "Hees Eöt-Wash Be/Ti",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, positive branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      3.097268566943966e-11
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11
+  },
+  {
+    "id": "hees_be_ti_light_quark_positive_high_kr",
+    "file": "hees_be_ti_light_quark_positive_high_kr.csv",
+    "label": "Hees Eöt-Wash Be/Ti (finite-wave effects unresolved)",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "consistency",
+    "default": false,
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, positive branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved. This entry contains the above-threshold continuation of the same source curve.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      3.097268566943966e-11,
+      3.5807727870031276e-08
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": ":",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "variant_of": "hees_be_ti_light_quark_positive"
+  },
+  {
+    "id": "hees_microscope_2017_light_quark_negative",
+    "file": "hees_microscope_2017_light_quark_negative.csv",
+    "label": "Hees MICROSCOPE 2017",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, negative branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Historical solid curve using the first reported MICROSCOPE Pt/Ti Eötvös result. The authors use a spherical Earth response and a spatially homogeneous far-field oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      0.10001373633809515
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ]
+  },
+  {
+    "id": "hees_microscope_2017_light_quark_positive",
+    "file": "hees_microscope_2017_light_quark_positive.csv",
+    "label": "Hees MICROSCOPE 2017",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, positive branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Historical solid curve using the first reported MICROSCOPE Pt/Ti Eötvös result. The authors use a spherical Earth response and a spatially homogeneous far-field oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      5.285435948806842e-05
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ]
+  },
+  {
+    "id": "hees_microscope_osc_light_quark_negative",
+    "file": "hees_microscope_osc_light_quark_negative.csv",
+    "label": "Hees MICROSCOPE periodic forecast",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "projection",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, negative branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Dashed estimate of achievable reach for an oscillatory UFF search using historical MICROSCOPE sensitivity. No periodic signal fit is performed for this figure. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_oscillatory_differential_acceleration",
+    "analysis_id": "hees_2018_periodic_microscope_forecast",
+    "confidence": "forecast sensitivity using historical residual scale",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      0.10001373633809515
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "--",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ],
+    "dataset_usage": "historic uncertainty benchmark for hypothetical oscillatory reanalysis"
+  },
+  {
+    "id": "hees_microscope_osc_light_quark_positive",
+    "file": "hees_microscope_osc_light_quark_positive.csv",
+    "label": "Hees MICROSCOPE periodic forecast",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "projection",
+    "default": false,
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, positive branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Dashed estimate of achievable reach for an oscillatory UFF search using historical MICROSCOPE sensitivity. No periodic signal fit is performed for this figure. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_oscillatory_differential_acceleration",
+    "analysis_id": "hees_2018_periodic_microscope_forecast",
+    "confidence": "forecast sensitivity using historical residual scale",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      2.1715353621996744e-14
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "--",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ],
+    "dataset_usage": "historic uncertainty benchmark for hypothetical oscillatory reanalysis"
+  },
+  {
+    "id": "hees_rb_cs_light_quark_negative",
+    "file": "hees_rb_cs_light_quark_negative.csv",
+    "label": "Hees SYRTE Rb/Cs",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, negative branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "SYRTE Rb/Cs frequency-ratio oscillation at twice the scalar frequency. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "syrte_rb_cs"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1604.08514v3",
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      2.0679172604761825e-25,
+      1.196730234774005e-18
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#aa0000",
+    "stochastic_convention": "Published deterministic harmonic amplitude, using the fixed-density field amplitude."
+  },
+  {
+    "id": "hees_rb_cs_light_quark_positive",
+    "file": "hees_rb_cs_light_quark_positive.csv",
+    "label": "Hees SYRTE Rb/Cs",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "average_light_quark_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, average light quark mass difference, upper right, positive branch",
+    "source_asset": "constraints_quad_dm.pdf",
+    "source_asset_sha256": "c5752a5ce9250092aa48e43b3e7e99f91b9f979ad58c58fb741c8bf411c6d949",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "SYRTE Rb/Cs frequency-ratio oscillation at twice the scalar frequency. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero.",
+    "dataset_ids": [
+      "syrte_rb_cs"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1604.08514v3",
+    "observable_id": "clock_frequency_ratio",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      2.0679172604761825e-25,
+      5.317534020309368e-19
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#aa0000",
+    "stochastic_convention": "Published deterministic harmonic amplitude, using the fixed-density field amplitude."
+  },
+  {
+    "id": "hees_be_ti_electron_negative",
+    "file": "hees_be_ti_electron_negative.csv",
+    "label": "Hees Eöt-Wash Be/Ti",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, negative branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      0.10001373633809515
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11
+  },
+  {
+    "id": "hees_be_ti_electron_positive",
+    "file": "hees_be_ti_electron_positive.csv",
+    "label": "Hees Eöt-Wash Be/Ti",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, positive branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      3.097268566943966e-11
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11
+  },
+  {
+    "id": "hees_be_ti_electron_positive_high_kr",
+    "file": "hees_be_ti_electron_positive_high_kr.csv",
+    "label": "Hees Eöt-Wash Be/Ti (finite-wave effects unresolved)",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "consistency",
+    "default": false,
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, positive branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Static Earth-directed Be–Ti differential acceleration, using the Schlamminger Eötvös result. The authors use a spherical Earth and a spatially homogeneous far-field scalar oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The positive-branch catalog entry separates the published continuation above kR_earth=1, at 3.0973e-11 eV for v=10^-3, where finite wavelength effects are unresolved. This entry contains the above-threshold continuation of the same source curve.",
+    "dataset_ids": [
+      "eot_wash_schlamminger_2008"
+    ],
+    "dataset_source": "https://arxiv.org/abs/0712.0607",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      3.097268566943966e-11,
+      1.205911131608585e-09
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": ":",
+    "color": "#db7800",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "variant_of": "hees_be_ti_electron_positive"
+  },
+  {
+    "id": "hees_microscope_2017_electron_negative",
+    "file": "hees_microscope_2017_electron_negative.csv",
+    "label": "Hees MICROSCOPE 2017",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, negative branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Historical solid curve using the first reported MICROSCOPE Pt/Ti Eötvös result. The authors use a spherical Earth response and a spatially homogeneous far-field oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      0.10001373633809515
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ]
+  },
+  {
+    "id": "hees_microscope_2017_electron_positive",
+    "file": "hees_microscope_2017_electron_positive.csv",
+    "label": "Hees MICROSCOPE 2017",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, positive branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Historical solid curve using the first reported MICROSCOPE Pt/Ti Eötvös result. The authors use a spherical Earth response and a spatially homogeneous far-field oscillation. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_differential_acceleration",
+    "analysis_id": "hees_2018_quadratic",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      8.535159253298927e-06
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "-",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ]
+  },
+  {
+    "id": "hees_microscope_osc_electron_negative",
+    "file": "hees_microscope_osc_electron_negative.csv",
+    "label": "Hees MICROSCOPE periodic forecast",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "projection",
+    "default": false,
+    "mappings": {},
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, negative branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Dashed estimate of achievable reach for an oscillatory UFF search using historical MICROSCOPE sensitivity. No periodic signal fit is performed for this figure. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero. The stored positive magnitude is a lower signed coupling edge. The source approximation breaks down at large negative coupling.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_oscillatory_differential_acceleration",
+    "analysis_id": "hees_2018_periodic_microscope_forecast",
+    "confidence": "forecast sensitivity using historical residual scale",
+    "coupling_sign": "negative",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      2.1715353621996744e-14
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "--",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ],
+    "dataset_usage": "historic uncertainty benchmark for hypothetical oscillatory reanalysis"
+  },
+  {
+    "id": "hees_microscope_osc_electron_positive",
+    "file": "hees_microscope_osc_electron_positive.csv",
+    "label": "Hees MICROSCOPE periodic forecast",
+    "ordinate": "electron_minus_gluon",
+    "fill": "none",
+    "role": "projection",
+    "default": false,
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "source": "https://arxiv.org/abs/1807.04512v3",
+    "source_figure": "Fig. 4, electron mass difference, bottom, positive branch",
+    "source_asset": "constraints_quad_dme.pdf",
+    "source_asset_sha256": "c3c007bb98bd6bb1bf984b416c3d75cdcec8c0b03ae5a088d724593d57c7b427",
+    "source_version": "arXiv:1807.04512v3",
+    "source_detail": "Dashed estimate of achievable reach for an oscillatory UFF search using historical MICROSCOPE sensitivity. No periodic signal fit is performed for this figure. Mapping to the corresponding mass-only axis takes d_g and the other physical coefficients to zero.",
+    "dataset_ids": [
+      "microscope_2017_ep_first"
+    ],
+    "dataset_source": "https://arxiv.org/abs/1712.01176",
+    "observable_id": "ep_oscillatory_differential_acceleration",
+    "analysis_id": "hees_2018_periodic_microscope_forecast",
+    "confidence": "forecast sensitivity using historical residual scale",
+    "coupling_sign": "positive",
+    "extraction": "author PDF vector strokes with calibrated mass and coefficient ticks",
+    "source_mass_range_eV": [
+      9.998626554851472e-26,
+      2.1715353621996744e-14
+    ],
+    "local_density_GeV_cm3": 0.4,
+    "source_halo": "All local dark matter as a monochromatic coherent scalar field, v=0.001",
+    "linestyle": "--",
+    "color": "#800080",
+    "finite_wavelength_onset_eV": 3.0972685669439644e-11,
+    "parent_dataset_ids": [
+      "microscope_mission"
+    ],
+    "dataset_usage": "historic uncertainty benchmark for hypothetical oscillatory reanalysis"
+  }
+]

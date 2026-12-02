@@ -1,0 +1,36 @@
+[
+  {
+    "id": "day_electron_sn1987a",
+    "file": "electron_scale.csv",
+    "label": "Day et al., SN1987A electron cooling",
+    "role": "estimate",
+    "default": true,
+    "ordinate": "day_electron_scale_gev",
+    "mappings": {
+      "electron_mass": "day_electron_scale"
+    },
+    "excluded_side": "below",
+    "fill": "none",
+    "mass_range_eV": [
+      1e-26,
+      1.0
+    ],
+    "published_figure_window_eV": [
+      1e-08,
+      10
+    ],
+    "coupling_sign": "magnitude",
+    "dataset_ids": [
+      "sn1987a_neutrinos"
+    ],
+    "observable_id": "stellar_energy_loss",
+    "analysis_id": "day_2312v2_electron_pair_emission",
+    "source": "https://arxiv.org/abs/2312.13345v2",
+    "source_figure": "Eqs. (3.1)\u2013(3.4), Fig. 4",
+    "source_detail": "Raffelt energy-loss estimate at T=30 MeV; emission by electron-positron annihilation. Figure uses inverse f_e. Native table stores f_e in GeV. The analytical floor is displayed through 1 eV in the light in-medium mass, free-streaming regime. Strong-coupling trapping edge unreported.",
+    "source_asset_sha256": "f215e5af3fe5a7ef131af6fa2eb1b3ad894a47902e60e1d1ccecb7e5f9219e04",
+    "source_asset": "figures/illustration_ee.pdf",
+    "source_version": "2312.13345v2",
+    "confidence_level": null
+  }
+]

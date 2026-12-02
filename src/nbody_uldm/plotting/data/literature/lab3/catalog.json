@@ -1,0 +1,566 @@
+[
+  {
+    "id": "banerjee_hsi_electron",
+    "file": "banerjee_hsi_electron.csv",
+    "label": "Banerjee H/Si (electron mass)",
+    "ordinate": "d_electron_mass",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "identity"
+    },
+    "dataset_ids": [
+      "kennedy_2020_h_si"
+    ],
+    "parent_dataset_ids": [
+      "kennedy_2020_atom_cavity"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2008.08773v1"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "source_detail": "The ordinate uses 4πG = 1/M_Pl² as given in App. A, and the mass axis incorporates f = 2 m_phi c²/h. The weak-screening ordinate is about 1/3 of the deterministic conversion of Kennedy's spectral amplitude at 0.4 GeV/cm³. The source mentions a stochastic modification without enough information to reconstruct that factor. The published recast is available as an opt-in line.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "banerjee_2023_quadratic_clock",
+    "density_benchmark": "nominal galactic",
+    "color": "#74529d",
+    "comparison_curve_ids": [
+      "delaunay_hsi_screened"
+    ],
+    "source": "https://arxiv.org/abs/2211.05174v2",
+    "source_figure": "Fig. 2, lower",
+    "source_version": "arXiv:2211.05174v2",
+    "source_asset": "ban/dme_quad_density_EP_WRSEL_All.pdf",
+    "source_colors_rgb": [
+      0.305817,
+      0.0607605,
+      0.601944
+    ],
+    "asset_sha256": "8bb5447ad90b2fa9a4d8ad7481ac571810114be691e40edb4fd1387a35071267",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      7.314646524689935e-22,
+      2.298334891626781e-18
+    ]
+  },
+  {
+    "id": "banerjee_clock_photon",
+    "file": "banerjee_clock_photon.csv",
+    "label": "Banerjee H/Si + Sr/Si (photon)",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "photon": "identity"
+    },
+    "dataset_ids": [
+      "kennedy_2020_h_si",
+      "kennedy_2020_sr_si"
+    ],
+    "parent_dataset_ids": [
+      "kennedy_2020_atom_cavity"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2008.08773v1"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "source_detail": "The ordinate uses 4πG = 1/M_Pl² as given in App. A, and the mass axis incorporates f = 2 m_phi c²/h. The weak-screening ordinate is about 1/3 of the deterministic conversion of Kennedy's spectral amplitude at 0.4 GeV/cm³. The source mentions a stochastic modification without enough information to reconstruct that factor. The published recast is available as an opt-in line. The nominal stroke is a composite H/Si–Sr/Si envelope. Both inputs are attributed across the crossover. The high-frequency echo comparison is visible only above the nominal curve's screened endpoint.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "banerjee_2023_quadratic_clock",
+    "density_benchmark": "nominal galactic",
+    "color": "#74529d",
+    "source": "https://arxiv.org/abs/2211.05174v2",
+    "source_figure": "Fig. 3, lower",
+    "source_version": "arXiv:2211.05174v2",
+    "source_asset": "ban/de_quad_density_EP_WRSEL_All.pdf",
+    "source_colors_rgb": [
+      0.305817,
+      0.0607605,
+      0.601944
+    ],
+    "asset_sha256": "7afdd2e84004fccd9dd7b8e51c73153b8dc5e72cc8dfc11332156eb10e8c4634",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      7.314646524689935e-22,
+      1.147659662450894e-16
+    ]
+  },
+  {
+    "id": "banerjee_clock_photon_enhanced_1e9",
+    "file": "banerjee_clock_photon_enhanced_1e9.csv",
+    "label": "Banerjee H/Si + Sr/Si (density enhancement ×10⁹)",
+    "ordinate": "d_photon",
+    "fill": "none",
+    "role": "alternative",
+    "default": false,
+    "mappings": {
+      "photon": "identity"
+    },
+    "dataset_ids": [
+      "kennedy_2020_h_si",
+      "kennedy_2020_sr_si",
+      "kennedy_2020_sr_si_echo"
+    ],
+    "parent_dataset_ids": [
+      "kennedy_2020_atom_cavity"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2008.08773v1"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "source_detail": "First enhanced-density stroke of Fig. 3. Its high-mass extension overlaps the observed Kennedy Fig. 3 clock and echo sequence comparison. The nominal local-density result has a lower screened endpoint. Aharony et al. is the cited dynamical decoupling method and a separate experiment. The trace preserves the composite published stroke and the separate high-frequency input in the lineage.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "dashed",
+    "analysis_id": "banerjee_2023_quadratic_clock",
+    "density_benchmark": "1e9 × galactic",
+    "method_sources": [
+      "https://arxiv.org/abs/1902.02788"
+    ],
+    "comparison_curve_ids": [
+      "banerjee_clock_photon"
+    ],
+    "color": "#74529d",
+    "source": "https://arxiv.org/abs/2211.05174v2",
+    "source_figure": "Fig. 3, lower",
+    "source_version": "arXiv:2211.05174v2",
+    "source_asset": "ban/de_quad_density_EP_WRSEL_All.pdf",
+    "source_colors_rgb": [
+      0.235428,
+      0.327652,
+      0.833282
+    ],
+    "asset_sha256": "7afdd2e84004fccd9dd7b8e51c73153b8dc5e72cc8dfc11332156eb10e8c4634",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      7.314646524689935e-22,
+      2.067187539232909e-14
+    ]
+  },
+  {
+    "id": "delaunay_hsi_screened",
+    "file": "delaunay_hsi_screened.csv",
+    "label": "Delaunay H/Si (screened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "kennedy_2020_h_si"
+    ],
+    "parent_dataset_ids": [
+      "kennedy_2020_atom_cavity"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2008.08773v1"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The single visible trace is in the weak screening regime.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "screened",
+    "color": "#654f9b",
+    "comparison_curve_ids": [
+      "banerjee_hsi_electron"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.949996,
+      0.626993,
+      0.142504
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      1e-20,
+      4.577979189417432e-18
+    ]
+  },
+  {
+    "id": "delaunay_molecular_screened",
+    "file": "delaunay_molecular_screened.csv",
+    "label": "Delaunay molecular spectroscopy (screened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "oswald_2022_iodine",
+      "oswald_2025_iodine"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2111.06883",
+      "https://arxiv.org/abs/2502.19248"
+    ],
+    "observable_id": "molecular_frequency_ratio",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The figure gives one orange molecular stroke per screening treatment and cites two Oswald experiments. Its curve-to-curve data allocation is unspecified.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "screened",
+    "color": "#c37315",
+    "comparison_curve_ids": [
+      "delaunay_molecular_unscreened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.949996,
+      0.626993,
+      0.142504
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      4.594545952173423e-14,
+      3.20939113609564e-11
+    ]
+  },
+  {
+    "id": "delaunay_molecular_unscreened",
+    "file": "delaunay_molecular_unscreened.csv",
+    "label": "Delaunay molecular spectroscopy (unscreened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "alternative",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "oswald_2022_iodine",
+      "oswald_2025_iodine"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2111.06883",
+      "https://arxiv.org/abs/2502.19248"
+    ],
+    "observable_id": "molecular_frequency_ratio",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The figure gives one orange molecular stroke per screening treatment and cites two Oswald experiments. Its curve-to-curve data allocation is unspecified.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "dashed",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "unscreened",
+    "color": "#c37315",
+    "comparison_curve_ids": [
+      "delaunay_molecular_screened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.949996,
+      0.626993,
+      0.142504
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      4.594545952173423e-14,
+      3.20939113609564e-11
+    ]
+  },
+  {
+    "id": "delaunay_quartz_screened",
+    "file": "delaunay_quartz_screened.csv",
+    "label": "Delaunay quartz (screened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "campbell_2020_quartz"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2010.08107"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The primary bound involves the electron-mass–gluon difference. The electron slice sets the gluon coefficient to zero.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "screened",
+    "color": "#a17618",
+    "comparison_curve_ids": [
+      "delaunay_quartz_unscreened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      1.0,
+      0.749996,
+      0.0
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      4.379609298548031e-19,
+      7.281154661415683e-14
+    ]
+  },
+  {
+    "id": "delaunay_quartz_unscreened",
+    "file": "delaunay_quartz_unscreened.csv",
+    "label": "Delaunay quartz (unscreened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "alternative",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "campbell_2020_quartz"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2010.08107"
+    ],
+    "observable_id": "clock_frequency_ratio",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The primary bound involves the electron-mass–gluon difference. The electron slice sets the gluon coefficient to zero.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "dashed",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "unscreened",
+    "color": "#a17618",
+    "comparison_curve_ids": [
+      "delaunay_quartz_screened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      1.0,
+      0.749996,
+      0.0
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      4.379609298548031e-19,
+      7.281154661415683e-14
+    ]
+  },
+  {
+    "id": "delaunay_geo600_screened",
+    "file": "delaunay_geo600_screened.csv",
+    "label": "Delaunay GEO600 (screened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "vermeulen_2021_geo600"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2103.03783"
+    ],
+    "observable_id": "interferometric_strain",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The primary interferometer responds to a combination of fundamental constants. The electron slice sets the other couplings to zero.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "screened",
+    "color": "#4c7a36",
+    "comparison_curve_ids": [
+      "delaunay_geo600_unscreened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.454994,
+      0.700008,
+      0.209995
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      2.191118677030968e-13,
+      2.495132322633774e-11
+    ]
+  },
+  {
+    "id": "delaunay_geo600_unscreened",
+    "file": "delaunay_geo600_unscreened.csv",
+    "label": "Delaunay GEO600 (unscreened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "alternative",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "vermeulen_2021_geo600"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/2103.03783"
+    ],
+    "observable_id": "interferometric_strain",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The primary interferometer responds to a combination of fundamental constants. The electron slice sets the other couplings to zero.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "dashed",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "unscreened",
+    "color": "#4c7a36",
+    "comparison_curve_ids": [
+      "delaunay_geo600_screened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.454994,
+      0.700008,
+      0.209995
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      2.191118677030968e-13,
+      2.495132322633774e-11
+    ]
+  },
+  {
+    "id": "delaunay_auriga_screened",
+    "file": "delaunay_auriga_screened.csv",
+    "label": "Delaunay AURIGA (screened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "branca_2016_auriga"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/1607.07327"
+    ],
+    "observable_id": "resonant_bar_strain",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The three published centerline vertices are retained for the narrow resonant band.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "solid",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "screened",
+    "color": "#aa532e",
+    "comparison_curve_ids": [
+      "delaunay_auriga_unscreened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.92253,
+      0.385626,
+      0.209186
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      3.357707631956064e-12,
+      4.019157896936696e-12
+    ]
+  },
+  {
+    "id": "delaunay_auriga_unscreened",
+    "file": "delaunay_auriga_unscreened.csv",
+    "label": "Delaunay AURIGA (unscreened)",
+    "ordinate": "delaunay_electron",
+    "fill": "none",
+    "role": "alternative",
+    "default": false,
+    "mappings": {
+      "electron_mass": "delaunay_electron"
+    },
+    "dataset_ids": [
+      "branca_2016_auriga"
+    ],
+    "parent_dataset_ids": [],
+    "dataset_sources": [
+      "https://arxiv.org/abs/1607.07327"
+    ],
+    "observable_id": "resonant_bar_strain",
+    "source_detail": "The electron operator uses the reduced Planck mass (8πG)^(-1/2), giving d_package = 2 d_source from the mass shift in Eq. (18). The tabulated mass is the printed source coordinate. Independent detector-frequency anchors indicate that several Fig. 1 curves retain the linear signal's mass label. This comparison is opt-in pending resolution of the quadratic mass assignment. Fig. 1 plots the magnitude. App. B approximates the amplitude screening for both signs. The controlled positive-response comparison uses the same traces. The attractive branch can enter a sourced-field regime with a different solution. Recovered as a boundary line. The three published centerline vertices are retained for the narrow resonant band.",
+    "confidence": "Uses published underlying amplitudes with the recast's field model.",
+    "coupling_sign": "positive",
+    "linestyle": "dashed",
+    "analysis_id": "delaunay_2025_quadratic_lab",
+    "screening": "unscreened",
+    "color": "#aa532e",
+    "comparison_curve_ids": [
+      "delaunay_auriga_screened"
+    ],
+    "applicability": "published mass-axis assignment unresolved",
+    "source": "https://arxiv.org/abs/2507.12514v2",
+    "source_figure": "Fig. 1",
+    "source_version": "arXiv:2507.12514v2",
+    "source_asset": "del/plots/AbsDmeParBounds.pdf",
+    "source_colors_rgb": [
+      0.92253,
+      0.385626,
+      0.209186
+    ],
+    "asset_sha256": "f97124d8a607a6f0ea42b2eb5d33344de89169481dc937bd753ea604acf338ce",
+    "extraction": "author asset PDF vectors",
+    "source_mass_range_eV": [
+      3.357707631956064e-12,
+      4.019157896936696e-12
+    ]
+  }
+]

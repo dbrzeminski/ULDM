@@ -1,0 +1,134 @@
+[
+  {
+    "id": "barbosa_halo_iupui",
+    "label": "IUPUI (cold halo)",
+    "ordinate": "barbosa_inverse_lambda_gev_inv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2403.13894v2#page=27",
+    "source_detail": "arXiv:2403.13894v2 Fig. 6, author asset V0a_DM.pdf. Published cold-halo reinterpretation for O_a^0 of a real scalar. The isotropic Standard Halo Model assumes the scalar supplies all dark matter with rho_0=0.58 GeV/cm^3 and v_0=220 km/s. Higher inverse scale is excluded in the published pairwise treatment.",
+    "source_version": "arXiv:2403.13894v2",
+    "source_figure": "Fig. 6",
+    "confidence": "Source residual-force recast using the Sec. 7.1 Yukawa calibration.",
+    "dataset_ids": [
+      "iupui_chen_2016"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/1410.7267"
+    ],
+    "observable_id": "halo_background_force",
+    "analysis_id": "barbosa_fichet_2025_cold_halo",
+    "operator": "Real scalar O_a^0, canonical |g_N|=1/Lambda as fixed by the published halo potential.",
+    "mappings": {},
+    "file": "barbosa_halo_iupui.csv",
+    "source_asset": "V0a_DM.pdf",
+    "asset_sha256": "37f807f285647fba5ea4b3019c885a76c61aedee919e558cca1c9b55c8c9e57f",
+    "extraction": "Author vector stroke 5, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.8454263903755759,
+      587.8443872649049
+    ],
+    "color": "#00ff00",
+    "excluded_side": "above"
+  },
+  {
+    "id": "barbosa_halo_afm",
+    "label": "AFM (cold halo)",
+    "ordinate": "barbosa_inverse_lambda_gev_inv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2403.13894v2#page=27",
+    "source_detail": "arXiv:2403.13894v2 Fig. 6, author asset V0a_DM.pdf. Published cold-halo reinterpretation for O_a^0 of a real scalar. The isotropic Standard Halo Model assumes the scalar supplies all dark matter with rho_0=0.58 GeV/cm^3 and v_0=220 km/s. Higher inverse scale is excluded in the published pairwise treatment.",
+    "source_version": "arXiv:2403.13894v2",
+    "source_figure": "Fig. 6",
+    "confidence": "Source residual-force recast using the Sec. 7.1 Yukawa calibration.",
+    "dataset_ids": [
+      "afm_fischbach_2001"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/hep-ph/0106331"
+    ],
+    "observable_id": "halo_background_force",
+    "analysis_id": "barbosa_fichet_2025_cold_halo",
+    "operator": "Real scalar O_a^0, canonical |g_N|=1/Lambda as fixed by the published halo potential.",
+    "mappings": {},
+    "file": "barbosa_halo_afm.csv",
+    "source_asset": "V0a_DM.pdf",
+    "asset_sha256": "37f807f285647fba5ea4b3019c885a76c61aedee919e558cca1c9b55c8c9e57f",
+    "extraction": "Author vector stroke 6, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.8454263903755759,
+      1630.9044048065537
+    ],
+    "color": "#00ff00",
+    "excluded_side": "above"
+  },
+  {
+    "id": "barbosa_halo_stanford_lower",
+    "label": "Stanford (lower trace) (cold halo)",
+    "ordinate": "barbosa_inverse_lambda_gev_inv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2403.13894v2#page=27",
+    "source_detail": "arXiv:2403.13894v2 Fig. 6, author asset V0a_DM.pdf. Published cold-halo reinterpretation for O_a^0 of a real scalar. The isotropic Standard Halo Model assumes the scalar supplies all dark matter with rho_0=0.58 GeV/cm^3 and v_0=220 km/s. Higher inverse scale is excluded in the published pairwise treatment. The two blue Stanford boundaries use the same experiment. Sec. 7.1 lists two Stanford residual estimates. The figure does not individually label the two source strokes.",
+    "source_version": "arXiv:2403.13894v2",
+    "source_figure": "Fig. 6",
+    "confidence": "Source residual-force recast using the Sec. 7.1 Yukawa calibration.",
+    "dataset_ids": [
+      "stanford_smullin_2005"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/hep-ph/0508204"
+    ],
+    "observable_id": "halo_background_force",
+    "analysis_id": "barbosa_fichet_2025_cold_halo",
+    "operator": "Real scalar O_a^0, canonical |g_N|=1/Lambda as fixed by the published halo potential.",
+    "mappings": {},
+    "file": "barbosa_halo_stanford_lower.csv",
+    "source_asset": "V0a_DM.pdf",
+    "asset_sha256": "37f807f285647fba5ea4b3019c885a76c61aedee919e558cca1c9b55c8c9e57f",
+    "extraction": "Author vector stroke 7, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.8580292060997171,
+      56.185206850036955
+    ],
+    "color": "#0000ff",
+    "excluded_side": "above"
+  },
+  {
+    "id": "barbosa_halo_stanford_upper",
+    "label": "Stanford (upper trace) (cold halo)",
+    "ordinate": "barbosa_inverse_lambda_gev_inv",
+    "role": "recast",
+    "default": false,
+    "fill": "above",
+    "source": "https://arxiv.org/pdf/2403.13894v2#page=27",
+    "source_detail": "arXiv:2403.13894v2 Fig. 6, author asset V0a_DM.pdf. Published cold-halo reinterpretation for O_a^0 of a real scalar. The isotropic Standard Halo Model assumes the scalar supplies all dark matter with rho_0=0.58 GeV/cm^3 and v_0=220 km/s. Higher inverse scale is excluded in the published pairwise treatment. The two blue Stanford boundaries use the same experiment. Sec. 7.1 lists two Stanford residual estimates. The figure does not individually label the two source strokes.",
+    "source_version": "arXiv:2403.13894v2",
+    "source_figure": "Fig. 6",
+    "confidence": "Source residual-force recast using the Sec. 7.1 Yukawa calibration.",
+    "dataset_ids": [
+      "stanford_smullin_2005"
+    ],
+    "dataset_sources": [
+      "https://arxiv.org/abs/hep-ph/0508204"
+    ],
+    "observable_id": "halo_background_force",
+    "analysis_id": "barbosa_fichet_2025_cold_halo",
+    "operator": "Real scalar O_a^0, canonical |g_N|=1/Lambda as fixed by the published halo potential.",
+    "mappings": {},
+    "file": "barbosa_halo_stanford_upper.csv",
+    "source_asset": "V0a_DM.pdf",
+    "asset_sha256": "37f807f285647fba5ea4b3019c885a76c61aedee919e558cca1c9b55c8c9e57f",
+    "extraction": "Author vector stroke 8, clipped to the published plot frame",
+    "source_mass_range_eV": [
+      0.8454263903755759,
+      54.91965856205656
+    ],
+    "color": "#0000ff",
+    "excluded_side": "above"
+  }
+]

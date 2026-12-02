@@ -1,0 +1,126 @@
+[
+  {
+    "id": "burrage_lageos_photon",
+    "file": "burrage_lageos_photon.csv",
+    "label": "LAGEOS II (Burrage, photon)",
+    "ordinate": "d_photon",
+    "fill": "above",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "photon": "identity"
+    },
+    "source": "https://arxiv.org/abs/2605.28248v1",
+    "origin": "https://doi.org/10.1103/PhysRevD.89.082002",
+    "source_version": "arXiv:2605.28248v1",
+    "source_figure": "Fig. 1(a)",
+    "source_detail": "Fig. 1(a), Orbital_Constraints/LAGEOSII_Precession_Constraints_de.png. Red exclusion above the pericentre contour on the positive screening branch, with the authors' homogeneous halo and nominal density 0.4 GeV/cm^3. Caption criterion approximately -181 mas/yr. The orbital average assumes m_phi much larger than 5e-20 eV. The wind marker near 3e-11 eV flags where the homogeneous halo may break down. The unhatched EFT regime assumes small material mass shifts as in Eq. (8). The digitization includes the source's full visible contour. The all-other-coefficients-zero photon slice is direct.",
+    "dataset_ids": [
+      "lageos2_lucchesi_peron_1993_2005"
+    ],
+    "observable_id": "pericentre_precession",
+    "analysis_id": "burrage_macdonald_todarello_2026_precession",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PNG raster, red filled contour",
+    "source_mass_range_eV": [
+      1e-20,
+      1.308808250432761e-09
+    ],
+    "orbit_averaging_scale_eV": 5e-20,
+    "wind_validity_marker_eV": 3e-11
+  },
+  {
+    "id": "burrage_lageos_electron_difference",
+    "file": "burrage_lageos_electron_difference.csv",
+    "label": "LAGEOS II (Burrage, electron mass − gluon)",
+    "ordinate": "electron_minus_gluon",
+    "fill": "above",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "electron_mass": "maximum_reach"
+    },
+    "source": "https://arxiv.org/abs/2605.28248v1",
+    "origin": "https://doi.org/10.1103/PhysRevD.89.082002",
+    "source_version": "arXiv:2605.28248v1",
+    "source_figure": "Fig. 1(b)",
+    "source_detail": "Fig. 1(b), Orbital_Constraints/LAGEOSII_Precession_Constraints_dmemdg.png. Red exclusion above the pericentre contour on the positive screening branch, with the authors' homogeneous halo and nominal density 0.4 GeV/cm^3. Caption criterion approximately -181 mas/yr. The orbital average assumes m_phi much larger than 5e-20 eV. The wind marker near 3e-11 eV flags where the homogeneous halo may break down. The unhatched EFT regime assumes small material mass shifts as in Eq. (8). The digitization includes the source's full visible contour. The source plots d_me-d_g. The electron-only slice sets d_g and every other coefficient to zero.",
+    "dataset_ids": [
+      "lageos2_lucchesi_peron_1993_2005"
+    ],
+    "observable_id": "pericentre_precession",
+    "analysis_id": "burrage_macdonald_todarello_2026_precession",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PNG raster, red filled contour",
+    "source_mass_range_eV": [
+      1e-20,
+      1.3125983927360581e-09
+    ],
+    "orbit_averaging_scale_eV": 5e-20,
+    "wind_validity_marker_eV": 3e-11
+  },
+  {
+    "id": "burrage_lageos_light_quark_difference",
+    "file": "burrage_lageos_light_quark_difference.csv",
+    "label": "LAGEOS II (Burrage, light quark mass − gluon)",
+    "ordinate": "light_quark_minus_gluon",
+    "fill": "above",
+    "role": "recast",
+    "default": true,
+    "mappings": {
+      "average_light_quark_mass": "maximum_reach"
+    },
+    "source": "https://arxiv.org/abs/2605.28248v1",
+    "origin": "https://doi.org/10.1103/PhysRevD.89.082002",
+    "source_version": "arXiv:2605.28248v1",
+    "source_figure": "Fig. 1(c)",
+    "source_detail": "Fig. 1(c), Orbital_Constraints/LAGEOSII_Precession_Constraints_dmmdg.png. Red exclusion above the pericentre contour on the positive screening branch, with the authors' homogeneous halo and nominal density 0.4 GeV/cm^3. Caption criterion approximately -181 mas/yr. The orbital average assumes m_phi much larger than 5e-20 eV. The wind marker near 3e-11 eV flags where the homogeneous halo may break down. The unhatched EFT regime assumes small material mass shifts as in Eq. (8). The digitization includes the source's full visible contour. The source plots d_mhat-d_g. The average-light-quark-only slice sets d_g and every other coefficient to zero.",
+    "dataset_ids": [
+      "lageos2_lucchesi_peron_1993_2005"
+    ],
+    "observable_id": "pericentre_precession",
+    "analysis_id": "burrage_macdonald_todarello_2026_precession",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PNG raster, red filled contour",
+    "source_mass_range_eV": [
+      1e-20,
+      1.3117208135050502e-09
+    ],
+    "orbit_averaging_scale_eV": 5e-20,
+    "wind_validity_marker_eV": 3e-11
+  },
+  {
+    "id": "burrage_lageos_universal_charge",
+    "file": "burrage_lageos_universal_charge.csv",
+    "label": "LAGEOS II (Burrage, universal charge)",
+    "ordinate": "isolated_charge_gluon",
+    "fill": "above",
+    "role": "recast",
+    "default": false,
+    "mappings": {
+      "universal": "universal_charge"
+    },
+    "source": "https://arxiv.org/abs/2605.28248v1",
+    "origin": "https://doi.org/10.1103/PhysRevD.89.082002",
+    "source_version": "arXiv:2605.28248v1",
+    "source_figure": "Fig. 1(d)",
+    "source_detail": "Fig. 1(d), Orbital_Constraints/LAGEOSII_Precession_Individual_Constraints_d_g.png. Red exclusion above the pericentre contour on the positive screening branch, with the authors' homogeneous halo and nominal density 0.4 GeV/cm^3. Caption criterion approximately -181 mas/yr. The orbital average assumes m_phi much larger than 5e-20 eV. The wind marker near 3e-11 eV flags where the homogeneous halo may break down. The unhatched EFT regime assumes small material mass shifts as in Eq. (8). The digitization includes the source's full visible contour. The published isolated d_g charge term sets d_me=d_mhat=d_dm=d_g and d_photon=0. The mass response is universal with d=d_g. The source does not set all other raw coefficients to zero.",
+    "dataset_ids": [
+      "lageos2_lucchesi_peron_1993_2005"
+    ],
+    "observable_id": "pericentre_precession",
+    "analysis_id": "burrage_macdonald_todarello_2026_precession",
+    "confidence": "95% CL (as published)",
+    "coupling_sign": "positive",
+    "extraction": "author PNG raster, red filled contour",
+    "source_mass_range_eV": [
+      1e-20,
+      9.152473108773893e-10
+    ],
+    "orbit_averaging_scale_eV": 5e-20,
+    "wind_validity_marker_eV": 3e-11
+  }
+]
