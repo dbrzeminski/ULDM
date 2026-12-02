@@ -20,8 +20,8 @@ estimate reproduced in their figure. [MICROSCOPE directional recasts](https://ar
 
 The archived v0.10.0 wheel and its packaging metadata contain no package-wide
 license or preferred software citation. The owner still needs to confirm the
-software author list, license, and citation language. Redistribution terms
-for the incorporated numerical routines and figure-derived tables also
-require confirmation with the relevant rights holders before sharing. The
-manifests and scientific citations identify the material and its origins for
-that review.
+software author list, license, and citation language, and check which existing
+licenses or permissions cover
+redistribution of the incorporated numerical routines and figure-derived tables
+to the intended audience. The manifests and scientific citations identify the
+material and its origins for that review.
