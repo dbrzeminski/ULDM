@@ -1,4 +1,4 @@
-# N-body ULDM
+# ULDM
 
 Version 0.10 supplies scalar-wave scattering and force solvers for isolated,
 separated, and concentric spherical bodies, boosted Maxwell–Boltzmann (BMB)
