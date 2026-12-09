@@ -1,0 +1,2 @@
+# The dated review CSV is verified by its original byte-level checksum.
+bounds_review_2026-12-01.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

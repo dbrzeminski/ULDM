@@ -8,4 +8,4 @@ __all__ = [
     "ConcentricGeometry", "ForceResult", "PlaneWave", "Problem", "Sphere",
     "solve", "solve_concentric", "solve_four_layer",
 ]
-__version__ = "0.10.0"
+__version__ = "0.11.0rc1"

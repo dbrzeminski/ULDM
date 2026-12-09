@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nbody-uldm"
-version = "0.10.0"
+version = "0.11.0rc1"
 description = "Scalar-wave scattering and force solvers for spherical bodies"
 readme = "README.md"
 dependencies = ["numpy>=1.23", "scipy>=1.10", "psutil>=5.9", "mpmath>=1.2"]
@@ -12,6 +12,10 @@ requires-python = ">=3.10"
 
 [project.optional-dependencies]
 plotting = ["matplotlib>=3.6"]
+mcp = ["mcp>=1.30,<2"]
+
+[project.scripts]
+uldm-mcp = "nbody_uldm.mcp_server:main"
 
 [tool.setuptools]
 include-package-data = false
@@ -21,9 +25,9 @@ where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
-"nbody_uldm.plotting" = ["data/*.json", "data/*/*/panel.json", "data/literature/*/catalog.json", "data/*/*/*.csv"]
+"nbody_uldm.plotting" = ["data/*.json", "data/bounds_review_*.csv", "data/*/*/panel.json", "data/literature/*/catalog.json", "data/*/*/*.csv"]
 "nbody_uldm._solvers" = ["SOURCES.json", "inputs/*.csv", "inputs/*.json"]
 "nbody_uldm._bmb" = ["SOURCES.json"]
 
 [tool.setuptools.data-files]
-"share/nbody-uldm/examples" = ["examples/atmospheric_wind.py", "examples/vertical_wind.py"]
+"share/nbody-uldm/examples" = ["examples/atmospheric_wind.py", "examples/vertical_wind.py", "examples/mcp_client.py"]

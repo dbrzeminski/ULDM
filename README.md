@@ -1,10 +1,57 @@
 # ULDM
 
-Version 0.10 supplies scalar-wave scattering and force solvers for isolated,
+ULDM supplies scalar-wave scattering and force solvers for isolated,
 separated, and concentric spherical bodies, boosted Maxwell–Boltzmann (BMB)
 field moments and per-body forces, spherical MICROSCOPE wind models, and an
 optional parameter-space plotting module. Solver code and geometry tables are
 included in the wheel.
+
+## Local MCP server (0.11.0rc1)
+
+Install the candidate wheel into a Python environment with its MCP extra.
+From the directory containing the wheel and checksum, run
+
+```sh
+shasum -a 256 -c SHA256SUMS
+python -m pip install './nbody_uldm-0.11.0rc1-py3-none-any.whl[mcp]'
+command -v uldm-mcp
+```
+
+From a checkout of this branch, `python -m pip install '.[mcp]'` installs
+the same entry point. Configure a local stdio client with the absolute path
+printed for `uldm-mcp`. For a client using the `mcpServers` convention,
+the entry looks like this:
+
+```json
+{"mcpServers": {"uldm": {"command": "/absolute/path/to/venv/bin/uldm-mcp"}}}
+```
+
+| Tool | Example input | Result |
+|---|---|---|
+| `describe_preset` | `{"preset":"SUEP"}` | Geometry, material order, units, coupling definition, defaults, supported input ranges and numerical settings. Omit the preset to list all four. |
+| `compare_terrestrial_recasts` | `{"mass_eV":1.0}` | Four published wind recasts and the nucleon cooling edge, with native cross sections, mapped universal coupling magnitudes, source figures, shared dataset IDs, and Earth-response and review status. |
+| `check_body_born` | `{"preset":"core_shell","coupling":0.02,"k_m_inv":0.25}` | Signed plane-wave and BMB response areas for each body and the assembly, Born comparisons, and material, contour and transport checks. SUEP and SUREF also return the compact inner-minus-outer differential. |
+
+At 1 eV the Braginskii and Eöt-Wash 2008/2012 recasts fall below the
+free-streaming cooling estimate. At 0.5 eV all four do. The terrestrial
+curves assume the incident halo at the apparatus. Earth and atmospheric
+propagation and the detector response at the measured harmonic remain
+unverified across the curves. Unavailable data retain their review fields.
+
+Forces are reported as longitudinal response areas in m². Multiply the
+area by the reference incident momentum flux in Pa to obtain newtons.
+Four-layer acceleration differences are in m²/kg per reference pressure.
+Numerical force results use decimal strings to retain precision through JSON.
+A null ratio carries its reason. The resource `uldm://guide` explains the
+conventions. A force request uses a temporary work directory and runs one
+solver at a time. If the guard reports a busy solver, retry once the active
+calculation finishes.
+
+Run the [Python client example](examples/mcp_client.py) with the same
+environment to exercise both comparisons. The wheel also installs that
+example in `share/nbody-uldm/examples/mcp_client.py` inside the environment.
+The [candidate verification record](docs/MCP_VERIFICATION.md) gives the tested
+versions, checks, and numerical comparisons.
 
 ## Install and run
 
